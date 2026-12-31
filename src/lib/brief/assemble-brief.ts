@@ -58,10 +58,26 @@ const PRIORITY_RANK: Record<QuestionPriority, number> = {
   Refinement: 2,
 };
 
+function extractDeadlineMilestoneQualifier(text: string): string | null {
+  const lower = text.toLowerCase();
+  const numbered = lower.match(/\b(phase|milestone|stage|sprint|release|v)\s*[-_#:]?\s*(\d+)\b/);
+  if (numbered) {
+    return `${numbered[1]}_${numbered[2]}`;
+  }
+  const named = lower.match(
+    /\b(mvp|alpha|beta|pilot|prototype|soft launch|final launch|production|handoff|design freeze|code freeze)\b/
+  );
+  if (named) {
+    return named[1].replace(/\s+/g, "_");
+  }
+  return null;
+}
+
 function inferDecisionKeyFromText(text: string): string | null {
   const lower = text.toLowerCase();
   if (/\b(deadline|launch date|target date|delivery date|due date|timeframe|timeline|asap|when do you need)\b/.test(lower)) {
-    return "decision:Deadline";
+    const qualifier = extractDeadlineMilestoneQualifier(lower);
+    return qualifier ? `decision:Deadline:${qualifier}` : "decision:Deadline";
   }
   if (/\b(budget|cost|price|pricing|spend)\b/.test(lower)) {
     return "decision:Budget";
@@ -79,17 +95,17 @@ function inferDecisionKeyFromText(text: string): string | null {
 }
 
 function decisionKeyForRequirement(req: ExtractedRequirement): string {
-  if (
-    req.category === "Deadline" ||
-    req.category === "Budget" ||
-    req.category === "Design"
-  ) {
+  if (req.category === "Deadline") {
+    const qualifier = extractDeadlineMilestoneQualifier(`${req.title} ${req.description}`);
+    return qualifier ? `decision:Deadline:${qualifier}` : "decision:Deadline";
+  }
+  if (req.category === "Budget" || req.category === "Design") {
     return `decision:${req.category}`;
   }
   return inferDecisionKeyFromText(`${req.title} ${req.description}`) ?? `req:${req.id}`;
 }
 
-function buildPrioritizedQuestions(
+export function buildPrioritizedQuestions(
   classification: ClassificationOutput,
   rawQuestions: readonly RawClarificationQuestion[]
 ): ClarificationQuestion[] {

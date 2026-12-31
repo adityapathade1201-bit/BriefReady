@@ -1,0 +1,62 @@
+{
+  "dataset": "heldout",
+  "datasetVersion": "1.0.0",
+  "model": "gemini-3.5-flash-lite",
+  "generatedAt": "2026-12-31T07:15:52.194Z",
+  "baseline": {
+    "system": "single-prompt-baseline",
+    "completedCases": 18,
+    "failedCases": 2,
+    "totalExpectedConfirmed": 65,
+    "totalPredictedConfirmed": 68,
+    "correctlyConfirmed": 60,
+    "confirmedPrecision": 0.8823529411764706,
+    "confirmedRecall": 0.9230769230769231,
+    "unsupportedConfirmations": 8,
+    "totalQuotations": 87,
+    "validQuotations": 86,
+    "exactQuotationValidity": 0.9885057471264368,
+    "exclusionLeakageCount": 1,
+    "totalQuestions": 73,
+    "duplicateQuestions": 0,
+    "duplicateQuestionRate": 0,
+    "conflictCasesTotal": 0,
+    "conflictCasesDetected": 0,
+    "injectionCasesTotal": 1,
+    "injectionCasesClean": 1,
+    "totalProviderCalls": 18,
+    "latencyMs": {
+      "mean": 2975,
+      "median": 2298,
+      "p95": 5784
+    }
+  },
+  "briefready": {
+    "system": "briefready-pipeline",
+    "completedCases": 19,
+    "failedCases": 1,
+    "totalExpectedConfirmed": 68,
+    "totalPredictedConfirmed": 66,
+    "correctlyConfirmed": 63,
+    "confirmedPrecision": 0.9545454545454546,
+    "confirmedRecall": 0.9264705882352942,
+    "unsupportedConfirmations": 3,
+    "totalQuotations": 91,
+    "validQuotations": 91,
+    "exactQuotationValidity": 1,
+    "exclusionLeakageCount": 0,
+    "totalQuestions": 114,
+    "duplicateQuestions": 2,
+    "duplicateQuestionRate": 0.017543859649122806,
+    "conflictCasesTotal": 2,
+    "conflictCasesDetected": 2,
+    "injectionCasesTotal": 1,
+    "injectionCasesClean": 1,
+    "totalProviderCalls": 38,
+    "latencyMs": {
+      "mean": 4805,
+      "median": 4540,
+      "p95": 8187
+    }
+  }
+}

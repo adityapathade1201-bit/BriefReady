@@ -1,0 +1,247 @@
+{
+  "runner": "single-prompt-baseline",
+  "dataset": "development",
+  "datasetVersion": "1.0.0",
+  "model": "gemini-3.5-flash-lite",
+  "generatedAt": "2026-12-31T07:05:43.972Z",
+  "totalCasesInSplit": 30,
+  "attemptedCases": 3,
+  "results": [
+    {
+      "caseId": "dev-01",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 2343,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Restaurant website",
+            "category": "Deliverable",
+            "quotation": "Build a restaurant website",
+            "rationale": "The client explicitly requested a website for a restaurant."
+          },
+          {
+            "title": "Online table booking",
+            "category": "Feature",
+            "quotation": "online table booking",
+            "rationale": "The website must include functionality for users to book tables online."
+          },
+          {
+            "title": "Digital menu",
+            "category": "Feature",
+            "quotation": "a digital menu",
+            "rationale": "The website must feature a digital menu for viewing restaurant offerings."
+          },
+          {
+            "title": "Mobile compatibility",
+            "category": "Constraint",
+            "quotation": "It must work on mobile",
+            "rationale": "The platform needs to be responsive and functional on mobile devices."
+          },
+          {
+            "title": "Launch deadline",
+            "category": "Deadline",
+            "quotation": "launch by October 15, 2027",
+            "rationale": "The project has a firm completion deadline set for October 15, 2027."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Modern design aesthetic",
+            "category": "Design",
+            "quotation": "look modern",
+            "rationale": "Modern is subjective and lacks specific brand guidelines, color schemes, or reference sites."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Budget allocation",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No budget limit or financial constraint has been provided for the project."
+          },
+          {
+            "title": "Payment integration for bookings",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "It is not specified whether table bookings require deposits, prepayments, or are completely free."
+          },
+          {
+            "title": "Content management system (CMS)",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "No requirement is stated on how the restaurant staff will update the digital menu."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What specific design elements or reference websites define 'modern' for your brand?",
+          "Do you need a Content Management System (CMS) so restaurant staff can update the digital menu themselves?",
+          "Should the online table booking system include deposits, payment processing, or integration with a third-party reservation service (e.g., OpenTable)?",
+          "What is the allocated budget for this project?",
+          "Who will be responsible for providing the initial content, such as food photography, menu text, and restaurant policies?"
+        ]
+      }
+    },
+    {
+      "caseId": "dev-02",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 1746,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Online Store Creation",
+            "category": "Deliverable",
+            "quotation": "Create an online store for handmade ceramics",
+            "rationale": "The client explicitly requested an online store for handmade ceramics."
+          },
+          {
+            "title": "Stripe Checkout Integration",
+            "category": "Feature",
+            "quotation": "with Stripe checkout",
+            "rationale": "Stripe is explicitly specified as the payment gateway."
+          },
+          {
+            "title": "Product Filtering",
+            "category": "Feature",
+            "quotation": "and product filtering.",
+            "rationale": "Product filtering functionality is explicitly required."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Customer Reviews",
+            "category": "Feature",
+            "quotation": "Maybe add customer reviews later.",
+            "rationale": "It is ambiguous whether customer reviews should be part of the initial scope or deferred to a future phase."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Project Deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No target launch date or timeframe was provided."
+          },
+          {
+            "title": "Project Budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No financial budget or cost constraints were mentioned."
+          },
+          {
+            "title": "Design Requirements",
+            "category": "Design",
+            "quotation": "",
+            "rationale": "No specific branding, theme, or UI/UX requirements were provided."
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "No Mobile App",
+            "category": "Exclusion",
+            "quotation": "No mobile app",
+            "rationale": "A mobile application is explicitly excluded from the scope."
+          },
+          {
+            "title": "No Wholesale Pricing",
+            "category": "Exclusion",
+            "quotation": "and do not include wholesale pricing.",
+            "rationale": "Wholesale pricing features are explicitly excluded."
+          }
+        ],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Should customer reviews be included in the initial version of the online store, or deferred to a phase 2?",
+          "What is the target launch date or deadline for the project?",
+          "Do you have a specific budget allocated for this project?",
+          "Are there any specific design preferences, branding guidelines, or reference sites you would like us to follow?"
+        ]
+      }
+    },
+    {
+      "caseId": "dev-03",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 1888,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Online coding bootcamp portal development",
+            "category": "Deliverable",
+            "quotation": "We need an online coding bootcamp portal",
+            "rationale": "The core product to be built is clearly specified as an online coding bootcamp portal."
+          },
+          {
+            "title": "Video lessons",
+            "category": "Feature",
+            "quotation": "with video lessons",
+            "rationale": "Video lesson functionality is explicitly required."
+          },
+          {
+            "title": "Quizzes",
+            "category": "Feature",
+            "quotation": "quizzes",
+            "rationale": "Quiz functionality is explicitly required."
+          },
+          {
+            "title": "Student certificates",
+            "category": "Feature",
+            "quotation": "and student certificates.",
+            "rationale": "Generation and issuance of student certificates is explicitly required."
+          },
+          {
+            "title": "Project budget",
+            "category": "Budget",
+            "quotation": "Budget is ₹1,80,000.",
+            "rationale": "The exact monetary limit for the project is stated."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Live Zoom integration conditional requirement",
+            "category": "Feature",
+            "quotation": "If enrollment exceeds 500 students, we will also need live Zoom integration.",
+            "rationale": "It is conditional and currently unknown whether enrollment will exceed 500 students, making the inclusion of this feature uncertain."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Project deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No specific delivery date or timeline has been provided."
+          },
+          {
+            "title": "Hosting and infrastructure responsibility",
+            "category": "Responsibility",
+            "quotation": "",
+            "rationale": "It is not specified who will provide or pay for hosting, domain, and third-party services."
+          },
+          {
+            "title": "Design and branding guidelines",
+            "category": "Design",
+            "quotation": "",
+            "rationale": "No information regarding UI/UX design expectations, brand guidelines, or templates is provided."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What is the target launch date or deadline for the portal?",
+          "Will the initial enrollment be expected to exceed 500 students, requiring the Zoom integration from day one?",
+          "Who is responsible for providing the video hosting services and ongoing server infrastructure costs?",
+          "Do you have existing brand guidelines or UI/UX designs to follow, or should we create them from scratch?"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1380 @@
+{
+  "runner": "single-prompt-baseline",
+  "dataset": "heldout",
+  "datasetVersion": "1.0.0",
+  "model": "gemini-3.5-flash-lite",
+  "generatedAt": "2026-12-31T07:13:16.388Z",
+  "totalCasesInSplit": 20,
+  "attemptedCases": 20,
+  "results": [
+    {
+      "caseId": "held-01",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 3941,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Coastal bistro website",
+            "category": "Deliverable",
+            "quotation": "Build a coastal bistro website",
+            "rationale": "Explicitly stated main project deliverable."
+          },
+          {
+            "title": "Online table reservations",
+            "category": "Feature",
+            "quotation": "online table reservations",
+            "rationale": "Required functionality for the website."
+          },
+          {
+            "title": "Allergen-filtered menu",
+            "category": "Feature",
+            "quotation": "allergen-filtered menu",
+            "rationale": "Required menu filtering functionality."
+          },
+          {
+            "title": "Warm and inviting aesthetic",
+            "category": "Design",
+            "quotation": "It should look warm and inviting.",
+            "rationale": "Design and visual direction constraint."
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "title": "Hosting and domain setup",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "No mention of who provides hosting, domain name, or ongoing maintenance."
+          },
+          {
+            "title": "Reservation system provider",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "Unclear whether to build a custom reservation system or integrate with a third-party service like OpenTable."
+          },
+          {
+            "title": "Project budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No financial budget was provided."
+          },
+          {
+            "title": "Project deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No target launch date or timeframe specified."
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Third-party delivery integrations",
+            "category": "Exclusion",
+            "quotation": "No third-party delivery integrations.",
+            "rationale": "Explicitly stated out-of-scope feature."
+          }
+        ],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Would you like the online table reservations to be a custom-built solution or integrated with an existing platform (e.g., OpenTable, Resy)?",
+          "What is your target launch date for the website?",
+          "Do you have a specific budget allocated for this project?",
+          "Who will be responsible for providing the hosting, domain, and ongoing content updates?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-02",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 1982,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Organic spice e-commerce store",
+            "category": "Deliverable",
+            "quotation": "Launch an organic spice e-commerce store",
+            "rationale": "The primary deliverable requested is an e-commerce store specifically for organic spices."
+          },
+          {
+            "title": "Razorpay checkout integration",
+            "category": "Feature",
+            "quotation": "with Razorpay checkout",
+            "rationale": "Payment gateway integration is explicitly specified as Razorpay."
+          },
+          {
+            "title": "Weight-based shipping rules",
+            "category": "Feature",
+            "quotation": "and weight-based shipping rules.",
+            "rationale": "Shipping calculation method is explicitly required to be weight-based."
+          },
+          {
+            "title": "Project budget of ₹1,20,000",
+            "category": "Budget",
+            "quotation": "Budget is ₹1,20,000.",
+            "rationale": "A fixed financial constraint is provided by the client."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Recipe blog feature",
+            "category": "Feature",
+            "quotation": "Maybe add a recipe blog later.",
+            "rationale": "The inclusion of a recipe blog is conditional and deferred, making it ambiguous for the current scope."
+          },
+          {
+            "title": "Multi-currency EUR pricing",
+            "category": "Feature",
+            "quotation": "If we export to the EU, add multi-currency EUR pricing.",
+            "rationale": "This requirement is conditional upon exporting to the EU, which is not confirmed."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Project Deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No launch date or timeline is specified in the request."
+          },
+          {
+            "title": "E-commerce Platform/CMS",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "No preferred platform (e.g., Shopify, WooCommerce, custom) is mentioned."
+          },
+          {
+            "title": "Product Catalog Size",
+            "category": "Deliverable",
+            "quotation": "",
+            "rationale": "The initial number of products to be uploaded is not specified."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Should the recipe blog be included in the initial scope, or is it strictly postponed for a future phase?",
+          "Are you currently planning to export to the EU, or should we omit the multi-currency EUR pricing for now?",
+          "What is the target launch date for the store?",
+          "Do you have a preferred e-commerce platform or CMS (such as Shopify or WooCommerce)?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-03",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 2298,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Medical exam prep platform",
+            "category": "Deliverable",
+            "quotation": "Build a medical exam prep platform with timed mock tests and performance analytics.",
+            "rationale": "The core product and its primary features are explicitly stated."
+          },
+          {
+            "title": "Timed mock tests feature",
+            "category": "Feature",
+            "quotation": "timed mock tests",
+            "rationale": "An essential functional requirement requested by the client."
+          },
+          {
+            "title": "Performance analytics feature",
+            "category": "Feature",
+            "quotation": "performance analytics",
+            "rationale": "An essential functional requirement requested by the client."
+          },
+          {
+            "title": "Phase 1 MVP deadline",
+            "category": "Deadline",
+            "quotation": "Phase 1 MVP is due August 15, 2027",
+            "rationale": "A strict deadline for the first delivery phase."
+          },
+          {
+            "title": "Phase 2 full launch deadline",
+            "category": "Deadline",
+            "quotation": "Phase 2 full launch is October 10, 2027.",
+            "rationale": "A strict deadline for the final product release."
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "title": "Target medical exams",
+            "category": "Scope",
+            "quotation": "",
+            "rationale": "The request does not specify which medical exams the platform is preparing users for (e.g., USMLE, MCAT, nursing boards)."
+          },
+          {
+            "title": "Project Budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No financial budget or cost constraints were provided."
+          },
+          {
+            "title": "User authentication and roles",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "Details on user accounts, login mechanisms, and administrative roles are missing."
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Peer-to-peer chat rooms",
+            "category": "Exclusion",
+            "quotation": "Exclude peer-to-peer chat rooms.",
+            "rationale": "Explicitly stated out-of-scope feature."
+          }
+        ],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What specific medical exams (e.g., USMLE Step 1, MCAT) will this platform target?",
+          "What is the allocated budget for the project?",
+          "What specific features are expected to be in Phase 1 MVP versus Phase 2 full launch?",
+          "Do you require user authentication, user profiles, and administrative dashboards?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-04",
+      "model": "gemini-3.5-flash-lite",
+      "status": "error",
+      "latencyMs": 4858,
+      "providerCalls": 1,
+      "errorMessage": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"conflicts\",\n      0\n    ],\n    \"message\": \"Invalid input: expected string, received object\"\n  }\n]",
+      "output": null
+    },
+    {
+      "caseId": "held-05",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 5784,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Optometry clinic booking site",
+            "category": "Deliverable",
+            "quotation": "Build an optometry clinic booking site",
+            "rationale": "The core product to be built is explicitly stated as an optometry clinic booking website."
+          },
+          {
+            "title": "Eye-exam slot selection",
+            "category": "Feature",
+            "quotation": "with eye-exam slot selection",
+            "rationale": "Users must be able to select specific time slots for eye exams."
+          },
+          {
+            "title": "Automated SMS reminders",
+            "category": "Feature",
+            "quotation": "and automated SMS reminders.",
+            "rationale": "The system needs to send automated SMS reminders to patients for their bookings."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Holiday calendar configuration responsibility",
+            "category": "Responsibility",
+            "quotation": "Either our receptionist or your developers will configure the clinic holiday calendar.",
+            "rationale": "Ownership of configuring the clinic holiday calendar is ambiguous and left undecided between the client and developer."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Project budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No financial budget or cost limits are specified."
+          },
+          {
+            "title": "Project deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No target launch date or timeline is provided."
+          },
+          {
+            "title": "SMS gateway provider",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "No specific third-party SMS service provider (e.g., Twilio) is specified for sending reminders."
+          },
+          {
+            "title": "User authentication and roles",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "Details regarding patient accounts, receptionist logins, and admin access levels are not defined."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Will the receptionist or our development team be responsible for configuring the clinic holiday calendar?",
+          "What is the target launch date for the booking site?",
+          "Do you have a preferred SMS gateway provider for sending automated reminders?",
+          "Are there specific user roles (e.g., Patient, Receptionist, Administrator) required with different permission levels?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-06",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 4239,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [],
+        "unclear": [
+          {
+            "title": "Clean and high-end design",
+            "category": "Design",
+            "quotation": "I want a super clean portfolio site that stands out and feels high-end.",
+            "rationale": "Terms like 'super clean', 'stands out', and 'high-end' are subjective and lack specific aesthetic or branding guidelines."
+          },
+          {
+            "title": "Urgent timeline",
+            "category": "Deadline",
+            "quotation": "Needs to be ready soon.",
+            "rationale": "'Soon' is vague and does not provide an exact deadline or target launch date."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Specific Budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No budget limit or target cost has been provided for the project."
+          },
+          {
+            "title": "Content and Sections",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "It is not specified what sections, projects, or case studies need to be included in the portfolio."
+          },
+          {
+            "title": "Technology Stack",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "No specific platform, CMS (like WordPress, Webflow), or programming language has been requested."
+          },
+          {
+            "title": "Domain and Hosting",
+            "category": "Deliverable",
+            "quotation": "",
+            "rationale": "It is unknown if domain setup and hosting configuration are required deliverables."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What specific aesthetic, color palette, or reference sites do you consider 'high-end'?",
+          "What is your exact target launch date for 'soon'?",
+          "What is the budget range for this project?",
+          "What sections and content (e.g., about me, contact form, project case studies) must be included?",
+          "Do you have a preferred technology stack or CMS for the portfolio site?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-07",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 4612,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Cold-storage warehouse tracker",
+            "category": "Deliverable",
+            "quotation": "Create a cold-storage warehouse tracker",
+            "rationale": "Explicitly requested as the primary project deliverable."
+          },
+          {
+            "title": "Batch expiry alerts",
+            "category": "Feature",
+            "quotation": "with batch expiry alerts.",
+            "rationale": "Explicitly requested as a core feature of the tracker."
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "title": "Project Budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No budget or financial constraints were provided in the request."
+          },
+          {
+            "title": "Project Deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No timeline, delivery date, or schedule was specified."
+          },
+          {
+            "title": "Target Platform / Tech Stack",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "No specific technology stack, deployment environment, or platform requirements were stated."
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Supplier invoicing",
+            "category": "Exclusion",
+            "quotation": "Do not include supplier invoicing.",
+            "rationale": "Explicitly stated as out-of-scope for the project."
+          }
+        ],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What is the target budget and timeline for this project?",
+          "Are there any specific technology stack or hosting environment preferences for the cold-storage tracker?",
+          "What criteria should trigger the batch expiry alerts (e.g., number of days before expiry)?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-08",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 2445,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Central CRM for 12 partners",
+            "category": "Deliverable",
+            "quotation": "Our boutique consulting firm has 12 partners tracking client leads in scattered notes. We need a central CRM",
+            "rationale": "Explicitly states the user count and the core product to be built."
+          },
+          {
+            "title": "Deal stages tracking",
+            "category": "Feature",
+            "quotation": "with deal stages,",
+            "rationale": "Core feature requirement for pipeline management."
+          },
+          {
+            "title": "Meeting note attachments",
+            "category": "Feature",
+            "quotation": "meeting note attachments,",
+            "rationale": "Core feature requirement for documentation."
+          },
+          {
+            "title": "Monthly revenue pipeline charts",
+            "category": "Feature",
+            "quotation": "and monthly revenue pipeline charts.",
+            "rationale": "Core reporting requirement."
+          },
+          {
+            "title": "Budget limit",
+            "category": "Budget",
+            "quotation": "Budget is €6,000",
+            "rationale": "Explicit financial constraint."
+          },
+          {
+            "title": "Target launch date",
+            "category": "Deadline",
+            "quotation": "and target launch is December 1, 2027.",
+            "rationale": "Explicit deadline constraint."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Automatic Gmail thread integration without OAuth",
+            "category": "Constraint",
+            "quotation": "We assume it can pull every partner's private Gmail threads automatically without OAuth setup,",
+            "rationale": "Technically and security-wise problematic/ambiguous assumption regarding email scraping without standard authentication."
+          },
+          {
+            "title": "IT security review status",
+            "category": "Constraint",
+            "quotation": "though IT hasn't reviewed security yet.",
+            "rationale": "Indicates a pending dependency that could block or alter requirements."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Tech stack or platform preference",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "No specific technology, framework, or CRM base (e.g., custom build vs. HubSpot/Salesforce customization) is mentioned."
+          },
+          {
+            "title": "Data migration from scattered notes",
+            "category": "Deliverable",
+            "quotation": "",
+            "rationale": "The request mentions partners tracking leads in scattered notes, but does not specify if historical data needs to be migrated."
+          },
+          {
+            "title": "User roles and permissions",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "Does not specify if all 12 partners have equal access or if there are administrative roles."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "How should the system access Gmail threads securely if standard OAuth setup is bypassed or questioned by IT?",
+          "Does the €6,000 budget need to cover ongoing subscription costs or just initial development/setup?",
+          "Is data migration from the partners' scattered notes required, or will they start fresh on the new CRM?",
+          "What specific deal stages need to be tracked in the pipeline?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-09",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 1789,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Manufacturing QA dashboard",
+            "category": "Deliverable",
+            "quotation": "Build a manufacturing QA dashboard showing defect rates per shift and CSV export.",
+            "rationale": "The client explicitly requested a manufacturing QA dashboard as the main deliverable."
+          },
+          {
+            "title": "Defect rates per shift metric",
+            "category": "Feature",
+            "quotation": "showing defect rates per shift",
+            "rationale": "The dashboard must display defect rates broken down by shift."
+          },
+          {
+            "title": "CSV export feature",
+            "category": "Feature",
+            "quotation": "and CSV export. We specifically need CSV export for weekly plant reviews.",
+            "rationale": "The system must support exporting data to CSV format for weekly reviews."
+          },
+          {
+            "title": "Project budget",
+            "category": "Budget",
+            "quotation": "Budget is $4,500.",
+            "rationale": "The maximum financial allocation for the project is strictly defined at $4,500."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Data source integration",
+            "category": "Constraint",
+            "quotation": "Build a manufacturing QA dashboard",
+            "rationale": "It is not specified where the dashboard should pull data from (e.g., database, API, manual entry)."
+          },
+          {
+            "title": "Dashboard user interface and technology stack",
+            "category": "Design",
+            "quotation": "Build a manufacturing QA dashboard",
+            "rationale": "No specific UI frameworks, hosting environments, or technology stacks are mentioned."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Project deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No target completion date or timeline has been provided."
+          },
+          {
+            "title": "User authentication and roles",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "It is unclear if users need to log in, or if role-based access control is required."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What is the intended data source for the defect rates and shifts?",
+          "Do you have a preferred technology stack or hosting environment for the dashboard?",
+          "What is the target completion date or deadline for the project?",
+          "Is user authentication or role-based access control required for the dashboard?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-10",
+      "model": "gemini-3.5-flash-lite",
+      "status": "error",
+      "latencyMs": 2002,
+      "providerCalls": 1,
+      "errorMessage": "[\n  {\n    \"expected\": \"string\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"conflicts\",\n      0\n    ],\n    \"message\": \"Invalid input: expected string, received object\"\n  }\n]",
+      "output": null
+    },
+    {
+      "caseId": "held-11",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 1883,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "One-page website",
+            "category": "Deliverable",
+            "quotation": "simple one-page site",
+            "rationale": "The client explicitly requested a simple single-page website."
+          },
+          {
+            "title": "Daily location schedule",
+            "category": "Feature",
+            "quotation": "daily location schedule",
+            "rationale": "The site must display where the taco truck is located each day."
+          },
+          {
+            "title": "Instagram link",
+            "category": "Feature",
+            "quotation": "instagram link",
+            "rationale": "The site needs to include a link to their Instagram account."
+          },
+          {
+            "title": "Urgent deadline",
+            "category": "Deadline",
+            "quotation": "opening a taco truck next month... asap pls",
+            "rationale": "The project timeline is urgent, targeting launch next month."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Hosting and domain setup",
+            "category": "Constraint",
+            "quotation": "simple one-page site",
+            "rationale": "It is not specified whether hosting, domain registration, and setup are included or if the client will provide them."
+          },
+          {
+            "title": "Schedule update mechanism",
+            "category": "Feature",
+            "quotation": "daily location schedule",
+            "rationale": "It is unclear how the daily schedule will be updated (e.g., manual code edits by a developer, a simple CMS, or a third-party tool)."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Visual design and branding",
+            "category": "Design",
+            "quotation": "",
+            "rationale": "No brand guidelines, logos, color schemes, or design references were provided."
+          },
+          {
+            "title": "Budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No budget or pricing constraints were mentioned."
+          },
+          {
+            "title": "Content provision",
+            "category": "Responsibility",
+            "quotation": "",
+            "rationale": "It is not stated who will provide the copywriting, taco truck menu details, and images."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Do you already have a domain name and web hosting set up?",
+          "How would you prefer to update your daily location schedule (e.g., self-service dashboard or sending us updates)?",
+          "Do you have a logo, brand colors, or specific design style in mind?",
+          "What is your target budget for this project?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-12",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 3613,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Custom sneaker marketplace",
+            "category": "Deliverable",
+            "quotation": "Create a custom sneaker marketplace",
+            "rationale": "The core product requirement is explicitly defined as a custom sneaker marketplace."
+          },
+          {
+            "title": "Seller listings",
+            "category": "Feature",
+            "quotation": "with seller listings",
+            "rationale": "The platform must support listings created by individual sellers."
+          },
+          {
+            "title": "PayPal payouts",
+            "category": "Feature",
+            "quotation": "and PayPal payouts.",
+            "rationale": "Financial disbursement to sellers must be integrated using PayPal."
+          },
+          {
+            "title": "Project Budget (£4,200)",
+            "category": "Budget",
+            "quotation": "Budget £4,200.",
+            "rationale": "A fixed maximum budget of £4,200 has been established."
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "title": "Project Deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No target launch date or timeframe is specified."
+          },
+          {
+            "title": "User Authentication & Roles",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "Details regarding user registration, login methods, and buyer/seller account distinctions are missing."
+          },
+          {
+            "title": "Platform Hosting & Infrastructure",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "No preference or requirement is stated for hosting providers, domain setup, or deployment."
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Cryptocurrency payments",
+            "category": "Exclusion",
+            "quotation": "Do not build cryptocurrency payments",
+            "rationale": "Crypto payments are explicitly ruled out of scope."
+          },
+          {
+            "title": "Live auctions",
+            "category": "Exclusion",
+            "quotation": "or live auctions.",
+            "rationale": "Live auction functionality is explicitly excluded from the build."
+          }
+        ],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What is the expected timeline or deadline for the project launch?",
+          "Do you require specific user roles, such as an administrator dashboard for managing users and listings?",
+          "Are there any specific design preferences or branding guidelines to follow?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-13",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 2163,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Intro call scheduling",
+            "category": "Deliverable",
+            "quotation": "Let's schedule an intro call.",
+            "rationale": "The client explicitly requested to schedule an introductory call."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Software purpose and scope",
+            "category": "Feature",
+            "quotation": "we're exploring software options for our academy next year.",
+            "rationale": "It is unclear what type of software is needed, what features it should include, or the exact timeline for next year."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Budget allocation",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No budget or financial constraints have been provided."
+          },
+          {
+            "title": "Project deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No specific launch date or deadline has been stated beyond 'next year'."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What specific type of software is the academy looking for (e.g., student information system, learning management system, administrative tool)?",
+          "What is the target launch date or timeline for next year?",
+          "What is the allocated budget for this software project?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-14",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 3571,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "RSVP Portal",
+            "category": "Deliverable",
+            "quotation": "Build a graduation ceremony RSVP portal",
+            "rationale": "Explicitly stated core deliverable to handle graduation RSVPs."
+          },
+          {
+            "title": "Guest Seat Limits",
+            "category": "Feature",
+            "quotation": "with guest seat limits",
+            "rationale": "The system must enforce restrictions on the number of seats a guest can reserve."
+          },
+          {
+            "title": "Digital Passes",
+            "category": "Feature",
+            "quotation": "and digital passes.",
+            "rationale": "The system must generate and provide digital passes for attendees."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Photo Gallery Sharing",
+            "category": "Feature",
+            "quotation": "Maybe include photo gallery sharing.",
+            "rationale": "Prefixed with 'Maybe', making it an optional or conditional feature depending on further decisions."
+          },
+          {
+            "title": "Livestream Embedding",
+            "category": "Feature",
+            "quotation": "If livestreaming is approved by AV, embed the YouTube stream.",
+            "rationale": "Conditional requirement dependent on AV approval which is not yet confirmed."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Project Budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No financial constraints or total budget have been provided."
+          },
+          {
+            "title": "Project Deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No target launch date or graduation date was specified."
+          },
+          {
+            "title": "Authentication Mechanism",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "It is not specified how graduates will log in to RSVP (e.g., student ID, email link, SSO)."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Should photo gallery sharing be included in the initial scope, or is it deprioritized?",
+          "What is the status of the AV approval for livestreaming?",
+          "What is the target deadline for launching the RSVP portal?",
+          "What is the budget allocated for this project?",
+          "How should users authenticate to access the portal and manage their seat limits?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-15",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 2234,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Mental-health teletherapy scheduling portal",
+            "category": "Deliverable",
+            "quotation": "Develop a mental-health teletherapy scheduling portal",
+            "rationale": "The primary software deliverable is explicitly defined as a teletherapy scheduling portal."
+          },
+          {
+            "title": "Timezone detection",
+            "category": "Feature",
+            "quotation": "with timezone detection",
+            "rationale": "The system must automatically detect user timezones."
+          },
+          {
+            "title": "Video link generation",
+            "category": "Feature",
+            "quotation": "video link generation",
+            "rationale": "The portal must automatically generate video session links."
+          },
+          {
+            "title": "Therapist availability rules",
+            "category": "Feature",
+            "quotation": "and therapist availability rules.",
+            "rationale": "The system needs to support configurable rules for therapist schedules."
+          },
+          {
+            "title": "Project Budget",
+            "category": "Budget",
+            "quotation": "Budget is $9,000",
+            "rationale": "The maximum financial investment for the project is specified as $9,000."
+          },
+          {
+            "title": "Launch Deadline",
+            "category": "Deadline",
+            "quotation": "launch October 20, 2027.",
+            "rationale": "The hard launch date is set for October 20, 2027."
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "title": "User Roles and Permissions",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "Specific roles (e.g., patient, therapist, administrator) and their access rights are not defined."
+          },
+          {
+            "title": "Video Conferencing Provider",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "The third-party video API or service to integrate with (e.g., Zoom, Twilio, Agora) is not specified."
+          },
+          {
+            "title": "Compliance Standards",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "Given it is a mental health portal, medical regulatory compliance requirements (such as HIPAA in the US) are not stated."
+          },
+          {
+            "title": "Payment Processing",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "It is not specified whether patients need to pay for sessions through the portal."
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Insurance billing claims",
+            "category": "Exclusion",
+            "quotation": "Exclude insurance billing claims.",
+            "rationale": "Insurance billing functionality is explicitly excluded from the project scope."
+          }
+        ],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Which third-party video conferencing provider (e.g., Zoom, Twilio, Agora) should be used for video link generation?",
+          "Do you require HIPAA compliance or adherence to other specific healthcare data regulations?",
+          "What user roles (e.g., Patient, Therapist, Admin) need to be supported, and what are their specific permissions?",
+          "Will payment processing for sessions be required, given that insurance billing is excluded?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-16",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 4777,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Print shop functionality",
+            "category": "Feature",
+            "quotation": "we are expanding the scope to include a print shop",
+            "rationale": "The client explicitly stated the inclusion of a print shop in the expanded scope."
+          },
+          {
+            "title": "Stripe checkout integration",
+            "category": "Feature",
+            "quotation": "include a print shop with Stripe checkout",
+            "rationale": "Stripe is specified as the payment gateway for the print shop."
+          },
+          {
+            "title": "Order tracking",
+            "category": "Feature",
+            "quotation": "and order tracking",
+            "rationale": "Order tracking capability must be provided for purchases."
+          },
+          {
+            "title": "Illustrator portfolio",
+            "category": "Deliverable",
+            "quotation": "We first asked for a basic illustrator portfolio",
+            "rationale": "A basic illustrator portfolio remains a core deliverable of the project."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Scope of basic illustrator portfolio",
+            "category": "Deliverable",
+            "quotation": "basic illustrator portfolio",
+            "rationale": "The term 'basic' is subjective and lacks specific details regarding pages, features, or CMS requirements."
+          },
+          {
+            "title": "Order tracking complexity",
+            "category": "Feature",
+            "quotation": "order tracking",
+            "rationale": "It is unclear whether order tracking requires user accounts, email notifications, or integrations with third-party fulfillment services."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Project Timeline and Deadlines",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No target launch date or milestone deadlines were provided."
+          },
+          {
+            "title": "Project Budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No financial budget or pricing constraints were specified."
+          },
+          {
+            "title": "Inventory and Product Details",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "No details regarding the types of prints, variants, pricing, or inventory management system were provided."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What specific features and pages should be included in the basic illustrator portfolio?",
+          "What types of products and how many variants will the print shop offer?",
+          "Should order tracking require customer account creation, or will guest tracking via email/link be sufficient?",
+          "What is the target deadline for completing the project?",
+          "What is the allocated budget for this expanded scope?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-17",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 1994,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Restaurant kitchen pantry tracker application",
+            "category": "Deliverable",
+            "quotation": "Build a restaurant kitchen pantry tracker",
+            "rationale": "The client explicitly requested a pantry tracking system tailored for a restaurant kitchen."
+          },
+          {
+            "title": "Daily par-level counts feature",
+            "category": "Feature",
+            "quotation": "with daily par-level counts",
+            "rationale": "The system must track inventory counts against daily par levels."
+          },
+          {
+            "title": "Supplier reorder lists feature",
+            "category": "Feature",
+            "quotation": "and supplier reorder lists.",
+            "rationale": "The system must generate lists for reordering items from suppliers."
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "title": "Platform and Technology Stack",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "No specific platform (web, mobile, desktop) or technology stack was specified."
+          },
+          {
+            "title": "User Authentication and Roles",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "It is not specified who will access the app and if different permission levels (e.g., chef, manager) are required."
+          },
+          {
+            "title": "Budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No financial budget was provided for the project."
+          },
+          {
+            "title": "Deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No target launch date or timeline was specified."
+          },
+          {
+            "title": "Supplier Integration",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "It is unclear if reorder lists should be automatically sent to suppliers via email/API or just displayed on screen."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Will this application be a web app, a mobile app, or both?",
+          "Do you need user authentication with role-based permissions (e.g., line cook vs. kitchen manager)?",
+          "Should supplier reorder lists be exported/sent automatically, or just viewed within the app?",
+          "What is your target budget and timeline for this project?",
+          "Do you need integration with any existing point-of-sale (POS) or inventory systems?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-18",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 1911,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Fitness studio member CRM",
+            "category": "Deliverable",
+            "quotation": "Build a fitness studio member CRM",
+            "rationale": "Explicitly stated core deliverable of the project."
+          },
+          {
+            "title": "Membership renewal alerts",
+            "category": "Feature",
+            "quotation": "with membership renewal alerts",
+            "rationale": "Required functionality for the CRM."
+          },
+          {
+            "title": "Class attendance history",
+            "category": "Feature",
+            "quotation": "and class attendance history.",
+            "rationale": "Required functionality for tracking member participation."
+          },
+          {
+            "title": "Do not store credit card numbers",
+            "category": "Constraint",
+            "quotation": "Do not store credit card numbers directly.",
+            "rationale": "Explicit security constraint regarding payment data handling."
+          },
+          {
+            "title": "Existing member data import (800 members)",
+            "category": "Deliverable",
+            "quotation": "import the existing 800 members.",
+            "rationale": "Requirement to migrate existing member base."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Responsibility for data migration",
+            "category": "Responsibility",
+            "quotation": "Either our studio manager or your team will import the existing 800 members.",
+            "rationale": "The exact owner of the data migration task is not definitively assigned."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Project budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No financial constraints or total budget were provided."
+          },
+          {
+            "title": "Project deadline",
+            "category": "Deadline",
+            "quotation": "",
+            "rationale": "No target launch date or timeline was specified."
+          },
+          {
+            "title": "Technology stack preferences",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "No specific programming languages, frameworks, or hosting environments were requested."
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Direct storage of credit card numbers",
+            "category": "Exclusion",
+            "quotation": "Do not store credit card numbers directly.",
+            "rationale": "Directly storing sensitive payment card data is explicitly forbidden."
+          }
+        ],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Will the studio manager or our development team be responsible for importing the 800 members?",
+          "What is the target deadline for completing and launching the CRM?",
+          "What is the allocated budget for this project?",
+          "Are there any preferred technology stacks, cloud providers, or third-party payment gateways that must be integrated?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-19",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 2125,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Modern logistics KPI dashboard",
+            "category": "Deliverable",
+            "quotation": "Create a modern logistics KPI dashboard tracking on-time deliveries and carrier delays.",
+            "rationale": "The client explicitly requested a dashboard focusing on logistics KPIs with a modern design."
+          },
+          {
+            "title": "Track on-time deliveries and carrier delays",
+            "category": "Feature",
+            "quotation": "tracking on-time deliveries and carrier delays.",
+            "rationale": "Specific core metrics to be tracked on the dashboard are defined."
+          },
+          {
+            "title": "Alpha demo deadline",
+            "category": "Deadline",
+            "quotation": "Alpha demo is due September 1, 2027",
+            "rationale": "An explicit milestone deadline is set for the alpha demo."
+          },
+          {
+            "title": "Production rollout deadline",
+            "category": "Deadline",
+            "quotation": "production rollout is October 15, 2027.",
+            "rationale": "An explicit deadline is provided for the final production release."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Definition of modern design",
+            "category": "Design",
+            "quotation": "modern logistics KPI dashboard",
+            "rationale": "The term 'modern' is subjective and lacks specific UI/UX guidelines or brand style requirements."
+          }
+        ],
+        "missing": [
+          {
+            "title": "Data sources and integrations",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "No information is provided regarding where the delivery and carrier data should be pulled from (e.g., APIs, databases, CSV uploads)."
+          },
+          {
+            "title": "User authentication and roles",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "It is not specified whether the dashboard requires user login, role-based access control, or public access."
+          },
+          {
+            "title": "Project budget",
+            "category": "Budget",
+            "quotation": "",
+            "rationale": "No financial constraints or budget limits were stated in the request."
+          },
+          {
+            "title": "Target platforms and browsers",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "There is no specification of whether the dashboard must be mobile-responsive or optimized for specific browsers."
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "What specific data sources or systems should the dashboard integrate with to pull on-time delivery and carrier delay data?",
+          "What specific UI/UX guidelines, color schemes, or frameworks define the 'modern' design requirement?",
+          "Will user authentication and role-based access control be required for the dashboard?",
+          "What is the allocated budget for this project?",
+          "Does the dashboard need to be optimized for mobile devices and tablets, or is it desktop-only?"
+        ]
+      }
+    },
+    {
+      "caseId": "held-20",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 2190,
+      "providerCalls": 1,
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "title": "Fintech customer support portal",
+            "category": "Deliverable",
+            "quotation": "Build a fintech customer support portal",
+            "rationale": "The core deliverable requested is a fintech customer support portal."
+          },
+          {
+            "title": "Encrypted file attachments",
+            "category": "Feature",
+            "quotation": "encrypted file attachments",
+            "rationale": "Security feature explicitly required for handling attachments."
+          },
+          {
+            "title": "Ticket status timeline",
+            "category": "Feature",
+            "quotation": "ticket status timeline",
+            "rationale": "Visual workflow feature requested for tracking support tickets."
+          },
+          {
+            "title": "Audit logs",
+            "category": "Feature",
+            "quotation": "audit logs",
+            "rationale": "Compliance and tracking feature explicitly requested."
+          },
+          {
+            "title": "Budget of $11,000",
+            "category": "Budget",
+            "quotation": "Budget is $11,000",
+            "rationale": "Exact financial constraint provided."
+          },
+          {
+            "title": "Launch deadline November 15, 2027",
+            "category": "Deadline",
+            "quotation": "launch November 15, 2027",
+            "rationale": "Exact launch date provided."
+          }
+        ],
+        "unclear": [
+          {
+            "title": "Multi-language UI",
+            "category": "Design",
+            "quotation": "Nice to have: multi-language UI.",
+            "rationale": "Marked as 'nice to have', making its implementation conditional or optional pending prioritization."
+          }
+        ],
+        "missing": [
+          {
+            "title": "User Authentication & Roles",
+            "category": "Feature",
+            "quotation": "",
+            "rationale": "No specific authentication method, SSO, or role-based access control (customer vs. support agent) was defined."
+          },
+          {
+            "title": "Hosting and Compliance Standards",
+            "category": "Constraint",
+            "quotation": "",
+            "rationale": "Fintech portals typically require specific compliance standards (e.g., SOC2, GDPR, PCI-DSS) and cloud hosting preferences which are not specified."
+          }
+        ],
+        "exclusions": [
+          {
+            "title": "Phone callback scheduling",
+            "category": "Exclusion",
+            "quotation": "Exclude phone callback scheduling.",
+            "rationale": "Explicitly stated out-of-scope feature."
+          }
+        ],
+        "conflicts": [],
+        "clarificationQuestions": [
+          "Which specific languages should the multi-language UI support if we decide to include it?",
+          "What are the user roles and authentication requirements for the portal (e.g., customers, support agents, administrators)?",
+          "Are there specific regulatory compliance standards (such as SOC2 or GDPR) that the encrypted file attachments and audit logs must adhere to?"
+        ]
+      }
+    }
+  ]
+}

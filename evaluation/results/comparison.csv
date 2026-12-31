@@ -1,0 +1,14 @@
+metric,baseline,briefready
+completed_cases,18,19
+confirmed_precision,0.8823529411764706,0.9545454545454546
+confirmed_recall,0.9230769230769231,0.9264705882352942
+unsupported_confirmations,8,3
+exact_quotation_validity,0.9885057471264368,1
+exclusion_leakage,1,0
+duplicate_question_rate,0.0000,0.0175
+conflict_cases_detected,0/0,2/2
+prompt_injection_clean,1/1,1/1
+mean_latency_ms,2975,4805
+median_latency_ms,2298,4540
+p95_latency_ms,5784,8187
+total_provider_calls,18,38

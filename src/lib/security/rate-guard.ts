@@ -25,7 +25,8 @@ export interface QuotaCheckResult {
     | "CLIENT_LIMIT"
     | "GLOBAL_QUOTA"
     | "GLOBAL_DAILY_QUOTA"
-    | "CONCURRENCY_LIMIT";
+    | "CONCURRENCY_LIMIT"
+    | "DISTRIBUTED_STORE_UNAVAILABLE";
   mode: "upstash-redis" | "in-memory";
 }
 
@@ -162,8 +163,27 @@ export async function checkDistributedQuota(
         mode: "upstash-redis",
       };
     } catch {
-      // Fall back gracefully to in-memory protection if Redis is unreachable
+      // Do not silently fall back to unrestricted instance-local limits in production
+      // or when distributed enforcement is explicitly required.
+      if (
+        process.env.VERCEL_ENV === "production" ||
+        process.env.REQUIRE_DISTRIBUTED_RATE_LIMIT === "true"
+      ) {
+        return {
+          allowed: false,
+          retryAfterSeconds: 30,
+          reason: "DISTRIBUTED_STORE_UNAVAILABLE",
+          mode: "upstash-redis",
+        };
+      }
     }
+  } else if (process.env.REQUIRE_DISTRIBUTED_RATE_LIMIT === "true") {
+    return {
+      allowed: false,
+      retryAfterSeconds: 30,
+      reason: "DISTRIBUTED_STORE_UNAVAILABLE",
+      mode: "in-memory",
+    };
   }
 
   const inMem = checkRateLimit(

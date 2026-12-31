@@ -1,0 +1,749 @@
+{
+  "runner": "briefready-pipeline",
+  "dataset": "development",
+  "datasetVersion": "1.0.0",
+  "model": "gemini-3.5-flash-lite",
+  "generatedAt": "2026-12-31T07:11:00.209Z",
+  "totalCasesInSplit": 30,
+  "attemptedCases": 3,
+  "results": [
+    {
+      "caseId": "dev-01",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 10850,
+      "providerCalls": 2,
+      "retryCount": 0,
+      "verificationStatus": "Verified",
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "id": "C1",
+            "title": "Restaurant website deliverable",
+            "description": "Build a restaurant website",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "restaurant website",
+                "sourceId": "req-development-dev-01",
+                "startOffset": 8,
+                "endOffset": 26
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C2",
+            "title": "Online table booking feature",
+            "description": "Include online table booking functionality",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "online table booking",
+                "sourceId": "req-development-dev-01",
+                "startOffset": 32,
+                "endOffset": 52
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C3",
+            "title": "Digital menu feature",
+            "description": "Include a digital menu",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "digital menu",
+                "sourceId": "req-development-dev-01",
+                "startOffset": 59,
+                "endOffset": 71
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C4",
+            "title": "Mobile compatibility requirement",
+            "description": "It must work on mobile devices",
+            "status": "Confirmed",
+            "category": "Constraint",
+            "evidence": [
+              {
+                "quotation": "work on mobile",
+                "sourceId": "req-development-dev-01",
+                "startOffset": 81,
+                "endOffset": 95
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C6",
+            "title": "Launch deadline",
+            "description": "Launch by October 15, 2027",
+            "status": "Confirmed",
+            "category": "Deadline",
+            "evidence": [
+              {
+                "quotation": "October 15, 2027",
+                "sourceId": "req-development-dev-01",
+                "startOffset": 124,
+                "endOffset": 140
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [
+          {
+            "id": "C5",
+            "title": "Visual style ('modern')",
+            "description": "The website should look modern (The term 'modern' is subjective and vague, properly classified as ambiguous modality.)",
+            "status": "Unclear",
+            "category": "Design",
+            "evidence": [
+              {
+                "quotation": "modern",
+                "sourceId": "req-development-dev-01",
+                "startOffset": 102,
+                "endOffset": 108
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "missing": [
+          {
+            "id": "MD1",
+            "title": "Budget",
+            "description": "To be confirmed — No financial budget or cost constraint was provided in the request.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "MD3",
+            "title": "Hosting and Ownership",
+            "description": "To be confirmed — No details were mentioned regarding domain registration, hosting provider preferences, or code/account ownership.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "MD4",
+            "title": "Table Booking Implementation",
+            "description": "To be confirmed — The specific mechanics of the online table booking system (e.g., third-party service integration vs. custom database system) are unspecified.",
+            "status": "Missing",
+            "category": "Feature",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupportedCount": 0,
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "C1",
+            "title": "Restaurant website deliverable",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "C2",
+            "title": "Online table booking feature",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "C3",
+            "title": "Digital menu feature",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-MD1",
+            "priority": "Blocking",
+            "question": "What is the total budget for this restaurant website project?",
+            "rationale": "To be confirmed — No financial budget or cost constraint was provided in the request.",
+            "relatedRequirementIds": [
+              "MD1"
+            ]
+          },
+          {
+            "id": "q-MD3",
+            "priority": "Blocking",
+            "question": "Who will handle domain registration and hosting, and do you have a preferred hosting provider?",
+            "rationale": "To be confirmed — No details were mentioned regarding domain registration, hosting provider preferences, or code/account ownership.",
+            "relatedRequirementIds": [
+              "MD3"
+            ]
+          },
+          {
+            "id": "q-MD4",
+            "priority": "Blocking",
+            "question": "Do you have a preferred third-party reservation system (like OpenTable or Resy) to integrate, or should it be a custom-built booking form?",
+            "rationale": "To be confirmed — The specific mechanics of the online table booking system (e.g., third-party service integration vs. custom database system) are unspecified.",
+            "relatedRequirementIds": [
+              "MD4",
+              "C5"
+            ]
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Important",
+            "question": "What platform or format should be used to manage the digital menu updates (e.g., a simple CMS, PDF upload, or custom admin panel)?",
+            "rationale": "Determines whether additional backend management interfaces need to be built.",
+            "relatedRequirementIds": [
+              "C5"
+            ]
+          },
+          {
+            "id": "q-C5",
+            "priority": "Refinement",
+            "question": "Clarify specific design preferences or style guidelines that define 'modern' for this project.",
+            "rationale": "The website should look modern (The term 'modern' is subjective and vague, properly classified as ambiguous modality.)",
+            "relatedRequirementIds": [
+              "C5"
+            ]
+          }
+        ],
+        "readiness": {
+          "readinessState": "Needs clarification",
+          "confirmedCount": 5,
+          "unclearCount": 1,
+          "missingCount": 3,
+          "unsupportedCount": 0,
+          "unresolvedBlockersCount": 3,
+          "detectedConflictsCount": 0,
+          "exclusionsCount": 0
+        }
+      }
+    },
+    {
+      "caseId": "dev-02",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 9615,
+      "providerCalls": 2,
+      "retryCount": 0,
+      "verificationStatus": "Verified",
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "id": "c1",
+            "title": "Online store deliverable",
+            "description": "Build an online store for handmade ceramics.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "online store for handmade ceramics",
+                "sourceId": "req-development-dev-02",
+                "startOffset": 10,
+                "endOffset": 44
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c2",
+            "title": "Stripe checkout feature",
+            "description": "Integrate Stripe checkout functionality.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "Stripe checkout",
+                "sourceId": "req-development-dev-02",
+                "startOffset": 50,
+                "endOffset": 65
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c3",
+            "title": "Product filtering feature",
+            "description": "Include product filtering capabilities.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "product filtering",
+                "sourceId": "req-development-dev-02",
+                "startOffset": 70,
+                "endOffset": 87
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [
+          {
+            "id": "c4",
+            "title": "Customer reviews feature",
+            "description": "Consider adding customer reviews at a later time. (The phrase 'Maybe add customer reviews later' uses conditional and optional language, so it must be marked ambiguous and optional.)",
+            "status": "Unclear",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "Maybe add customer reviews later.",
+                "sourceId": "req-development-dev-02",
+                "startOffset": 89,
+                "endOffset": 122
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "missing": [
+          {
+            "id": "md1",
+            "title": "Project Budget",
+            "description": "To be confirmed — The client did not provide any budget constraints or target figures.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "md2",
+            "title": "Project Deadline",
+            "description": "To be confirmed — No timeline or target launch date was specified.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "md3",
+            "title": "Design Direction",
+            "description": "To be confirmed — No design preferences or branding guidelines were mentioned.",
+            "status": "Missing",
+            "category": "Design",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [
+          {
+            "id": "c5",
+            "title": "Mobile app exclusion",
+            "description": "Exclude the creation of a mobile app.",
+            "status": "Confirmed",
+            "category": "Exclusion",
+            "evidence": [
+              {
+                "quotation": "No mobile app",
+                "sourceId": "req-development-dev-02",
+                "startOffset": 123,
+                "endOffset": 136
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c6",
+            "title": "Wholesale pricing exclusion",
+            "description": "Do not include wholesale pricing.",
+            "status": "Confirmed",
+            "category": "Exclusion",
+            "evidence": [
+              {
+                "quotation": "do not include wholesale pricing",
+                "sourceId": "req-development-dev-02",
+                "startOffset": 141,
+                "endOffset": 173
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "conflicts": [],
+        "unsupportedCount": 0,
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "c1",
+            "title": "Online store deliverable",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "c2",
+            "title": "Stripe checkout feature",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "c3",
+            "title": "Product filtering feature",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-md1",
+            "priority": "Blocking",
+            "question": "What is the total budget allocated for this online store project?",
+            "rationale": "To be confirmed — The client did not provide any budget constraints or target figures.",
+            "relatedRequirementIds": [
+              "md1",
+              "c4"
+            ]
+          },
+          {
+            "id": "q-md2",
+            "priority": "Blocking",
+            "question": "What is your target launch date or deadline for the online store?",
+            "rationale": "To be confirmed — No timeline or target launch date was specified.",
+            "relatedRequirementIds": [
+              "md2"
+            ]
+          },
+          {
+            "id": "q-c4",
+            "priority": "Important",
+            "question": "Confirm whether customer reviews should be included in the initial release or deferred to a future phase.",
+            "rationale": "Consider adding customer reviews at a later time. (The phrase 'Maybe add customer reviews later' uses conditional and optional language, so it must be marked ambiguous and optional.)",
+            "relatedRequirementIds": [
+              "c4"
+            ]
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Important",
+            "question": "Are there any specific inventory management or product catalog requirements for the handmade ceramics?",
+            "rationale": "Knowing how products and variations (like sizes or glaze colors) need to be managed helps define the backend requirements.",
+            "relatedRequirementIds": [
+              "c4"
+            ]
+          },
+          {
+            "id": "q-md3",
+            "priority": "Refinement",
+            "question": "Do you have any specific design preferences, branding guidelines, or reference sites for the handmade ceramics store?",
+            "rationale": "To be confirmed — No design preferences or branding guidelines were mentioned.",
+            "relatedRequirementIds": [
+              "md3"
+            ]
+          }
+        ],
+        "readiness": {
+          "readinessState": "Needs clarification",
+          "confirmedCount": 3,
+          "unclearCount": 1,
+          "missingCount": 3,
+          "unsupportedCount": 0,
+          "unresolvedBlockersCount": 2,
+          "detectedConflictsCount": 0,
+          "exclusionsCount": 2
+        }
+      }
+    },
+    {
+      "caseId": "dev-03",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "latencyMs": 12598,
+      "providerCalls": 2,
+      "retryCount": 0,
+      "verificationStatus": "Verified",
+      "errorMessage": null,
+      "output": {
+        "confirmed": [
+          {
+            "id": "cand-1",
+            "title": "Online coding bootcamp portal deliverable",
+            "description": "Development of an online coding bootcamp portal",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "online coding bootcamp portal",
+                "sourceId": "req-development-dev-03",
+                "startOffset": 11,
+                "endOffset": 40
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-2",
+            "title": "Video lessons feature",
+            "description": "Integration of video lessons into the portal",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "video lessons",
+                "sourceId": "req-development-dev-03",
+                "startOffset": 46,
+                "endOffset": 59
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-3",
+            "title": "Quizzes feature",
+            "description": "Implementation of quizzes for students",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "quizzes",
+                "sourceId": "req-development-dev-03",
+                "startOffset": 61,
+                "endOffset": 68
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-4",
+            "title": "Student certificates feature",
+            "description": "Generation and issuing of student certificates",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "student certificates",
+                "sourceId": "req-development-dev-03",
+                "startOffset": 74,
+                "endOffset": 94
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-5",
+            "title": "Project Budget",
+            "description": "Defined financial budget of ₹1,80,000",
+            "status": "Confirmed",
+            "category": "Budget",
+            "evidence": [
+              {
+                "quotation": "Budget is ₹1,80,000",
+                "sourceId": "req-development-dev-03",
+                "startOffset": 96,
+                "endOffset": 115
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [
+          {
+            "id": "cand-6",
+            "title": "Live Zoom integration",
+            "description": "Conditional inclusion of live Zoom integration if enrollment exceeds 500 students (The live Zoom integration feature is explicitly conditional upon enrollment exceeding 500 students.)",
+            "status": "Unclear",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "If enrollment exceeds 500 students, we will also need live Zoom integration.",
+                "sourceId": "req-development-dev-03",
+                "startOffset": 117,
+                "endOffset": 193
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "missing": [
+          {
+            "id": "miss-1",
+            "title": "Project Deadline",
+            "description": "To be confirmed — No timeline or delivery date has been specified.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "miss-2",
+            "title": "Hosting and Infrastructure",
+            "description": "To be confirmed — No details provided regarding hosting provider, server ownership, or deployment environment.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "miss-3",
+            "title": "Design Direction",
+            "description": "To be confirmed — No brand guidelines, UI/UX wireframes, or design preferences were provided.",
+            "status": "Missing",
+            "category": "Design",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupportedCount": 0,
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "cand-1",
+            "title": "Online coding bootcamp portal deliverable",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "cand-2",
+            "title": "Video lessons feature",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "cand-3",
+            "title": "Quizzes feature",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-4",
+            "requirementId": "cand-4",
+            "title": "Student certificates feature",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-miss-1",
+            "priority": "Blocking",
+            "question": "What is the target deadline or launch date for the coding bootcamp portal?",
+            "rationale": "To be confirmed — No timeline or delivery date has been specified.",
+            "relatedRequirementIds": [
+              "miss-1",
+              "cand-6"
+            ]
+          },
+          {
+            "id": "q-miss-2",
+            "priority": "Blocking",
+            "question": "Where should the portal be hosted, and who will be responsible for setting up the cloud infrastructure?",
+            "rationale": "To be confirmed — No details provided regarding hosting provider, server ownership, or deployment environment.",
+            "relatedRequirementIds": [
+              "miss-2",
+              "cand-6"
+            ]
+          },
+          {
+            "id": "q-cand-6",
+            "priority": "Important",
+            "question": "Please clarify the exact expectations for: Live Zoom integration.",
+            "rationale": "Conditional inclusion of live Zoom integration if enrollment exceeds 500 students (The live Zoom integration feature is explicitly conditional upon enrollment exceeding 500 students.)",
+            "relatedRequirementIds": [
+              "cand-6"
+            ]
+          },
+          {
+            "id": "q-miss-3",
+            "priority": "Refinement",
+            "question": "Do you have existing brand guidelines or UI/UX designs, or should the design be created from scratch?",
+            "rationale": "To be confirmed — No brand guidelines, UI/UX wireframes, or design preferences were provided.",
+            "relatedRequirementIds": [
+              "miss-3"
+            ]
+          },
+          {
+            "id": "q-raw-3",
+            "priority": "Refinement",
+            "question": "How should the student certificates be generated and verified (e.g., automated PDF generation upon course completion)?",
+            "rationale": "More details on certificate generation help define exact technical acceptance criteria.",
+            "relatedRequirementIds": [
+              "cand-6"
+            ]
+          }
+        ],
+        "readiness": {
+          "readinessState": "Needs clarification",
+          "confirmedCount": 5,
+          "unclearCount": 1,
+          "missingCount": 3,
+          "unsupportedCount": 0,
+          "unresolvedBlockersCount": 2,
+          "detectedConflictsCount": 0,
+          "exclusionsCount": 0
+        }
+      }
+    }
+  ]
+}

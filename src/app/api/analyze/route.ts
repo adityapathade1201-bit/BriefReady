@@ -80,25 +80,32 @@ export async function POST(request: Request) {
     );
   }
 
-  const clientIp = extractTrustedClientKey(request);
-
-  // /api/analyze executes up to 2 bounded Gemini calls (extraction + semantic verification)
-  const quota = await checkDistributedQuota(clientIp, 2);
-  if (!quota.allowed) {
-    const res = errorResponse(
+  let rawBody: string;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return errorResponse(
       requestId,
-      "RATE_LIMITED",
-      `Analysis quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
-      true,
-      429
+      "INVALID_JSON",
+      "Unable to read request body.",
+      false,
+      400
     );
-    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
-    return res;
+  }
+
+  if (Buffer.byteLength(rawBody, "utf8") > MAX_REQUEST_BODY_BYTES) {
+    return errorResponse(
+      requestId,
+      "INPUT_TOO_LONG",
+      "Request payload exceeds the maximum allowed size.",
+      false,
+      413
+    );
   }
 
   let parsedBody: unknown;
   try {
-    parsedBody = await request.json();
+    parsedBody = JSON.parse(rawBody);
   } catch {
     return errorResponse(
       requestId,
@@ -107,6 +114,26 @@ export async function POST(request: Request) {
       false,
       400
     );
+  }
+
+  const clientIp = extractTrustedClientKey(request);
+
+  // /api/analyze executes up to 2 bounded Gemini steps (extraction + verification),
+  // each with at most 1 controlled retry (4 worst-case provider calls).
+  const quota = await checkDistributedQuota(clientIp, 4);
+  if (!quota.allowed) {
+    const isUnavailable = quota.reason === "DISTRIBUTED_STORE_UNAVAILABLE";
+    const res = errorResponse(
+      requestId,
+      isUnavailable ? "RATE_LIMITED" : "RATE_LIMITED",
+      isUnavailable
+        ? `Rate-limiting service is temporarily unavailable. Please retry in ${quota.retryAfterSeconds} seconds.`
+        : `Analysis quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
+      true,
+      isUnavailable ? 503 : 429
+    );
+    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
+    return res;
   }
 
   const config = getPublicAppConfig();

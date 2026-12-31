@@ -58,24 +58,32 @@ export async function POST(request: Request) {
     );
   }
 
-  const clientIp = extractTrustedClientKey(request);
-
-  const quota = await checkDistributedQuota(clientIp, 1);
-  if (!quota.allowed) {
-    const res = errorResponse(
+  let rawBody: string;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return errorResponse(
       requestId,
-      "RATE_LIMITED",
-      `Clarification quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
-      true,
-      429
+      "INVALID_JSON",
+      "Unable to read request body.",
+      false,
+      400
     );
-    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
-    return res;
+  }
+
+  if (Buffer.byteLength(rawBody, "utf8") > MAX_REQUEST_BODY_BYTES) {
+    return errorResponse(
+      requestId,
+      "INPUT_TOO_LONG",
+      "Request payload exceeds the maximum allowed size.",
+      false,
+      413
+    );
   }
 
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(rawBody);
   } catch {
     return errorResponse(
       requestId,
@@ -84,6 +92,25 @@ export async function POST(request: Request) {
       false,
       400
     );
+  }
+
+  const clientIp = extractTrustedClientKey(request);
+
+  // /api/clarify executes 1 bounded Gemini verification step with at most 1 retry (2 worst-case calls).
+  const quota = await checkDistributedQuota(clientIp, 2);
+  if (!quota.allowed) {
+    const isUnavailable = quota.reason === "DISTRIBUTED_STORE_UNAVAILABLE";
+    const res = errorResponse(
+      requestId,
+      isUnavailable ? "RATE_LIMITED" : "RATE_LIMITED",
+      isUnavailable
+        ? `Rate-limiting service is temporarily unavailable. Please retry in ${quota.retryAfterSeconds} seconds.`
+        : `Clarification quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
+      true,
+      isUnavailable ? 503 : 429
+    );
+    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
+    return res;
   }
 
   const parsed = ClarificationVerifyRequestSchema.safeParse(body);
