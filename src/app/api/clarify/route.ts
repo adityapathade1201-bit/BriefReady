@@ -10,6 +10,8 @@ import { checkRateLimit } from "@/lib/security/rate-guard";
 import { ClarificationVerifyRequestSchema } from "@/schemas/clarification";
 import type { AnalyzeErrorCode, AnalyzeErrorResponse } from "@/types/extraction";
 
+export const maxDuration = 30;
+
 function errorResponse(
   requestId: string,
   code: AnalyzeErrorCode,

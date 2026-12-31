@@ -7,6 +7,8 @@ import { checkRateLimit } from "@/lib/security/rate-guard";
 import { validateAnalyzeInput } from "@/lib/validation/analyze-request";
 import type { AnalyzeErrorCode, AnalyzeErrorResponse } from "@/types/extraction";
 
+export const maxDuration = 30;
+
 function errorResponse(
   requestId: string,
   code: AnalyzeErrorCode,

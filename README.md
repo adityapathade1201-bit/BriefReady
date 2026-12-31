@@ -1,18 +1,63 @@
 # BriefReady
 
-**Evidence-Based AI Project Brief Builder**
-Team **Apex_Legends** — MeetAndHack Hackathon 2026-2027
+**Evidence-grounded AI project brief generator that converts vague client requests into verified requirements, actionable clarification questions, and editable project briefs.**
 
-BriefReady converts vague client project requests into structured, editable project briefs by classifying every requirement as **Confirmed**, **Unclear**, or **Missing**—with deterministic source-evidence verification, semantic checking, an interactive Source Evidence Inspector, a targeted Client Clarification Loop, and Markdown/JSON export.
+Built by team **Apex_Legends** for the **MeetAndHack Hackathon 2026-2027**.
 
-> **Current Status: Phase 4 (Interactive Brief Editor, Client Clarification, and Export)**
+---
 
-## Local Setup
+## Problem Statement
+
+Freelancers, software agencies, and small project teams frequently receive unstructured, ambiguous, and incomplete client requests. Standard AI summarizers often invent missing details or silently treat vague wishes ("make it modern", "ASAP") and optional ideas ("we might add a mobile app later") as committed project scope.
+
+## Implemented Solution
+
+BriefReady separates **extraction** from **evidence verification**:
+
+1. **Paste Client Request:** Raw client text is preserved verbatim as an immutable source document.
+2. **Structured AI Extraction:** Server-side Gemini (`@google/genai`, `gemini-3.5-flash-lite`) extracts candidate deliverables, constraints, exclusions, ambiguities, and missing decisions.
+3. **Deterministic Source & Semantic Verification:** Every extracted claim is checked verbatim on the server for exact `[startOffset..endOffset]` character offsets, then semantically verified against exclusions, conditional language, and contradictions.
+4. **Interactive Review & Clarification Loop:** Teams inspect highlighted source evidence, edit requirements with explicit `Human-Edited` provenance, resolve missing decisions via targeted client clarification verification (`POST /api/clarify`), and export clean Markdown or JSON briefs.
+
+## Main Features (Phases 0–4)
+
+- **Three-Way Classification:** `Confirmed` (green), `Unclear` (amber), and `Missing` (red) with visible text labels.
+- **Interactive Source Evidence Inspector:** XSS-safe `<mark>` highlighting across both the immutable original request and client clarification answers.
+- **Conflict Detection:** Flags contradictory statements (e.g., conflicting deadlines or budgets) without guessing which is correct.
+- **Editable Working Brief:** Inline requirement editing (downgrading edited `Confirmed` items to `Unclear`), manual requirement addition (pending evidence), `Restore Original`, and `Reset to AI Analysis`.
+- **Client Clarification Loop:** Per-question answer verification against existing confirmed scope.
+- **Copy & Export:** Copy brief, deliverables, or questions (with clipboard fallback), plus UTF-8 `.md` and `.json` downloads.
+
+## Technology Stack
+
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS v4, Lucide React
+- **AI:** Google Gemini API (`@google/genai`, server-only, `gemini-3.5-flash-lite`)
+- **Validation:** Zod
+- **Testing:** Vitest, Testing Library, Playwright
+- **Runtime:** Node.js `26.x` (declared in `package.json`)
+
+## Local Installation & Setup
 
 ```bash
-npm install
+git clone <YOUR_GITHUB_REPO_URL>
+cd BriefReady
+npm ci
 cp .env.example .env.local
-# Add GEMINI_API_KEY to .env.local (optional: set GEMINI_MODEL)
+```
+
+Add your server-only Gemini API key in `.env.local`:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.5-flash-lite
+MAX_INPUT_CHARACTERS=10000
+AI_REQUEST_TIMEOUT_MS=30000
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
@@ -20,19 +65,52 @@ Open:
 - Landing page: `http://localhost:3000`
 - Workspace: `http://localhost:3000/workspace`
 - Health endpoint: `http://localhost:3000/api/health`
-- Analyze endpoint: `POST http://localhost:3000/api/analyze`
-- Clarify endpoint: `POST http://localhost:3000/api/clarify`
 
-## Documentation
+## Available API Endpoints
+
+- `GET /api/health` — Returns service status and non-secret runtime limits (`maxInputCharacters`, `aiRequestTimeoutMs`, `aiConfigured`).
+- `POST /api/analyze` — Validates `{ requestText }`, extracts candidates, runs deterministic + semantic verification, and returns `VerifiedAnalyzeSuccessResponse`.
+- `POST /api/clarify` — Validates a client clarification answer against unresolved decisions and existing confirmed scope.
+
+## Testing Commands
+
+```bash
+npm run lint       # ESLint
+npm run typecheck  # TypeScript (tsc --noEmit)
+npm run test       # Vitest unit & mocked integration tests (45 tests)
+npm run test:e2e   # Playwright E2E tests (5 tests)
+npm run build      # Production Next.js build
+```
+
+## Current Limitations
+
+- **Session-Only Workspace:** Client requests and edits stay in memory for the active session (no database, authentication, or `localStorage` persistence).
+- **Instance-Local Rate Limiting:** `src/lib/security/rate-guard.ts` uses an in-memory sliding window per server instance; distributed serverless rate limiting (e.g., Upstash Redis / Vercel Firewall) is planned for Phase 6.
+- **Human Review Required:** AI semantic verification reduces unsupported assumptions but is not a formal guarantee; teams remain responsible for confirming final scope.
+
+## Roadmap
+
+- **Phases 0–4 (Completed):** Foundation, Gemini extraction, deterministic + semantic verification, interactive review workspace, brief editor, client clarification loop, and Markdown/JSON export.
+- **Phase 5 (In Progress):** Public GitHub repository, Vercel production deployment, and live production verification.
+- **Phase 6 (Planned):** Distributed rate limiting, multi-turn conflict reconciliation, and persistence options.
+
+## Team Contributions (Apex_Legends)
+
+- **Aditya Pathade:** Team Leader, AI architecture, backend, evidence verification, integration.
+- **Jaya Wankhede:** Product research, UI/UX, responsive frontend, user testing.
+- **Omkar Deshmukh:** Full-stack functionality, editable brief, testing, deployment, documentation.
+
+## Production URL
+
+_Pending Phase 5 Vercel deployment verification._
+
+## Additional Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
-- [UI/UX Architecture](docs/UI_UX_ARCHITECTURE.md)
 - [Brief Editor Architecture](docs/BRIEF_EDITOR_ARCHITECTURE.md)
 - [Client Clarification Workflow](docs/CLIENT_CLARIFICATION_WORKFLOW.md)
-- [AI Extraction Architecture](docs/AI_EXTRACTION_ARCHITECTURE.md)
 - [Evidence Verification Engine](docs/EVIDENCE_VERIFICATION_ENGINE.md)
 - [Requirement Classification Rules](docs/REQUIREMENT_CLASSIFICATION_RULES.md)
-- [Development Plan](docs/DEVELOPMENT_PLAN.md)
-- [Team Contributions](docs/CONTRIBUTIONS.md)
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
+- [Production Security](docs/PRODUCTION_SECURITY.md)
 - [Testing Guide](docs/TESTING.md)
-- [Phase 0–4 Reports](docs/PHASE_4_REPORT.md)
