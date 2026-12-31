@@ -1,29 +1,25 @@
 # BriefReady Testing Guide
 
-## Unit & Component Tests (Vitest)
+## Unit & Integration Tests (Vitest)
 
-Configuration: `vitest.config.ts` (jsdom environment, `@testing-library/jest-dom`).
-
-Run all unit tests:
+Run all unit & mocked integration tests:
 ```bash
 npm run test
 ```
 
-Current unit test suites (`tests/unit/`):
-- `brief-schemas.test.ts` — Validates `OriginalProjectRequest`, `SourceEvidence`, `ExtractedRequirement` (Confirmed/Unclear/Missing rules), `ConfirmedDeliverableItem` (exclusion guard), `StructuredProjectBrief`, and `AnalysisResponse`.
-- `health-route.test.ts` — Validates `GET /api/health` without `GEMINI_API_KEY`, confirms no secrets leak, and verifies `getAiServerConfig()` fails safely when unconfigured.
-- `pages.test.tsx` — Validates landing page and `WorkspaceShell` rendering, accessible labels, disabled Phase 1 action, and empty state.
+Test suites (`tests/unit/`):
+- `brief-schemas.test.ts` — Phase 0 `StructuredProjectBrief` & evidence-invariant schemas (8 tests).
+- `health-route.test.ts` — `GET /api/health` and server env validation (2 tests).
+- `pages.test.tsx` — Landing page and `WorkspaceShell` rendering (2 tests).
+- `source-checks.test.ts` — Verbatim quotation matching, offsets, rejected quotes, repeated quotes (4 tests).
+- `extraction-pipeline.test.ts` — Mocked extraction pipeline, retries, prompt injection, timeouts, rate limits (5 tests).
+- `semantic-verification.test.ts` — Empty candidate skip, unknown ID/malformed rejection, safe `VerificationIncomplete` fallback (3 tests).
+- `classification-and-brief.test.ts` — Confirmed/Unclear/Missing/Unsupported/Exclusion rules, deliverable filtering, deduplication, and conflicting deadlines (2 tests).
+- `analyze-route.test.ts` — `POST /api/analyze` validation, error mapping, and verified response contract (5 tests).
 
 ## End-to-End Tests (Playwright)
 
-Configuration: `playwright.config.ts`.
-
-Run E2E tests:
+Requires Chromium browser binaries (`npx playwright install chromium`):
 ```bash
 npm run test:e2e
 ```
-
-Current E2E suite (`tests/e2e/foundation.spec.ts`):
-- Landing page rendering and navigation to `/workspace`.
-- `GET /api/health` response validation.
-- Mobile viewport (`375x812`) responsiveness without horizontal overflow.

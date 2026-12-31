@@ -17,7 +17,7 @@ test.describe("BriefReady Phase 0 Foundation", () => {
       page.getByRole("heading", { name: /Client Project Request/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /No Brief Generated Yet/i })
+      page.getByRole("heading", { name: /No Verified Brief Yet/i })
     ).toBeVisible();
   });
 

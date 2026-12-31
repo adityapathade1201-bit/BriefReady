@@ -2,26 +2,16 @@
 
 MeetAndHack Hackathon 2026-2027 (48-hour window, Round 2 Final).
 
-## Phase 0 — Project Foundation & System Architecture (Current)
-- Environment audit and Next.js App Router initialization (`briefready`).
-- Strict TypeScript + Zod data contracts with evidence-verification invariants.
-- Server-side environment configuration (`.env.example`, `src/config/env.ts`).
-- Deep-navy & teal design system, landing page, workspace shell, and `GET /api/health`.
-- Vitest + Playwright testing foundation and project documentation.
+## Phase 0 — Project Foundation & System Architecture (Completed)
+- Next.js App Router initialization, strict TypeScript + Zod data contracts, `.env.example`, design system, `GET /api/health`, Vitest + Playwright setup.
 
-## Phase 1 — AI Requirement Extraction & Evidence Gate (Next)
-- Implement `src/lib/ai/` Gemini client (`@google/genai`) with structured JSON output.
-- Implement `src/lib/evidence/` deterministic quotation and offset verification.
-- Implement `POST /api/analyze` route handler with timeout and error handling.
-- Wire `/workspace` to real analysis results with source-quote highlighting.
+## Phase 1 — AI Requirement Extraction Engine (Completed)
+- Server-only `GeminiProvider` (`@google/genai`), candidate extraction schemas, untrusted-input extraction prompt, bounded retry pipeline, preliminary source checks, and `POST /api/analyze`.
 
-## Phase 2 — Editable Brief, Clarification Questions & Export
-- Inline editing of requirements with `human-edited` provenance tracking.
-- Prioritized clarification questions (`Blocking`, `Important`, `Refinement`).
-- Confirmed deliverables checklist (strictly excluding `Exclusion` items).
-- Markdown/JSON brief export.
+## Phase 2 — Evidence Verification & Requirement Intelligence Engine (Completed)
+- Semantic verification contracts & batch verifier (`verifyCandidatesSemantically`).
+- Deterministic classification, conflict detection, singleton deduplication, prioritized client questions, readiness summary, and `StructuredProjectBrief` assembly.
+- Upgraded `POST /api/analyze` and `/workspace` UI.
 
-## Phase 3 — Evaluation, Polish & Vercel Deployment
-- Run evaluation datasets (`evaluation/datasets/`) and record results (`evaluation/results/`).
-- Full E2E verification and mobile responsiveness polish.
-- Deploy to Vercel with environment variables configured.
+## Phase 3 — Interactive Brief Editing, Export & Deployment (Next)
+- Editable brief UI with `human-edited` provenance tracking, Markdown/JSON export, evaluation dataset runs, and Vercel deployment.

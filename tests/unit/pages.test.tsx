@@ -22,16 +22,18 @@ describe("Landing page and Workspace rendering", () => {
     expect(screen.getByText("Missing")).toBeInTheDocument();
   });
 
-  it("renders the workspace input area and Phase 0 empty state", () => {
+  it("renders the workspace input area, Analyze Request button, and empty state", () => {
     render(<WorkspaceShell maxInputCharacters={10000} />);
 
     expect(
-      screen.getByLabelText(/Paste the client's raw email, message, or discovery notes/i)
+      screen.getByLabelText(
+        /Paste the client's raw email, message, or discovery notes/i
+      )
     ).toBeInTheDocument();
     expect(screen.getByText("0 / 10,000 characters")).toBeInTheDocument();
-    expect(screen.getByText("No Brief Generated Yet")).toBeInTheDocument();
+    expect(screen.getByText("No Verified Brief Yet")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /Analyze Request \(Available in Phase 1\)/i })
+      screen.getByRole("button", { name: /Analyze & Verify Request/i })
     ).toBeDisabled();
   });
 });

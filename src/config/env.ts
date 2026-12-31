@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const DEFAULT_MAX_INPUT_CHARACTERS = 10000;
 const DEFAULT_AI_REQUEST_TIMEOUT_MS = 30000;
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 const baseEnvSchema = z.object({
   MAX_INPUT_CHARACTERS: z.coerce
