@@ -1,0 +1,84 @@
+{
+  "baseUrl": "https://briefready-two-roan.vercel.app",
+  "checkedAt": "2026-12-31T09:33:10.560Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "httpChecks": {
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "briefready",
+        "phase": "Phase 0 - Foundation",
+        "timestamp": "2026-12-31T09:33:13.914Z",
+        "config": {
+          "maxInputCharacters": 10000,
+          "aiRequestTimeoutMs": 30000,
+          "aiConfigured": true
+        }
+      }
+    }
+  },
+  "responsiveOverflow": {
+    "375px": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "hasOverflow": false
+    },
+    "768px": {
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasOverflow": false
+    },
+    "1024px": {
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hasOverflow": false
+    },
+    "1440px": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasOverflow": false
+    }
+  },
+  "scenarios": {
+    "landing": {
+      "title": "BriefReady — Evidence-Based AI Project Brief Builder",
+      "hasCreateBriefCta": true
+    },
+    "scenarioA": {
+      "hasConfirmed": true,
+      "hasUnclear": true,
+      "hasMissing": true,
+      "hasExclusion": true
+    },
+    "scenarioB": {
+      "verifiedAndAccepted": true
+    },
+    "scenarioC": {
+      "conflictDetected": true
+    },
+    "scenarioD": {
+      "offlineDemoLabeled": true,
+      "triggeredAnalyzeApi": false
+    },
+    "scenarioE": {
+      "emptyInputStatus": 400,
+      "malformedJsonStatus": 429
+    }
+  },
+  "screenshots": [
+    "01-landing-page.png",
+    "02-empty-workspace.png",
+    "03-live-analysis.png",
+    "04-evidence-inspector.png",
+    "05-readiness-dashboard.png",
+    "06-accepted-clarification.png",
+    "07-detected-conflict.png",
+    "08-before-after-comparison.png",
+    "09-version-history.png",
+    "10-pdf-export-preview.png",
+    "11-mobile-workspace.png",
+    "12-benchmark-chart.png"
+  ]
+}

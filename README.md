@@ -122,13 +122,18 @@ npm run build      # Production Next.js build
 - [AI Benchmark Results](docs/AI_BENCHMARK_RESULTS.md)
 - [Known Limitations](docs/LIMITATIONS.md)
 - [Phase 9 Report](docs/PHASE_9_REPORT.md)
+- [Phase 10 Release Report](docs/PHASE_10_REPORT.md)
+- [Final Test Report](docs/FINAL_TEST_REPORT.md)
+- [Release Checklist](docs/RELEASE_CHECKLIST.md)
+- [Judge Demo Guide](docs/JUDGE_DEMO_GUIDE.md)
+- [Final Feature Matrix](docs/FINAL_FEATURE_MATRIX.md)
 
-## AI Evaluation Summary (Phase 9)
+## AI Evaluation Summary (Phase 9 & Phase 10 Audit)
 
 Evaluated on 20 frozen synthetic held-out cases (`gemini-3.5-flash-lite`) comparing BriefReady's two-pass evidence-grounded pipeline against a single-prompt baseline:
 
-- **Confirmed Precision:** BriefReady **95.5%** (63/66) vs. Baseline **88.2%** (60/68)
-- **Unsupported Confirmations:** BriefReady **3** vs. Baseline **8**
-- **Exact Quotation Validity:** BriefReady **100.0%** (91/91) vs. Baseline **98.9%** (86/87)
-- **Exclusion Leakage:** BriefReady **0** vs. Baseline **1**
-- **Completed Cases:** BriefReady **19/20** (1 transient rate-limit error) vs. Baseline **18/20** (2 schema validation errors)
+- **All Attempted Cases**: BriefReady **19/20** (1 transient rate-limit error) vs. Baseline **18/20** (2 schema validation errors on conflict cases)
+- **Confirmed Precision (All / Paired 17)**: BriefReady **95.5%** (63/66) / **95.0%** (57/60) vs. Baseline **88.2%** (60/68) / **89.1%** (57/64)
+- **Unsupported Confirmations (All / Paired 17)**: BriefReady **3** / **3** vs. Baseline **8** / **7**
+- **Exact Quotation Validity**: BriefReady **100.0%** (91/91) vs. Baseline **98.9%** (86/87)
+- **Exclusion Leakage**: BriefReady **0** vs. Baseline **1**
