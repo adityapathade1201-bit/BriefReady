@@ -102,7 +102,8 @@ npm run build      # Production Next.js build
 
 ## Production URL
 
-_Pending Phase 5 Vercel deployment verification._
+- **Live Production App:** https://briefready-two-roan.vercel.app
+- **Public GitHub Repository:** https://github.com/adityapathade1201-bit/BriefReady
 
 ## Additional Documentation
 
