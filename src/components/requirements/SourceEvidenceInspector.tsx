@@ -1,10 +1,22 @@
 import { Fragment } from "react";
-import { AlertTriangle, FileSearch, HelpCircle, ShieldCheck } from "lucide-react";
+import {
+  AlertTriangle,
+  FileSearch,
+  HelpCircle,
+  MessageSquareText,
+  ShieldCheck,
+} from "lucide-react";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import type { ExtractedRequirement, OriginalProjectRequest, SourceEvidence } from "@/types/brief";
+import type {
+  ClarificationSourceDocument,
+  ExtractedRequirement,
+  OriginalProjectRequest,
+  SourceEvidence,
+} from "@/types/brief";
 
 interface SourceEvidenceInspectorProps {
   originalRequest: OriginalProjectRequest;
+  clarificationSources?: readonly ClarificationSourceDocument[];
   selectedRequirement: ExtractedRequirement | null;
 }
 
@@ -32,7 +44,6 @@ function buildHighlightedSegments(
     return [{ text: rawText, highlighted: false }];
   }
 
-  // Merge overlapping ranges safely
   const merged: Array<{ start: number; end: number }> = [];
   for (const range of validRanges) {
     const prev = merged[merged.length - 1];
@@ -83,22 +94,29 @@ function countOccurrences(text: string, sub: string): number {
 
 export function SourceEvidenceInspector({
   originalRequest,
+  clarificationSources = [],
   selectedRequirement,
 }: SourceEvidenceInspectorProps) {
-  const hasRepeatedQuotation =
-    selectedRequirement?.evidence.some(
-      (ev) => countOccurrences(originalRequest.rawText, ev.quotation) > 1
-    ) ?? false;
+  const originalEvidence =
+    selectedRequirement?.evidence.filter(
+      (ev) => ev.sourceId === originalRequest.sourceId
+    ) ?? [];
 
-  const segments =
-    selectedRequirement &&
-    selectedRequirement.evidence.length > 0 &&
-    !hasRepeatedQuotation
-      ? buildHighlightedSegments(
-          originalRequest.rawText,
-          selectedRequirement.evidence
-        )
+  const hasRepeatedOriginal = originalEvidence.some(
+    (ev) => countOccurrences(originalRequest.rawText, ev.quotation) > 1
+  );
+
+  const originalSegments =
+    originalEvidence.length > 0 && !hasRepeatedOriginal
+      ? buildHighlightedSegments(originalRequest.rawText, originalEvidence)
       : [{ text: originalRequest.rawText, highlighted: false }];
+
+  // Find clarification source documents referenced by the selected requirement (or show all registered)
+  const relevantClarificationSources = clarificationSources.filter((doc) =>
+    selectedRequirement
+      ? selectedRequirement.evidence.some((ev) => ev.sourceId === doc.sourceId)
+      : true
+  );
 
   return (
     <section
@@ -107,10 +125,7 @@ export function SourceEvidenceInspector({
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2">
-          <FileSearch
-            className="h-4 w-4 text-teal-700"
-            aria-hidden="true"
-          />
+          <FileSearch className="h-4 w-4 text-teal-700" aria-hidden="true" />
           <h2
             id="evidence-inspector-heading"
             className="text-sm font-semibold text-[#0b192c]"
@@ -126,7 +141,8 @@ export function SourceEvidenceInspector({
       {!selectedRequirement ? (
         <p className="text-xs text-slate-600">
           Select any requirement card to inspect its verified source quotation
-          and character offsets in the original client request.
+          and character offsets across the original request and client
+          clarifications.
         </p>
       ) : (
         <div className="mb-4 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
@@ -134,24 +150,38 @@ export function SourceEvidenceInspector({
             <span className="font-semibold text-[#0b192c]">
               {selectedRequirement.title}
             </span>
-            <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 font-medium text-slate-700 border border-slate-200">
-              <ShieldCheck className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
-              Verification: {selectedRequirement.verificationResult}
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="rounded border border-slate-200 bg-white px-2 py-0.5 font-medium text-slate-700">
+                Origin: {selectedRequirement.origin}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-0.5 font-medium text-slate-700">
+                <ShieldCheck
+                  className="h-3.5 w-3.5 text-teal-600"
+                  aria-hidden="true"
+                />
+                {selectedRequirement.verificationResult}
+              </span>
+            </div>
           </div>
           <p className="text-slate-700">{selectedRequirement.description}</p>
 
           {selectedRequirement.evidence.length === 0 ? (
             <div className="flex items-start gap-1.5 rounded border border-red-200 bg-red-50 px-2.5 py-2 text-red-900">
-              <HelpCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <HelpCircle
+                className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
               <span>
                 No supporting source quotation exists in the original client
-                request.
+                request or clarification answers.
               </span>
             </div>
-          ) : hasRepeatedQuotation ? (
+          ) : hasRepeatedOriginal ? (
             <div className="flex items-start gap-1.5 rounded border border-amber-300 bg-amber-50 px-2.5 py-2 text-amber-950">
-              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <AlertTriangle
+                className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
               <span>
                 This quotation appears multiple times in the original request.
                 Exact source occurrence is ambiguous and is not highlighted
@@ -165,6 +195,12 @@ export function SourceEvidenceInspector({
                   key={`${selectedRequirement.id}-insp-${idx}`}
                   className="rounded border border-teal-200 bg-teal-50/70 px-2.5 py-1.5 text-teal-950"
                 >
+                  <span className="font-semibold">
+                    {ev.sourceType === "clarification_answer"
+                      ? "Clarification Answer"
+                      : "Original Request"}
+                    :
+                  </span>{" "}
                   &ldquo;{ev.quotation}&rdquo;{" "}
                   <span className="font-mono text-teal-800">
                     [offsets {ev.startOffset}..{ev.endOffset}]
@@ -176,28 +212,70 @@ export function SourceEvidenceInspector({
         </div>
       )}
 
-      <div>
-        <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-          Immutable Original Client Request
+      <div className="space-y-4">
+        <div>
+          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            Immutable Original Client Request ({originalRequest.sourceId})
+          </div>
+          <div
+            tabIndex={0}
+            aria-label="Original client request with highlighted evidence"
+            className="max-h-48 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-sm leading-relaxed text-[#0b192c]"
+          >
+            {originalSegments.map((seg, index) =>
+              seg.highlighted ? (
+                <mark
+                  key={`orig-seg-${index}`}
+                  className="rounded bg-teal-200/80 px-0.5 font-medium text-[#06101e]"
+                >
+                  {seg.text}
+                </mark>
+              ) : (
+                <Fragment key={`orig-seg-${index}`}>{seg.text}</Fragment>
+              )
+            )}
+          </div>
         </div>
-        <div
-          tabIndex={0}
-          aria-label="Original client request with highlighted evidence"
-          className="max-h-56 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-sm leading-relaxed text-[#0b192c]"
-        >
-          {segments.map((seg, index) =>
-            seg.highlighted ? (
-              <mark
-                key={`seg-${index}`}
-                className="rounded bg-teal-200/80 px-0.5 font-medium text-[#06101e]"
+
+        {relevantClarificationSources.map((doc) => {
+          const docEvidence =
+            selectedRequirement?.evidence.filter(
+              (ev) => ev.sourceId === doc.sourceId
+            ) ?? [];
+          const docSegments =
+            docEvidence.length > 0
+              ? buildHighlightedSegments(doc.rawText, docEvidence)
+              : [{ text: doc.rawText, highlighted: false }];
+
+          return (
+            <div key={doc.sourceId}>
+              <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-teal-800">
+                <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
+                Client Clarification Answer ({doc.sourceId})
+              </div>
+              <div
+                tabIndex={0}
+                aria-label={`Clarification answer ${doc.sourceId}`}
+                className="max-h-36 overflow-y-auto whitespace-pre-wrap rounded-lg border border-teal-200 bg-teal-50/40 p-3 text-sm leading-relaxed text-[#0b192c]"
               >
-                {seg.text}
-              </mark>
-            ) : (
-              <Fragment key={`seg-${index}`}>{seg.text}</Fragment>
-            )
-          )}
-        </div>
+                {docSegments.map((seg, index) =>
+                  seg.highlighted ? (
+                    <mark
+                      key={`${doc.sourceId}-seg-${index}`}
+                      className="rounded bg-teal-200/80 px-0.5 font-medium text-[#06101e]"
+                    >
+                      {seg.text}
+                    </mark>
+                  ) : (
+                    <Fragment key={`${doc.sourceId}-seg-${index}`}>
+                      {seg.text}
+                    </Fragment>
+                  )
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

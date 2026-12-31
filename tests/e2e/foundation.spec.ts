@@ -289,7 +289,7 @@ test.describe("BriefReady Phase 3 E2E Suite", () => {
       page.getByRole("heading", { name: /Requirement Review/i })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: /Project Brief Preview/i })
+      page.getByRole("heading", { name: /Editable Project Brief/i })
     ).toBeVisible();
 
     // Evidence highlight for first confirmed item
@@ -299,6 +299,94 @@ test.describe("BriefReady Phase 3 E2E Suite", () => {
     await page.getByRole("button", { name: /Unclear \(1\)/i }).click();
     await page.getByRole("button", { name: /Inspect Evidence/i }).click();
     await expect(page.locator("mark")).toHaveText("look modern");
+  });
+
+  test("Phase 4 editor & clarification loop works on desktop and mobile", async ({
+    page,
+  }) => {
+    const clarifyAnswer = "Our approved budget is INR 25,000.";
+    await page.route("**/api/analyze", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(MOCK_ANALYZE_RESPONSE),
+      });
+    });
+    await page.route("**/api/clarify", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          ok: true,
+          requestId: "clr-e2e-1",
+          questionId: "q-1",
+          requirementId: "m-1",
+          sourceDocument: {
+            sourceId: "clarification-q-1",
+            questionId: "q-1",
+            requirementId: "m-1",
+            rawText: clarifyAnswer,
+            submittedAt: "2026-12-31T08:15:00.000Z",
+            characterCount: clarifyAnswer.length,
+          },
+          evidence: [
+            {
+              quotation: clarifyAnswer,
+              sourceId: "clarification-q-1",
+              startOffset: 0,
+              endOffset: clarifyAnswer.length,
+              sourceType: "clarification_answer",
+              linkedQuestionId: "q-1",
+            },
+          ],
+          verificationResult: "Supported",
+          modality: "Explicit",
+          resolvesDecision: true,
+          hasConflict: false,
+          proposedRequirement: {
+            title: "Approved budget: INR 25,000",
+            description: "Client confirmed budget is INR 25,000.",
+            category: "Budget",
+            status: "Confirmed",
+          },
+          justification: "Explicitly stated.",
+          metadata: { model: "gemini-3.5-flash-lite", durationMs: 250 },
+        }),
+      });
+    });
+
+    await page.goto("/workspace");
+    await page.getByRole("button", { name: /Load Example/i }).click();
+    await page
+      .getByRole("button", { name: /Analyze & Verify Request/i })
+      .click();
+
+    await expect(
+      page.getByRole("heading", { name: /Editable Project Brief/i })
+    ).toBeVisible();
+
+    // Clarify first question
+    await page
+      .getByLabel(/Client Clarification Answer/i)
+      .first()
+      .fill(clarifyAnswer);
+    await page.getByRole("button", { name: /Verify Answer/i }).first().click();
+    await expect(
+      page.getByText(/Proposed Update: Confirmed/i)
+    ).toBeVisible();
+    await page.getByRole("button", { name: /Accept Update/i }).click();
+    await expect(
+      page.getByText(/Approved budget: INR 25,000/i).first()
+    ).toBeVisible();
+
+    // Mobile usability check with editor open
+    await page.setViewportSize({ width: 375, height: 812 });
+    const mobileOverflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth
+    );
+    expect(mobileOverflow).toBe(false);
   });
 
   test("responsive across mobile (375px), tablet (768px), laptop (1024px), and desktop (1440px)", async ({

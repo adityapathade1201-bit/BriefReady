@@ -5,7 +5,9 @@ import type {
   AnalysisSuccessResponseSchema,
   ApiErrorCodeSchema,
   ClarificationQuestionSchema,
+  ClarificationSourceDocumentSchema,
   ConfirmedDeliverableItemSchema,
+  EvidenceSourceTypeSchema,
   EvidenceVerificationResultSchema,
   ExtractedRequirementSchema,
   OriginalProjectRequestSchema,
@@ -16,6 +18,11 @@ import type {
   SourceEvidenceSchema,
   StructuredProjectBriefSchema,
 } from "@/schemas/brief";
+
+export type EvidenceSourceType = z.infer<typeof EvidenceSourceTypeSchema>;
+export type ClarificationSourceDocument = z.infer<
+  typeof ClarificationSourceDocumentSchema
+>;
 
 export type RequirementStatus = z.infer<typeof RequirementStatusSchema>;
 export type RequirementCategory = z.infer<typeof RequirementCategorySchema>;

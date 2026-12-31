@@ -59,12 +59,39 @@ export const OriginalProjectRequestSchema = z
     }
   });
 
+export const EVIDENCE_SOURCE_TYPES = [
+  "original_request",
+  "clarification_answer",
+] as const;
+export const EvidenceSourceTypeSchema = z.enum(EVIDENCE_SOURCE_TYPES);
+
+export const ClarificationSourceDocumentSchema = z
+  .object({
+    sourceId: z.string().trim().min(1),
+    questionId: z.string().trim().min(1),
+    requirementId: z.string().trim().min(1),
+    rawText: z.string().min(1, "Clarification answer text cannot be empty."),
+    submittedAt: z.string().datetime(),
+    characterCount: z.number().int().nonnegative(),
+  })
+  .superRefine((doc, ctx) => {
+    if (doc.characterCount !== doc.rawText.length) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["characterCount"],
+        message: "characterCount must exactly match rawText.length.",
+      });
+    }
+  });
+
 export const SourceEvidenceSchema = z
   .object({
     quotation: z.string().min(1, "Source evidence quotation cannot be empty."),
     sourceId: z.string().trim().min(1),
     startOffset: z.number().int().nonnegative(),
     endOffset: z.number().int().positive(),
+    sourceType: EvidenceSourceTypeSchema.optional(),
+    linkedQuestionId: z.string().trim().min(1).optional(),
   })
   .superRefine((ev, ctx) => {
     if (ev.endOffset <= ev.startOffset) {
@@ -210,6 +237,7 @@ export const StructuredProjectBriefSchema = z
     confirmedDeliverables: z.array(ConfirmedDeliverableItemSchema),
     exclusions: z.array(ExtractedRequirementSchema),
     clarificationQuestions: z.array(ClarificationQuestionSchema),
+    clarificationSources: z.array(ClarificationSourceDocumentSchema).optional(),
     metadata: z.object({
       generatedAt: z.string().datetime(),
       model: z.string().trim().min(1).optional(),
@@ -258,26 +286,33 @@ export const StructuredProjectBriefSchema = z
       }
     });
 
+    const sourceTextMap = new Map<string, string>([
+      [brief.originalRequest.sourceId, brief.originalRequest.rawText],
+    ]);
+    for (const doc of brief.clarificationSources ?? []) {
+      sourceTextMap.set(doc.sourceId, doc.rawText);
+    }
+
     const allRequirements = [...brief.requirements, ...brief.exclusions];
     allRequirements.forEach((req, idx) => {
       req.evidence.forEach((ev, evIdx) => {
-        if (ev.sourceId !== brief.originalRequest.sourceId) {
+        const sourceText = sourceTextMap.get(ev.sourceId);
+        if (sourceText === undefined) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             path: ["requirements", idx, "evidence", evIdx, "sourceId"],
-            message: "Evidence sourceId must match originalRequest.sourceId.",
+            message:
+              "Evidence sourceId must match originalRequest.sourceId or a registered clarification source.",
           });
+          return;
         }
-        const sliced = brief.originalRequest.rawText.slice(
-          ev.startOffset,
-          ev.endOffset
-        );
+        const sliced = sourceText.slice(ev.startOffset, ev.endOffset);
         if (sliced !== ev.quotation) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             path: ["requirements", idx, "evidence", evIdx, "quotation"],
             message:
-              "Evidence quotation must exactly match the slice of originalRequest.rawText.",
+              "Evidence quotation must exactly match the slice of its source document.",
           });
         }
       });

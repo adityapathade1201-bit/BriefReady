@@ -9,11 +9,22 @@ import { RequirementReviewList } from "@/components/requirements/RequirementRevi
 import { SourceEvidenceInspector } from "@/components/requirements/SourceEvidenceInspector";
 import { ReadinessSummaryBar } from "@/components/workspace/ReadinessSummaryBar";
 import { RequestInputPanel } from "@/components/workspace/RequestInputPanel";
+import {
+  acceptClarificationInState,
+  addManualRequirementInState,
+  declineClarificationInState,
+  editRequirementInState,
+  initWorkingBriefState,
+  removeManualRequirementInState,
+  resetWorkingBriefInState,
+  restoreRequirementInState,
+  toggleDeliverableCompletionInState,
+  updateBriefOverviewInState,
+  type WorkingBriefState,
+} from "@/lib/brief/editor-state";
 import type { ExtractedRequirement } from "@/types/brief";
-import type {
-  VerifiedAnalyzeResponse,
-  VerifiedAnalyzeSuccessResponse,
-} from "@/types/verification";
+import type { ClarificationVerifyResponse } from "@/types/clarification";
+import type { VerifiedAnalyzeResponse } from "@/types/verification";
 
 interface WorkspaceShellProps {
   maxInputCharacters: number;
@@ -26,10 +37,12 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
     message: string;
     retryable: boolean;
   } | null>(null);
-  const [result, setResult] =
-    useState<VerifiedAnalyzeSuccessResponse | null>(null);
-  const [selectedRequirement, setSelectedRequirement] =
-    useState<ExtractedRequirement | null>(null);
+  const [workingState, setWorkingState] = useState<WorkingBriefState | null>(
+    null
+  );
+  const [selectedRequirementId, setSelectedRequirementId] = useState<
+    string | null
+  >(null);
   const [wasModifiedSinceAnalysis, setWasModifiedSinceAnalysis] =
     useState(false);
 
@@ -37,10 +50,9 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
     setRequestText(nextValue);
     setErrorState(null);
 
-    if (result && nextValue !== result.originalRequest.rawText) {
-      // Prevent stale results from appearing as if they belong to edited input
-      setResult(null);
-      setSelectedRequirement(null);
+    if (workingState && nextValue !== workingState.originalRequest.rawText) {
+      setWorkingState(null);
+      setSelectedRequirementId(null);
       setWasModifiedSinceAnalysis(true);
     } else if (nextValue.trim().length === 0) {
       setWasModifiedSinceAnalysis(false);
@@ -50,8 +62,8 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
   function handleClearAll() {
     setRequestText("");
     setErrorState(null);
-    setResult(null);
-    setSelectedRequirement(null);
+    setWorkingState(null);
+    setSelectedRequirementId(null);
     setWasModifiedSinceAnalysis(false);
   }
 
@@ -82,9 +94,7 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
     try {
       const response = await fetch("/api/analyze", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ requestText }),
       });
 
@@ -99,16 +109,15 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
         return;
       }
 
-      setResult(payload);
+      const nextState = initWorkingBriefState(payload);
+      setWorkingState(nextState);
       setWasModifiedSinceAnalysis(false);
 
       const firstSelectable =
-        payload.classifications.confirmed[0] ??
-        payload.classifications.unclear[0] ??
-        payload.classifications.exclusions[0] ??
-        payload.classifications.missing[0] ??
+        nextState.workingBrief.requirements[0] ??
+        nextState.workingBrief.exclusions[0] ??
         null;
-      setSelectedRequirement(firstSelectable);
+      setSelectedRequirementId(firstSelectable?.id ?? null);
     } catch {
       setErrorState({
         message:
@@ -120,40 +129,197 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
     }
   }
 
-  const totalRequirements = result
-    ? result.classifications.confirmed.length +
-      result.classifications.unclear.length +
-      result.classifications.missing.length +
-      result.classifications.exclusions.length
+  function handleChangeClarificationAnswer(
+    questionId: string,
+    answerText: string
+  ) {
+    setWorkingState((prev) => {
+      if (!prev) return prev;
+      const existing = prev.clarificationAnswers[questionId];
+      if (!existing) return prev;
+      return {
+        ...prev,
+        clarificationAnswers: {
+          ...prev.clarificationAnswers,
+          [questionId]: {
+            ...existing,
+            answerText,
+            error: null,
+          },
+        },
+      };
+    });
+  }
+
+  async function handleVerifyClarification(questionId: string) {
+    if (!workingState) return;
+    const entry = workingState.clarificationAnswers[questionId];
+    const question = workingState.workingBrief.clarificationQuestions.find(
+      (q) => q.id === questionId
+    );
+    if (!entry || !question || entry.isVerifying) return;
+
+    const targetReq = workingState.workingBrief.requirements.find(
+      (r) => r.id === entry.requirementId
+    );
+
+    const existingConfirmedContext = workingState.workingBrief.requirements
+      .filter((r) => r.status === "Confirmed")
+      .map((r) => ({
+        id: r.id,
+        title: r.title,
+        category: r.category,
+        description: r.description,
+      }));
+
+    setWorkingState((prev) => {
+      if (!prev) return prev;
+      const cur = prev.clarificationAnswers[questionId];
+      if (!cur) return prev;
+      return {
+        ...prev,
+        clarificationAnswers: {
+          ...prev.clarificationAnswers,
+          [questionId]: { ...cur, isVerifying: true, error: null },
+        },
+      };
+    });
+
+    try {
+      const res = await fetch("/api/clarify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          questionId,
+          requirementId: entry.requirementId,
+          questionText: question.question,
+          unresolvedTitle: targetReq?.title ?? question.question,
+          unresolvedCategory: targetReq?.category ?? "Other",
+          answerText: entry.answerText,
+          originalRequestText: workingState.originalRequest.rawText,
+          existingConfirmedContext,
+        }),
+      });
+
+      const payload = (await res.json()) as ClarificationVerifyResponse;
+      if (!res.ok || !payload.ok) {
+        const msg =
+          !payload.ok && payload.error?.message
+            ? payload.error.message
+            : "Failed to verify client clarification answer.";
+        setWorkingState((prev) => {
+          if (!prev) return prev;
+          const cur = prev.clarificationAnswers[questionId];
+          if (!cur) return prev;
+          return {
+            ...prev,
+            clarificationAnswers: {
+              ...prev.clarificationAnswers,
+              [questionId]: { ...cur, isVerifying: false, error: msg },
+            },
+          };
+        });
+        return;
+      }
+
+      setWorkingState((prev) => {
+        if (!prev) return prev;
+        const cur = prev.clarificationAnswers[questionId];
+        if (!cur) return prev;
+        return {
+          ...prev,
+          clarificationAnswers: {
+            ...prev.clarificationAnswers,
+            [questionId]: {
+              ...cur,
+              isVerifying: false,
+              error: null,
+              verification: payload,
+              resolutionStatus: "proposed",
+            },
+          },
+        };
+      });
+    } catch {
+      setWorkingState((prev) => {
+        if (!prev) return prev;
+        const cur = prev.clarificationAnswers[questionId];
+        if (!cur) return prev;
+        return {
+          ...prev,
+          clarificationAnswers: {
+            ...prev.clarificationAnswers,
+            [questionId]: {
+              ...cur,
+              isVerifying: false,
+              error:
+                "Network error while verifying clarification. Your answer was preserved.",
+            },
+          },
+        };
+      });
+    }
+  }
+
+  const selectedRequirement: ExtractedRequirement | null = workingState
+    ? [...workingState.workingBrief.requirements, ...workingState.workingBrief.exclusions].find(
+        (r) => r.id === selectedRequirementId
+      ) ?? null
+    : null;
+
+  const originalRequirementIds = new Set(
+    workingState
+      ? [
+          ...workingState.originalAnalysis.brief.requirements.map((r) => r.id),
+          ...workingState.originalAnalysis.brief.exclusions.map((e) => e.id),
+        ]
+      : []
+  );
+
+  const totalRequirements = workingState
+    ? workingState.workingBrief.requirements.length +
+      workingState.workingBrief.exclusions.length
     : 0;
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600 shadow-xs">
+        <span className="flex items-center gap-2">
+          <Info className="h-4 w-4 text-teal-700" aria-hidden="true" />
+          <span>
+            <strong>Session-only workspace:</strong> client requests and
+            working edits stay in memory for this session and are not saved to
+            browser storage or a database.
+          </span>
+        </span>
+      </div>
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left Column: Request Input + Interactive Source Evidence Inspector */}
         <div className="space-y-6 lg:col-span-5">
           <RequestInputPanel
             requestText={requestText}
             maxInputCharacters={maxInputCharacters}
             isAnalyzing={isAnalyzing}
-            hasResult={result !== null}
+            hasResult={workingState !== null}
             errorState={errorState}
             onChangeText={handleChangeText}
             onAnalyze={() => void runAnalysis()}
             onClearAll={handleClearAll}
           />
 
-          {result && (
+          {workingState && (
             <SourceEvidenceInspector
-              originalRequest={result.originalRequest}
+              originalRequest={workingState.originalRequest}
+              clarificationSources={
+                workingState.workingBrief.clarificationSources
+              }
               selectedRequirement={selectedRequirement}
             />
           )}
         </div>
 
-        {/* Right Column: Readiness, Conflicts, Requirement Review, Brief Preview & Questions */}
         <div className="space-y-6 lg:col-span-7">
-          {!result ? (
+          {!workingState ? (
             <section
               role="status"
               aria-live="polite"
@@ -201,14 +367,15 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
                     <span className="font-semibold text-[#0b192c]">
                       Analyze &amp; Verify Request
                     </span>{" "}
-                    to inspect Confirmed, Unclear, and Missing requirements.
+                    to inspect, edit, clarify, and export your project brief.
                   </p>
                 </>
               )}
             </section>
           ) : (
             <div className="space-y-6" aria-live="polite">
-              {result.verificationStatus === "VerificationIncomplete" && (
+              {workingState.originalAnalysis.verificationStatus ===
+                "VerificationIncomplete" && (
                 <div
                   role="alert"
                   className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
@@ -242,19 +409,24 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
               )}
 
               <ReadinessSummaryBar
-                readiness={result.readiness}
-                verificationStatus={result.verificationStatus}
-                model={result.metadata.model}
-                totalDurationMs={result.metadata.totalDurationMs}
+                readiness={workingState.readiness}
+                verificationStatus={
+                  workingState.originalAnalysis.verificationStatus
+                }
+                model={workingState.originalAnalysis.metadata.model}
+                totalDurationMs={
+                  workingState.originalAnalysis.metadata.totalDurationMs
+                }
               />
 
               <ConflictInspector
-                conflicts={result.conflicts}
-                questions={result.brief.clarificationQuestions}
+                conflicts={workingState.conflicts}
+                questions={workingState.workingBrief.clarificationQuestions}
               />
 
               {totalRequirements === 0 &&
-              result.verificationStatus === "Verified" ? (
+              workingState.originalAnalysis.verificationStatus ===
+                "Verified" ? (
                 <div
                   role="status"
                   className="rounded-xl border border-slate-200 bg-white p-6 text-center shadow-xs"
@@ -271,18 +443,75 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
               ) : (
                 <>
                   <RequirementReviewList
-                    confirmed={result.classifications.confirmed}
-                    unclear={result.classifications.unclear}
-                    missing={result.classifications.missing}
-                    exclusions={result.classifications.exclusions}
-                    selectedRequirementId={selectedRequirement?.id ?? null}
-                    onSelectRequirement={(req) => setSelectedRequirement(req)}
+                    requirements={workingState.workingBrief.requirements}
+                    exclusions={workingState.workingBrief.exclusions}
+                    originalRequirementIds={originalRequirementIds}
+                    selectedRequirementId={selectedRequirementId}
+                    onSelectRequirement={(req) =>
+                      setSelectedRequirementId(req.id)
+                    }
+                    onEditRequirement={(reqId, updates) =>
+                      setWorkingState((prev) =>
+                        prev ? editRequirementInState(prev, reqId, updates) : prev
+                      )
+                    }
+                    onRestoreRequirement={(reqId) =>
+                      setWorkingState((prev) =>
+                        prev ? restoreRequirementInState(prev, reqId) : prev
+                      )
+                    }
+                    onAddManualRequirement={(input) =>
+                      setWorkingState((prev) =>
+                        prev ? addManualRequirementInState(prev, input) : prev
+                      )
+                    }
+                    onRemoveManualRequirement={(reqId) =>
+                      setWorkingState((prev) =>
+                        prev ? removeManualRequirementInState(prev, reqId) : prev
+                      )
+                    }
                   />
 
-                  <BriefPreviewPanel brief={result.brief} />
+                  <BriefPreviewPanel
+                    state={workingState}
+                    onUpdateOverview={(updates) =>
+                      setWorkingState((prev) =>
+                        prev ? updateBriefOverviewInState(prev, updates) : prev
+                      )
+                    }
+                    onToggleDeliverable={(deliverableId) =>
+                      setWorkingState((prev) =>
+                        prev
+                          ? toggleDeliverableCompletionInState(
+                              prev,
+                              deliverableId
+                            )
+                          : prev
+                      )
+                    }
+                    onResetToOriginal={() =>
+                      setWorkingState((prev) =>
+                        prev ? resetWorkingBriefInState(prev) : prev
+                      )
+                    }
+                  />
 
                   <ClarificationQuestionsPanel
-                    questions={result.brief.clarificationQuestions}
+                    state={workingState}
+                    onChangeAnswer={handleChangeClarificationAnswer}
+                    onVerifyAnswer={(qId) =>
+                      void handleVerifyClarification(qId)
+                    }
+                    onAcceptProposal={(qId) =>
+                      setWorkingState((prev) =>
+                        prev ? acceptClarificationInState(prev, qId) : prev
+                      )
+                    }
+                    onDeclineProposal={(qId) =>
+                      setWorkingState((prev) =>
+                        prev ? declineClarificationInState(prev, qId) : prev
+                      )
+                    }
                   />
                 </>
               )}

@@ -370,4 +370,111 @@ describe("WorkspaceShell interactive flows", () => {
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
+
+  it("supports editing requirements, adding manual items, clarifying answers, and clipboard fallback", async () => {
+    const clarifyAnswer = "Our approved budget is INR 25,000.";
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(buildMockResponse()), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        })
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            requestId: "clr-ui-1",
+            questionId: "q-1",
+            requirementId: "m-1",
+            sourceDocument: {
+              sourceId: "clarification-q-1",
+              questionId: "q-1",
+              requirementId: "m-1",
+              rawText: clarifyAnswer,
+              submittedAt: "2026-12-31T08:10:00.000Z",
+              characterCount: clarifyAnswer.length,
+            },
+            evidence: [
+              {
+                quotation: clarifyAnswer,
+                sourceId: "clarification-q-1",
+                startOffset: 0,
+                endOffset: clarifyAnswer.length,
+                sourceType: "clarification_answer",
+                linkedQuestionId: "q-1",
+              },
+            ],
+            verificationResult: "Supported",
+            modality: "Explicit",
+            resolvesDecision: true,
+            hasConflict: false,
+            proposedRequirement: {
+              title: "Approved budget: INR 25,000",
+              description: "Client confirmed budget is INR 25,000.",
+              category: "Budget",
+              status: "Confirmed",
+            },
+            justification: "Explicitly confirmed.",
+            metadata: { model: "gemini-3.5-flash-lite", durationMs: 300 },
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        )
+      );
+
+    render(<WorkspaceShell maxInputCharacters={10000} />);
+    fireEvent.change(screen.getByLabelText(/Client project request text/i), {
+      target: { value: SAMPLE_RAW },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: /Analyze & Verify Request/i })
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText(/Editable Project Brief/i)).toBeInTheDocument();
+    });
+
+    const editButtons = screen.getAllByRole("button", { name: /^Edit$/i });
+    fireEvent.click(editButtons[0]);
+    fireEvent.change(screen.getByLabelText(/Edit Title/i), {
+      target: { value: "Edited landing page" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Save Edit/i }));
+    expect(screen.getAllByText("Human-Edited").length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole("button", { name: /Add Requirement/i }));
+    fireEvent.change(screen.getByLabelText(/Requirement Title/i), {
+      target: { value: "Manual security review" },
+    });
+    fireEvent.change(screen.getByLabelText(/Description/i), {
+      target: { value: "Perform OWASP check." },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: /Save Manual Requirement/i })
+    );
+    expect(screen.getByText("Manual security review")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Client Clarification Answer/i), {
+      target: { value: clarifyAnswer },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Verify Answer/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/Proposed Update: Confirmed/i)).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Accept Update/i }));
+    expect(
+      screen.getAllByText(/Approved budget: INR 25,000/i).length
+    ).toBeGreaterThan(0);
+
+    Object.defineProperty(navigator, "clipboard", {
+      value: undefined,
+      configurable: true,
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Copy Brief/i }));
+    await waitFor(() => {
+      expect(
+        screen.getByLabelText(/Manual copy fallback text/i)
+      ).toBeInTheDocument();
+    });
+  });
 });
