@@ -49,6 +49,54 @@ const DEDUP_SINGLETON_CATEGORIES = new Set<RequirementCategory>([
   "Design",
 ]);
 
+function extractDecisionScope(category: RequirementCategory, text: string): string {
+  const lower = text.toLowerCase();
+  if (category === "Deadline") {
+    const numbered = lower.match(/\b(phase|milestone|stage|sprint|release|v)\s*[-_#:]?\s*(\d+)\b/);
+    if (numbered) return `Deadline:${numbered[1]}_${numbered[2]}`;
+    const named = lower.match(/\b(mvp|alpha|beta|pilot|prototype|soft launch|final launch|production|handoff)\b/);
+    if (named) return `Deadline:${named[1].replace(/\s+/g, "_")}`;
+    return "Deadline:general";
+  }
+  if (category === "Budget") {
+    const scoped = lower.match(/\b(development|dev|marketing|design|hosting|maintenance|infrastructure|qa|testing|phase\s*\d+|monthly|annual)\b/);
+    if (scoped) return `Budget:${scoped[1].replace(/\s+/g, "_")}`;
+    return "Budget:general";
+  }
+  return `${category}:general`;
+}
+
+function extractNormalizedValueSignature(category: RequirementCategory, text: string): string | null {
+  const lower = text.toLowerCase();
+  if (category === "Budget") {
+    const m = lower.match(/(?:₹|€|£|\$|inr|usd|eur|gbp|rs\.?)\s*([\d,]+(?:\.\d+)?)/i) ??
+      lower.match(/([\d,]+(?:\.\d+)?)\s*(?:inr|usd|eur|gbp|dollars|rupees)/i);
+    if (m) return m[1].replace(/,/g, "");
+  }
+  if (category === "Deadline") {
+    const m = lower.match(/\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:,?\s*\d{4})?\b|\b\d{4}-\d{2}-\d{2}\b/);
+    if (m) return m[0].replace(/\s+/g, " ").trim();
+  }
+  return null;
+}
+
+function decisionEvidenceMatchesCandidate(
+  originalRequest: OriginalProjectRequest,
+  candidate: NormalizedRequirementCandidate,
+  evidenceQuotation: string
+): boolean {
+  const trimmed = evidenceQuotation.trim();
+  if (!trimmed) return false;
+  // Must exist verbatim in originalRequest AND match (or overlap with) a validated candidate quotation
+  if (!originalRequest.rawText.includes(trimmed)) return false;
+  return candidate.evidenceMatches.some(
+    (m) =>
+      m.quotation === trimmed ||
+      m.quotation.includes(trimmed) ||
+      trimmed.includes(m.quotation)
+  );
+}
+
 export function classifyRequirements(
   originalRequest: OriginalProjectRequest,
   candidates: readonly NormalizedRequirementCandidate[],
@@ -69,10 +117,19 @@ export function classifyRequirements(
       buildVerifiedSourceEvidence(originalRequest, candidate);
     const mappedCategory = mapCandidateCategory(candidate.category);
 
+    const verifierQuoteValid = decision
+      ? decisionEvidenceMatchesCandidate(
+          originalRequest,
+          candidate,
+          decision.evidenceQuotation
+        )
+      : false;
+
     // Gate 1: Reject fabricated, missing-evidence, or semantically unsupported candidates
     if (
       evidence.length === 0 ||
       !decision ||
+      !verifierQuoteValid ||
       decision.verificationResult === "Unsupported" ||
       decision.verificationResult === "Not applicable"
     ) {
@@ -80,8 +137,8 @@ export function classifyRequirements(
         candidateId: candidate.id,
         title: candidate.title,
         reason:
-          evidence.length === 0
-            ? "No verbatim source evidence found in the original request."
+          evidence.length === 0 || !verifierQuoteValid
+            ? "No verbatim source evidence matched both the original request and semantic verifier."
             : decision?.justification ??
               "Candidate was not semantically supported by the original request.",
         rejectedQuotations: candidate.rejectedQuotations.map(
@@ -94,12 +151,21 @@ export function classifyRequirements(
     const effectiveModality = decision.modality;
     const isExclusion =
       mappedCategory === "Exclusion" || effectiveModality === "Excluded";
+    const extractionWasUncertain =
+      candidate.modality === "Optional" ||
+      candidate.modality === "Conditional" ||
+      candidate.modality === "Ambiguous";
+    const modalityAgreed =
+      !extractionWasUncertain || effectiveModality === candidate.modality;
 
     const canBeConfirmed =
       !hasRepeatedLocation &&
       hasUniquelyLocatedEvidence &&
+      verifierQuoteValid &&
+      decision.justification.trim().length > 0 &&
       decision.verificationResult === "Supported" &&
       !decision.hasContradiction &&
+      modalityAgreed &&
       (effectiveModality === "Explicit" ||
         (isExclusion && effectiveModality === "Excluded"));
 
@@ -168,29 +234,58 @@ export function classifyRequirements(
     }
   }
 
-  // Conflict Detection: incompatible single-value requirements (e.g., two Deadlines or two Budgets)
+  // Conflict Detection: only flag incompatible values within the SAME decision scope
   for (const category of SINGLE_VALUE_CONFLICT_CATEGORIES) {
     const inCategory = [
       ...confirmed.filter((r) => r.category === category),
       ...unclear.filter((r) => r.category === category),
     ];
 
-    if (inCategory.length > 1) {
-      const quotations = Array.from(
-        new Set(inCategory.flatMap((r) => r.evidence.map((e) => e.quotation)))
+    const byScope = new Map<string, ExtractedRequirement[]>();
+    for (const req of inCategory) {
+      const scope = extractDecisionScope(
+        category,
+        `${req.title} ${req.description} ${req.evidence.map((e) => e.quotation).join(" ")}`
       );
-      const conflictId = `conflict-${category.toLowerCase()}`;
+      const list = byScope.get(scope) ?? [];
+      list.push(req);
+      byScope.set(scope, list);
+    }
+
+    for (const [scope, scopedReqs] of byScope.entries()) {
+      if (scopedReqs.length <= 1) continue;
+
+      const valueSigs = new Set(
+        scopedReqs
+          .map((r) =>
+            extractNormalizedValueSignature(
+              category,
+              `${r.title} ${r.description} ${r.evidence.map((e) => e.quotation).join(" ")}`
+            )
+          )
+          .filter((v): v is string => v !== null)
+      );
+
+      // Repeated identical values (e.g., INR 25,000 mentioned twice) are NOT a conflict
+      if (valueSigs.size <= 1 && scopedReqs.every((r) => !decisionsByCandidateId.get(r.id)?.hasContradiction)) {
+        continue;
+      }
+
+      const quotations = Array.from(
+        new Set(scopedReqs.flatMap((r) => r.evidence.map((e) => e.quotation)))
+      );
+      const conflictId = `conflict-${scope.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
       conflicts.push({
         id: conflictId,
         category,
-        description: `Multiple potentially conflicting ${category.toLowerCase()} statements were found in the request.`,
+        description: `Multiple potentially conflicting ${category.toLowerCase()} statements were found for ${scope}.`,
         quotations,
-        requirementIds: inCategory.map((r) => r.id),
+        requirementIds: scopedReqs.map((r) => r.id),
       });
 
-      // Prevent any conflicting requirement from remaining Confirmed
+      const conflictIds = new Set(scopedReqs.map((r) => r.id));
       for (let i = confirmed.length - 1; i >= 0; i--) {
-        if (confirmed[i].category === category) {
+        if (conflictIds.has(confirmed[i].id)) {
           const [demoted] = confirmed.splice(i, 1);
           unclear.push({
             ...demoted,
@@ -224,20 +319,26 @@ export function classifyRequirements(
     }
   }
 
-  // Deduplication: suppress duplicate Missing items when an Unclear or Confirmed singleton already covers that category
-  const coveredSingletonCategories = new Set<RequirementCategory>();
+  // Deduplication: suppress duplicate Missing items only when the same decision scope is already covered
+  const coveredSingletonScopes = new Set<string>();
   for (const req of [...confirmed, ...unclear]) {
     if (DEDUP_SINGLETON_CATEGORIES.has(req.category)) {
-      coveredSingletonCategories.add(req.category);
+      coveredSingletonScopes.add(
+        extractDecisionScope(req.category, `${req.title} ${req.description}`)
+      );
     }
   }
 
   const seenMissingKeys = new Set<string>();
   for (const item of missingDecisions) {
     const mappedCat = mapCandidateCategory(item.category);
+    const missingScope = extractDecisionScope(
+      mappedCat,
+      `${item.topic} ${item.reason}`
+    );
     if (
       DEDUP_SINGLETON_CATEGORIES.has(mappedCat) &&
-      coveredSingletonCategories.has(mappedCat)
+      coveredSingletonScopes.has(missingScope)
     ) {
       continue;
     }

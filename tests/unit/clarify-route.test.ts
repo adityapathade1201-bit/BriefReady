@@ -47,7 +47,7 @@ describe("Targeted clarification verification & POST /api/clarify", () => {
     });
 
     expect(res.proposedRequirement.status).toBe("Confirmed");
-    expect(res.evidence[0].sourceId).toBe("clarification-q-budget");
+    expect(res.evidence[0].sourceId).toBe("clarification-q-budget-clr-t1");
     expect(res.evidence[0].startOffset).toBe(0);
     expect(res.evidence[0].endOffset).toBe(answer.length);
   });

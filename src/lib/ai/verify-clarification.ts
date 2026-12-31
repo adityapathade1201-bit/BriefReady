@@ -113,7 +113,7 @@ export async function verifyClarificationAnswer(
     );
   }
 
-  const sourceId = `clarification-${input.questionId}`;
+  const sourceId = `clarification-${input.questionId}-${requestId}`;
   const sourceDocument: ClarificationSourceDocument = Object.freeze({
     sourceId,
     questionId: input.questionId,

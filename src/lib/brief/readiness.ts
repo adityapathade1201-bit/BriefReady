@@ -193,6 +193,8 @@ export function computeExplainableReadiness(
           (confirmedCategories.length / applicableCategories.length) * 100
         );
 
+  const hasMissingCoreCategory = categories.some((c) => c.status === "Missing");
+
   let readinessStatus: ExplainableReadinessStatus;
   if (!verificationComplete) {
     readinessStatus = "Verification incomplete";
@@ -202,7 +204,8 @@ export function computeExplainableReadiness(
     unresolvedBlockersCount > 0 ||
     detectedConflictsCount > 0 ||
     unclearCount > 0 ||
-    missingCount > 0
+    missingCount > 0 ||
+    hasMissingCoreCategory
   ) {
     readinessStatus = "Needs clarification";
   } else {

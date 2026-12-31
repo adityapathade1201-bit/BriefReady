@@ -203,7 +203,7 @@ export function buildPrioritizedQuestions(
     );
   }
 
-  // 3. Include non-duplicate AI-suggested clarification questions for still-unresolved topics
+  // 3. Include non-duplicate AI-suggested clarification questions without fabricating links
   if (unresolved.length > 0) {
     rawQuestions.forEach((rawQ, idx) => {
       const inferredKey =
@@ -211,13 +211,16 @@ export function buildPrioritizedQuestions(
       if (fullyConfirmedDecisionKeys.has(inferredKey)) {
         return;
       }
+      const matchedReqIds = unresolved
+        .filter((req) => decisionKeyForRequirement(req) === inferredKey)
+        .map((req) => req.id);
       upsertQuestion(
         inferredKey,
         `q-raw-${idx + 1}`,
         rawQ.priority,
         rawQ.question,
         rawQ.rationale,
-        [unresolved[0].id]
+        matchedReqIds
       );
     });
   }
@@ -243,6 +246,13 @@ export function buildReadinessSummary(
     (q) => q.priority === "Blocking"
   ).length;
 
+  const allPresent = [...classification.confirmed, ...classification.unclear, ...classification.missing];
+  const hasMissingCoreCategory =
+    allPresent.length > 0 &&
+    (["Deliverable", "Feature", "Budget", "Deadline", "Acceptance criteria"] as const).some(
+      (cat) => !allPresent.some((r) => r.category === cat)
+    );
+
   let readinessState: ReadinessState;
   if (!verificationComplete) {
     readinessState = "Verification incomplete";
@@ -251,7 +261,8 @@ export function buildReadinessSummary(
     detectedConflictsCount > 0 ||
     unclearCount > 0 ||
     missingCount > 0 ||
-    confirmedCount === 0
+    confirmedCount === 0 ||
+    hasMissingCoreCategory
   ) {
     readinessState = "Needs clarification";
   } else {

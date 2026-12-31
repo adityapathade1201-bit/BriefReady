@@ -279,7 +279,8 @@ describe("Editor state and export utilities", () => {
     expect(accepted.readiness.confirmedCount).toBe(2);
     expect(accepted.readiness.missingCount).toBe(0);
     expect(accepted.readiness.unresolvedBlockersCount).toBe(0);
-    expect(accepted.readiness.readinessState).toBe("Ready for human review");
+    expect(accepted.readiness.readinessState).toBe("Needs clarification");
+    expect(accepted.explainableReadiness.readinessStatus).toBe("Needs clarification");
     expect(accepted.workingBrief.clarificationSources).toHaveLength(1);
   });
 

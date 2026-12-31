@@ -45,6 +45,7 @@ export interface BriefVersionSnapshot {
   conflicts: DetectedConflict[];
   notes: string;
   explainableReadiness: ExplainableReadinessAssessment;
+  clarificationAnswers: Record<string, ClarificationAnswerEntry>;
 }
 
 export interface VersionDiffSummary {
@@ -102,8 +103,30 @@ export function recomputeDerivedBriefState(
     brief.exclusions.some((e) => e.humanEdited) ||
     brief.metadata.hasHumanEdits;
 
+  const confirmedCount = brief.requirements.filter(
+    (r) => r.status === "Confirmed"
+  ).length;
+  const unclearCount = brief.requirements.filter(
+    (r) => r.status === "Unclear"
+  ).length;
+  const missingCount = brief.requirements.filter(
+    (r) => r.status === "Missing"
+  ).length;
+  const exclusionsCount = brief.exclusions.length;
+
+  const countsSuffix = `(${confirmedCount} confirmed requirement(s), ${unclearCount} unclear, ${missingCount} missing, ${exclusionsCount} exclusion(s).)`;
+  const updatedSummary = /\(\d+ confirmed requirement\(s\), \d+ unclear, \d+ missing, \d+ exclusion\(s\)\.\)$/.test(
+    brief.summary
+  )
+    ? brief.summary.replace(
+        /\(\d+ confirmed requirement\(s\), \d+ unclear, \d+ missing, \d+ exclusion\(s\)\.\)$/,
+        countsSuffix
+      )
+    : brief.summary;
+
   const updatedBrief: StructuredProjectBrief = {
     ...brief,
+    summary: updatedSummary,
     confirmedDeliverables,
     metadata: {
       ...brief.metadata,
@@ -111,20 +134,15 @@ export function recomputeDerivedBriefState(
     },
   };
 
-  const confirmedCount = updatedBrief.requirements.filter(
-    (r) => r.status === "Confirmed"
-  ).length;
-  const unclearCount = updatedBrief.requirements.filter(
-    (r) => r.status === "Unclear"
-  ).length;
-  const missingCount = updatedBrief.requirements.filter(
-    (r) => r.status === "Missing"
-  ).length;
-  const exclusionsCount = updatedBrief.exclusions.length;
   const unresolvedBlockersCount = updatedBrief.clarificationQuestions.filter(
     (q) => q.priority === "Blocking"
   ).length;
   const detectedConflictsCount = conflicts.length;
+  const hasMissingCoreCategory =
+    updatedBrief.requirements.length > 0 &&
+    (["Deliverable", "Feature", "Budget", "Deadline", "Acceptance criteria"] as const).some(
+      (cat) => !updatedBrief.requirements.some((r) => r.category === cat)
+    );
 
   const readinessState = !verificationComplete
     ? "Verification incomplete"
@@ -132,7 +150,8 @@ export function recomputeDerivedBriefState(
         detectedConflictsCount > 0 ||
         unclearCount > 0 ||
         missingCount > 0 ||
-        confirmedCount === 0
+        confirmedCount === 0 ||
+        hasMissingCoreCategory
       ? "Needs clarification"
       : "Ready for human review";
 
@@ -157,7 +176,8 @@ function appendVersionSnapshot(
   brief: StructuredProjectBrief,
   conflicts: readonly DetectedConflict[],
   notes: string,
-  explainableReadiness: ExplainableReadinessAssessment
+  explainableReadiness: ExplainableReadinessAssessment,
+  clarificationAnswers: Record<string, ClarificationAnswerEntry> = {}
 ): BriefVersionSnapshot[] {
   const nextNumber =
     versions.length > 0
@@ -171,6 +191,7 @@ function appendVersionSnapshot(
     conflicts: structuredClone([...conflicts]),
     notes,
     explainableReadiness: structuredClone(explainableReadiness),
+    clarificationAnswers: structuredClone(clarificationAnswers),
   };
   const updated = [...versions, snapshot];
   if (updated.length > MAX_VERSION_SNAPSHOTS) {
@@ -219,7 +240,8 @@ export function initWorkingBriefState(
     workingBrief,
     analysis.conflicts,
     "",
-    explainableReadiness
+    explainableReadiness,
+    clarificationAnswers
   );
 
   return {
@@ -300,7 +322,8 @@ export function editRequirementInState(
       derived.brief,
       state.conflicts,
       state.notes,
-      explainableReadiness
+      explainableReadiness,
+      state.clarificationAnswers
     ),
   };
 }
@@ -368,7 +391,8 @@ export function restoreRequirementInState(
       derived.brief,
       state.conflicts,
       state.notes,
-      explainableReadiness
+      explainableReadiness,
+      state.clarificationAnswers
     ),
   };
 }
@@ -432,7 +456,8 @@ export function addManualRequirementInState(
       derived.brief,
       state.conflicts,
       state.notes,
-      explainableReadiness
+      explainableReadiness,
+      state.clarificationAnswers
     ),
   };
 }
@@ -477,7 +502,8 @@ export function removeManualRequirementInState(
       derived.brief,
       state.conflicts,
       state.notes,
-      explainableReadiness
+      explainableReadiness,
+      state.clarificationAnswers
     ),
   };
 }
@@ -522,7 +548,8 @@ export function updateBriefOverviewInState(
       updatedBrief,
       state.conflicts,
       updates.notes,
-      explainableReadiness
+      explainableReadiness,
+      state.clarificationAnswers
     ),
   };
 }
@@ -552,11 +579,33 @@ export function acceptClarificationInState(
   }
 
   const v = entry.verification;
+
+  // Irrelevant or unsupported answers without evidence cannot overwrite requirements
+  if (
+    v.verificationResult === "Unsupported" ||
+    v.verificationResult === "Not applicable" ||
+    (!v.resolvesDecision && !v.hasConflict && v.evidence.length === 0)
+  ) {
+    return {
+      ...state,
+      clarificationAnswers: {
+        ...state.clarificationAnswers,
+        [questionId]: {
+          ...entry,
+          resolutionStatus: "declined",
+        },
+      },
+    };
+  }
+
+  // Append unique immutable source document without overwriting earlier clarification sources
   const existingSources = state.workingBrief.clarificationSources ?? [];
-  const nextSources = [
-    ...existingSources.filter((s) => s.sourceId !== v.sourceDocument.sourceId),
-    v.sourceDocument,
-  ];
+  const alreadyStored = existingSources.some(
+    (s) => s.sourceId === v.sourceDocument.sourceId
+  );
+  const nextSources = alreadyStored
+    ? existingSources
+    : [...existingSources, v.sourceDocument];
 
   let nextConflicts = [...state.conflicts];
   if (v.hasConflict) {
@@ -576,15 +625,29 @@ export function acceptClarificationInState(
 
   const nextRequirements = state.workingBrief.requirements.map((req) => {
     if (req.id !== v.requirementId) return req;
+    // Never convert an explicit exclusion into a positive confirmed deliverable
+    if (req.category === "Exclusion" || v.modality === "Excluded") {
+      return req;
+    }
+    if (v.hasConflict) {
+      // Preserve both earlier evidence and new conflicting evidence; keep unresolved
+      return {
+        ...req,
+        status: "Unclear" as const,
+        evidence: [...req.evidence, ...v.evidence],
+        verificationResult: "Ambiguous" as const,
+        description: `${req.description} (Conflict: ${v.conflictDescription ?? v.proposedRequirement.description})`,
+        origin: "ai-verified" as const,
+        humanEdited: false,
+      };
+    }
     return {
       ...req,
       title: v.proposedRequirement.title,
       description: v.proposedRequirement.description,
-      status: v.hasConflict ? ("Unclear" as const) : v.proposedRequirement.status,
+      status: v.proposedRequirement.status,
       evidence: v.evidence.length > 0 ? v.evidence : req.evidence,
-      verificationResult: v.hasConflict
-        ? ("Ambiguous" as const)
-        : v.verificationResult,
+      verificationResult: v.verificationResult,
       origin: "ai-verified" as const,
       humanEdited: false,
     };
@@ -653,7 +716,8 @@ export function acceptClarificationInState(
       validatedBrief,
       nextConflicts,
       state.notes,
-      explainableReadiness
+      explainableReadiness,
+      nextAnswers
     ),
   };
 }
@@ -695,7 +759,8 @@ export function saveExplicitRevisionInState(
       state.workingBrief,
       state.conflicts,
       state.notes,
-      state.explainableReadiness
+      state.explainableReadiness,
+      state.clarificationAnswers
     ),
   };
 }
@@ -711,6 +776,7 @@ export function restoreVersionInState(
 
   const restoredBrief = structuredClone(target.brief);
   const restoredConflicts = structuredClone(target.conflicts);
+  const restoredAnswers = structuredClone(target.clarificationAnswers ?? {});
   const derived = recomputeDerivedBriefState(
     restoredBrief,
     restoredConflicts,
@@ -720,7 +786,7 @@ export function restoreVersionInState(
     derived.brief,
     restoredConflicts,
     state.originalAnalysis.verificationStatus === "Verified",
-    countAcceptedClarifications(state.clarificationAnswers)
+    countAcceptedClarifications(restoredAnswers)
   );
 
   return {
@@ -728,6 +794,7 @@ export function restoreVersionInState(
     workingBrief: derived.brief,
     conflicts: restoredConflicts,
     notes: target.notes,
+    clarificationAnswers: restoredAnswers,
     readiness: derived.readiness,
     explainableReadiness,
     versions: appendVersionSnapshot(
@@ -736,7 +803,8 @@ export function restoreVersionInState(
       derived.brief,
       restoredConflicts,
       target.notes,
-      explainableReadiness
+      explainableReadiness,
+      restoredAnswers
     ),
   };
 }
