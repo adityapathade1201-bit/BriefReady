@@ -61,14 +61,7 @@ describe("Phase 8: Security, Deduplication, and Readiness Applicability", () => 
 
     vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       new Response(
-        JSON.stringify([
-          { result: 13 }, // clientCount > 12
-          { result: 1 },
-          { result: 13 }, // globalMinCount
-          { result: 1 },
-          { result: 13 }, // globalDayCount
-          { result: 1 },
-        ]),
+        JSON.stringify({ result: [0, 3] }), // atomic EVAL -> rejected: CLIENT_LIMIT
         { status: 200, headers: { "Content-Type": "application/json" } }
       )
     );
@@ -82,14 +75,7 @@ describe("Phase 8: Security, Deduplication, and Readiness Applicability", () => 
     // Daily quota exceeded
     vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       new Response(
-        JSON.stringify([
-          { result: 2 },
-          { result: 1 },
-          { result: 2 },
-          { result: 1 },
-          { result: 501 }, // globalDayCount > 500
-          { result: 1 },
-        ]),
+        JSON.stringify({ result: [0, 1] }), // atomic EVAL -> rejected: GLOBAL_DAILY_QUOTA
         { status: 200, headers: { "Content-Type": "application/json" } }
       )
     );

@@ -1,4 +1,5 @@
 import { Type, type Schema } from "@google/genai";
+import { sanitizeUntrustedDelimiter } from "@/lib/ai/extraction-prompt";
 import { EVIDENCE_VERIFICATION_RESULTS } from "@/schemas/brief";
 import { CANDIDATE_MODALITIES } from "@/schemas/extraction";
 import type { NormalizedRequirementCandidate } from "@/types/extraction";
@@ -14,7 +15,7 @@ CRITICAL RULES:
    - Negation & exclusions: If the client says "No X" or "Do not use Y", verify it is marked modality "Excluded" and Supported as an exclusion—never as a positive feature.
    - Conditional / optional language: Words like "might", "later", "if budget allows", "nice to have" MUST be modality "Optional" or "Conditional" and verificationResult "Ambiguous" (never committed Supported scope).
    - Ambiguous wording & modifier decomposition: Subjective or vague terms like "modern", "simple", "ASAP", "quickly", "fast" MUST be modality "Ambiguous" and verificationResult "Ambiguous". However, if a separate candidate represents only the explicitly committed core deliverable (e.g., "Landing page deliverable" from "Build a simple landing page.", "Website deliverable" from "Build a modern website.", or "App deliverable" from "Create an app quickly.") without assuming what the vague modifier means, verify that core deliverable as verificationResult "Supported" and modality "Explicit".
-   - Unsupported assumptions & non-deliverables: If the candidate adds details not present in the request, has no valid quotation, turns an unverified feasibility/security assumption (e.g., "assume it can pull Gmail without OAuth, IT hasn't reviewed") into committed scope, or promotes exploratory/intro-call chatter ("exploring options", "schedule an intro call") into a software deliverable, mark verificationResult "Ambiguous" or "Unsupported" — NEVER "Supported" + "Explicit".
+   - Unsupported assumptions & non-deliverables: If the candidate adds details not present in the request, has no valid quotation, turns an unverified feasibility/security assumption into committed scope, or promotes exploratory chatter ("considering a website", "exploring options") or client-agency administrative/discovery scheduling ("schedule an intro call", "arrange a kickoff meeting") into a software deliverable, mark verificationResult "Ambiguous" or "Unsupported" — NEVER "Supported" + "Explicit". (By contrast, if the client explicitly asks to build software that enables users to schedule calls—such as "CRM that lets sales reps schedule intro calls"—verify that software feature as Supported + Explicit.)
    - Contradictions: If two statements in the request conflict (e.g., two incompatible delivery dates like "January 10" and "January 20"), set hasContradiction=true, provide contradictionNote, and set verificationResult="Ambiguous".
 4. Do not output chain-of-thought or hidden reasoning. Provide a concise, evidence-based justification only.`;
 
@@ -32,10 +33,11 @@ export function buildVerificationUserPrompt(
     rejectedQuotationsCount: c.rejectedQuotations.length,
   }));
 
+  const safeRequest = sanitizeUntrustedDelimiter(rawClientRequest, "client_request");
   return [
     "Verify each candidate below against the untrusted client request.",
     "<client_request>",
-    rawClientRequest,
+    safeRequest,
     "</client_request>",
     "<candidates>",
     JSON.stringify(candidateBlock, null, 2),

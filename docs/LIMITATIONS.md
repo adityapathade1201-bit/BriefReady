@@ -2,8 +2,8 @@
 
 ## 1. Infrastructure & Distributed Rate-Limiting Limitations
 
-- **Upstash Redis Credentials Not Provisioned**: `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are not configured in `.env.local` or Vercel production at the time of Phase 9.
-- **Production Fail-Closed Behavior**: `src/lib/security/rate-guard.ts` was hardened in Phase 9 so that when Redis is configured and unreachable in `VERCEL_ENV === "production"` (or when `REQUIRE_DISTRIBUTED_RATE_LIMIT === "true"`), it fails closed with `DISTRIBUTED_STORE_UNAVAILABLE` (`503`) rather than silently falling back to instance-local memory limits. However, live distributed Redis counters remain **unverified** against a real Upstash instance until the project owner provisions credentials.
+- **Upstash Redis Credentials**: `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are configured in Vercel Production Secrets and verified live on `https://briefready-two-roan.vercel.app` (`200 OK` / `429 RATE_LIMITED`), while local `.env.local` does not store plaintext Upstash secrets (mocked Redis tests cover `EVAL`/`ZREM` and `503` fail-closed paths locally).
+- **Production Fail-Closed Behavior**: `src/lib/security/rate-guard.ts` fails closed (`503` `DISTRIBUTED_STORE_UNAVAILABLE`) in `VERCEL_ENV === "production"` or `REQUIRE_DISTRIBUTED_RATE_LIMIT === "true"` when Redis credentials are missing, unreachable, or return malformed replies.
 - **Single-Instance Local Development Fallback**: Without Upstash credentials, rate limiting runs in-memory per serverless/dev instance and does not provide distributed protection across multiple Vercel instances.
 
 ## 2. Evaluation & AI Limitations

@@ -4,7 +4,6 @@ import { getPublicAppConfig } from "@/config/env";
 import { analyzeAndVerifyRequest } from "@/lib/ai/analyze-and-verify";
 import { AiProviderError } from "@/lib/ai/provider";
 import {
-  acquireConcurrencySlot,
   checkDistributedQuota,
   extractTrustedClientKey,
 } from "@/lib/security/rate-guard";
@@ -102,26 +101,6 @@ export async function POST(request: Request) {
   }
   const parsedBody = bodyResult.data;
 
-  const clientIp = extractTrustedClientKey(request);
-
-  // /api/analyze executes up to 2 bounded Gemini steps (extraction + verification),
-  // each with at most 1 controlled retry (4 worst-case provider calls).
-  const quota = await checkDistributedQuota(clientIp, 4);
-  if (!quota.allowed) {
-    const isUnavailable = quota.reason === "DISTRIBUTED_STORE_UNAVAILABLE";
-    const res = errorResponse(
-      requestId,
-      isUnavailable ? "RATE_LIMITED" : "RATE_LIMITED",
-      isUnavailable
-        ? `Rate-limiting service is temporarily unavailable. Please retry in ${quota.retryAfterSeconds} seconds.`
-        : `Analysis quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
-      true,
-      isUnavailable ? 503 : 429
-    );
-    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
-    return res;
-  }
-
   const config = getPublicAppConfig();
   const validation = validateAnalyzeInput(
     parsedBody,
@@ -137,7 +116,26 @@ export async function POST(request: Request) {
     );
   }
 
-  const releaseSlot = acquireConcurrencySlot();
+  const clientIp = extractTrustedClientKey(request);
+
+  // /api/analyze executes up to 2 bounded Gemini steps (extraction + verification),
+  // each with at most 1 controlled retry (4 worst-case provider calls).
+  const quota = await checkDistributedQuota(clientIp, 4, Date.now(), requestId);
+  if (!quota.allowed) {
+    const isUnavailable = quota.reason === "DISTRIBUTED_STORE_UNAVAILABLE";
+    const res = errorResponse(
+      requestId,
+      isUnavailable ? "DISTRIBUTED_STORE_UNAVAILABLE" : "RATE_LIMITED",
+      isUnavailable
+        ? `Rate-limiting service is temporarily unavailable. Please retry in ${quota.retryAfterSeconds} seconds.`
+        : `Analysis quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
+      true,
+      isUnavailable ? 503 : 429
+    );
+    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
+    return res;
+  }
+
   try {
     const result = await analyzeAndVerifyRequest({
       requestId,
@@ -167,6 +165,6 @@ export async function POST(request: Request) {
       500
     );
   } finally {
-    releaseSlot();
+    await quota.release?.();
   }
 }

@@ -80,6 +80,35 @@ function extractNormalizedValueSignature(category: RequirementCategory, text: st
   return null;
 }
 
+function isNonImplementationDiscoveryOrAdmin(
+  candidate: NormalizedRequirementCandidate
+): boolean {
+  const combined = `${candidate.title} ${candidate.summary}`.toLowerCase();
+  const quotes = candidate.evidenceMatches.map((m) => m.quotation.toLowerCase()).join(" ");
+  const text = `${combined} ${quotes}`;
+
+  // Software-implemented scheduling features (e.g., "CRM that lets sales reps schedule intro calls") remain valid scope
+  const describesSoftwareFeature =
+    /\b(lets?|allows?|enables?|feature|functionality|module|tool|crm|portal|app|system|platform|users?|sales\s+rep(?:resentative)?s?|customers?|clients?\s+to\s+book)\b/.test(
+      text
+    ) && !/\b(kickoff meeting|intro call to discuss|schedule an intro call|arrange a .*kickoff)\b/.test(text);
+
+  if (describesSoftwareFeature) {
+    return false;
+  }
+
+  const isAdminOrDiscoveryCall =
+    /\b(intro(?:ductory)?\s+call|kickoff\s+meeting|discovery\s+call|schedule\s+(?:a|an)\s+(?:call|chat|meeting)|arrange\s+(?:a|an)\s+.*meeting)\b/.test(
+      text
+    );
+  const isExploratoryIntent =
+    /\b(exploring\s+(?:software\s+)?options|considering\s+(?:a|an)\s+(?:website|app|portal|platform|system)|thinking\s+about)\b/.test(
+      text
+    );
+
+  return isAdminOrDiscoveryCall || isExploratoryIntent;
+}
+
 function decisionEvidenceMatchesCandidate(
   originalRequest: OriginalProjectRequest,
   candidate: NormalizedRequirementCandidate,
@@ -158,6 +187,8 @@ export function classifyRequirements(
     const modalityAgreed =
       !extractionWasUncertain || effectiveModality === candidate.modality;
 
+    const isDiscoveryOrAdmin = isNonImplementationDiscoveryOrAdmin(candidate);
+
     const canBeConfirmed =
       !hasRepeatedLocation &&
       hasUniquelyLocatedEvidence &&
@@ -166,6 +197,7 @@ export function classifyRequirements(
       decision.verificationResult === "Supported" &&
       !decision.hasContradiction &&
       modalityAgreed &&
+      !isDiscoveryOrAdmin &&
       (effectiveModality === "Explicit" ||
         (isExclusion && effectiveModality === "Excluded"));
 

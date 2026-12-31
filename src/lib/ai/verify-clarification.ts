@@ -1,5 +1,6 @@
 import { Type, type Schema } from "@google/genai";
 import { getPublicAppConfig } from "@/config/env";
+import { sanitizeUntrustedDelimiter } from "@/lib/ai/extraction-prompt";
 import { GeminiProvider } from "@/lib/ai/gemini-provider";
 import {
   AiProviderError,
@@ -70,6 +71,8 @@ const GEMINI_CLARIFICATION_SCHEMA: Schema = {
 };
 
 function buildClarificationPrompt(input: ClarificationVerifyRequest): string {
+  const safeOriginal = sanitizeUntrustedDelimiter(input.originalRequestText, "original_request");
+  const safeAnswer = sanitizeUntrustedDelimiter(input.answerText, "client_answer");
   return [
     `Unresolved decision: ${input.unresolvedTitle} (Category: ${input.unresolvedCategory})`,
     `Clarification question asked: ${input.questionText}`,
@@ -79,11 +82,11 @@ function buildClarificationPrompt(input: ClarificationVerifyRequest): string {
     "</existing_confirmed>",
     "",
     "<original_request>",
-    input.originalRequestText,
+    safeOriginal,
     "</original_request>",
     "",
     "<client_answer>",
-    input.answerText,
+    safeAnswer,
     "</client_answer>",
   ].join("\n");
 }

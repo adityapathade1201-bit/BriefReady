@@ -122,6 +122,7 @@ export const AnalyzeErrorCodeSchema = z.enum([
   "EMPTY_INPUT",
   "INPUT_TOO_LONG",
   "RATE_LIMITED",
+  "DISTRIBUTED_STORE_UNAVAILABLE",
   "AI_NOT_CONFIGURED",
   "AI_TIMEOUT",
   "AI_RATE_LIMITED",

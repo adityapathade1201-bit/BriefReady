@@ -7,7 +7,6 @@ import {
   verifyClarificationAnswer,
 } from "@/lib/ai/verify-clarification";
 import {
-  acquireConcurrencySlot,
   checkDistributedQuota,
   extractTrustedClientKey,
 } from "@/lib/security/rate-guard";
@@ -80,25 +79,6 @@ export async function POST(request: Request) {
   }
   const body = bodyResult.data;
 
-  const clientIp = extractTrustedClientKey(request);
-
-  // /api/clarify executes 1 bounded Gemini verification step with at most 1 retry (2 worst-case calls).
-  const quota = await checkDistributedQuota(clientIp, 2);
-  if (!quota.allowed) {
-    const isUnavailable = quota.reason === "DISTRIBUTED_STORE_UNAVAILABLE";
-    const res = errorResponse(
-      requestId,
-      isUnavailable ? "RATE_LIMITED" : "RATE_LIMITED",
-      isUnavailable
-        ? `Rate-limiting service is temporarily unavailable. Please retry in ${quota.retryAfterSeconds} seconds.`
-        : `Clarification quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
-      true,
-      isUnavailable ? 503 : 429
-    );
-    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
-    return res;
-  }
-
   const parsed = ClarificationVerifyRequestSchema.safeParse(body);
   if (!parsed.success) {
     return errorResponse(
@@ -130,8 +110,26 @@ export async function POST(request: Request) {
     );
   }
 
+  const clientIp = extractTrustedClientKey(request);
+
+  // /api/clarify executes 1 bounded Gemini verification step with at most 1 retry (2 worst-case calls).
+  const quota = await checkDistributedQuota(clientIp, 2, Date.now(), requestId);
+  if (!quota.allowed) {
+    const isUnavailable = quota.reason === "DISTRIBUTED_STORE_UNAVAILABLE";
+    const res = errorResponse(
+      requestId,
+      isUnavailable ? "DISTRIBUTED_STORE_UNAVAILABLE" : "RATE_LIMITED",
+      isUnavailable
+        ? `Rate-limiting service is temporarily unavailable. Please retry in ${quota.retryAfterSeconds} seconds.`
+        : `Clarification quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
+      true,
+      isUnavailable ? 503 : 429
+    );
+    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
+    return res;
+  }
+
   const config = getPublicAppConfig();
-  const releaseSlot = acquireConcurrencySlot();
 
   try {
     const result = await verifyClarificationAnswer({
@@ -168,6 +166,6 @@ export async function POST(request: Request) {
       500
     );
   } finally {
-    releaseSlot();
+    await quota.release?.();
   }
 }

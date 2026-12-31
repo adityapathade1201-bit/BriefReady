@@ -128,10 +128,19 @@ export async function verifyCandidatesSemantically(
     candidates
   );
   const startedAt = Date.now();
+  const deadlineAt = startedAt + timeoutMs;
   let attempts = 0;
   let lastError: AiProviderError | null = null;
 
   while (attempts < MAX_ATTEMPTS) {
+    if (signal?.aborted) {
+      throw new AiProviderError("AI_CANCELLED", "Semantic verification was cancelled.", true);
+    }
+    const remainingMs = deadlineAt - Date.now();
+    if (remainingMs <= 0 || (attempts > 0 && remainingMs < 500)) {
+      throw new AiProviderError("AI_TIMEOUT", "Insufficient time remaining for semantic verification.", true);
+    }
+
     attempts += 1;
     try {
       const result = await provider.generateStructuredJson({
@@ -139,7 +148,7 @@ export async function verifyCandidatesSemantically(
         userContent,
         responseSchema: GEMINI_VERIFICATION_RESPONSE_SCHEMA,
         maxOutputTokens: MAX_OUTPUT_TOKENS,
-        timeoutMs,
+        timeoutMs: remainingMs,
         signal,
       });
 
@@ -166,14 +175,21 @@ export async function verifyCandidatesSemantically(
             );
       lastError = normalized;
 
+      const remainingAfter = deadlineAt - Date.now();
       const canRetry =
         attempts < MAX_ATTEMPTS &&
         normalized.retryable &&
         normalized.code !== "AI_CANCELLED" &&
-        normalized.code !== "AI_NOT_CONFIGURED";
+        normalized.code !== "AI_NOT_CONFIGURED" &&
+        normalized.code !== "AI_TIMEOUT" &&
+        remainingAfter >= 1000;
 
       if (!canRetry) {
         throw normalized;
+      }
+
+      if (normalized.code === "AI_RATE_LIMITED" || normalized.code === "AI_PROVIDER_ERROR") {
+        await new Promise((r) => setTimeout(r, Math.min(350, remainingAfter - 500)));
       }
     }
   }
