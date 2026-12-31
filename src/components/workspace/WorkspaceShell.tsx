@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   AlertTriangle,
   FileText,
@@ -106,8 +106,11 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>("review");
   const [showInputEditor, setShowInputEditor] = useState(false);
   const [showPrintModal, setShowPrintModal] = useState(false);
+  const analysisTokenRef = useRef(0);
+  const clarifyTokenRef = useRef<Record<string, number>>({});
 
   function handleChangeText(nextValue: string) {
+    analysisTokenRef.current += 1;
     setRequestText(nextValue);
     setErrorState(null);
 
@@ -122,6 +125,8 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
   }
 
   function handleClearAll() {
+    analysisTokenRef.current += 1;
+    clarifyTokenRef.current = {};
     setRequestText("");
     setErrorState(null);
     setWorkingState(null);
@@ -168,6 +173,7 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
 
     setIsAnalyzing(true);
     setErrorState(null);
+    const currentToken = ++analysisTokenRef.current;
 
     try {
       const response = await fetch("/api/analyze", {
@@ -177,6 +183,9 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
       });
 
       const payload = (await response.json()) as VerifiedAnalyzeResponse;
+      if (currentToken !== analysisTokenRef.current) {
+        return;
+      }
       if (!response.ok || !payload.ok) {
         const message =
           !payload.ok && payload.error?.message
@@ -261,6 +270,10 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
       };
     });
 
+    const currentAnalyzeToken = analysisTokenRef.current;
+    const nextClarifyToken = (clarifyTokenRef.current[questionId] ?? 0) + 1;
+    clarifyTokenRef.current[questionId] = nextClarifyToken;
+
     try {
       const res = await fetch("/api/clarify", {
         method: "POST",
@@ -278,6 +291,12 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
       });
 
       const payload = (await res.json()) as ClarificationVerifyResponse;
+      if (
+        currentAnalyzeToken !== analysisTokenRef.current ||
+        nextClarifyToken !== clarifyTokenRef.current[questionId]
+      ) {
+        return;
+      }
       if (!res.ok || !payload.ok) {
         const msg =
           !payload.ok && payload.error?.message
@@ -389,9 +408,10 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
                   aria-hidden="true"
                 />
                 <span>
-                  <strong>Session-only workspace:</strong> client requests stay
-                  in memory for this session and are not saved to browser
-                  storage or a database.
+                  <strong>Session-only workspace:</strong> avoid entering
+                  secrets or sensitive personal data. Client requests are
+                  processed by Google Gemini for live analysis, are not saved
+                  to a database, and are lost when this session ends.
                 </span>
               </span>
             </div>
@@ -643,9 +663,34 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
 
             {/* Tab Views */}
             {activeTab === "review" && (
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-                {/* Left Column (25% -> 3/12): Client Request & Sources */}
-                <div className="space-y-4 lg:col-span-3">
+              <>
+                <nav
+                  aria-label="Mobile section quick navigation"
+                  className="flex gap-2 overflow-x-auto lg:hidden"
+                >
+                  <a
+                    href="#ws-sources"
+                    className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B192C]"
+                  >
+                    Sources
+                  </a>
+                  <a
+                    href="#ws-requirements"
+                    className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B192C]"
+                  >
+                    Requirements
+                  </a>
+                  <a
+                    href="#ws-clarifications"
+                    className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B192C]"
+                  >
+                    Clarifications
+                  </a>
+                </nav>
+
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+                  {/* Left Column (25% -> 3/12): Client Request & Sources */}
+                  <div id="ws-sources" className="space-y-4 lg:col-span-3">
                   <div className="flex items-center justify-between rounded-lg border border-[#E2E6E0] bg-white px-3.5 py-2.5 text-xs">
                     <span className="font-semibold text-[#0B192C]">
                       Client Request &amp; Sources
@@ -683,7 +728,7 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
                 </div>
 
                 {/* Center Column (42% -> 5/12): Requirement Review */}
-                <div className="space-y-4 lg:col-span-5">
+                <div id="ws-requirements" className="space-y-4 lg:col-span-5">
                   {totalRequirements === 0 &&
                   workingState.originalAnalysis.verificationStatus ===
                     "Verified" ? (
@@ -737,7 +782,7 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
                 </div>
 
                 {/* Right Column (33% -> 4/12): Conflicts & Clarification */}
-                <div className="space-y-4 lg:col-span-4">
+                <div id="ws-clarifications" className="space-y-4 lg:col-span-4">
                   <ConflictInspector
                     conflicts={workingState.conflicts}
                     questions={workingState.workingBrief.clarificationQuestions}
@@ -762,6 +807,7 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
                   />
                 </div>
               </div>
+              </>
             )}
 
             {activeTab === "brief" && (

@@ -590,11 +590,21 @@ export function acceptClarificationInState(
     };
   });
 
+  const reqStatusById = new Map(nextRequirements.map((r) => [r.id, r.status]));
   const nextQuestions =
     v.proposedRequirement.status === "Confirmed" && !v.hasConflict
-      ? state.workingBrief.clarificationQuestions.filter(
-          (q) => q.id !== questionId
-        )
+      ? state.workingBrief.clarificationQuestions.filter((q) => {
+          if (q.id === questionId) return false;
+          if (
+            q.relatedRequirementIds.length > 0 &&
+            q.relatedRequirementIds.every(
+              (id) => reqStatusById.get(id) === "Confirmed"
+            )
+          ) {
+            return false;
+          }
+          return true;
+        })
       : state.workingBrief.clarificationQuestions;
 
   const candidateBrief: StructuredProjectBrief = {

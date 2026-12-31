@@ -55,10 +55,13 @@ body {
     color: #0b192c !important;
   }
 
-  header,
   nav,
   .no-print {
     display: none !important;
+  }
+
+  .print-sheet header {
+    display: block !important;
   }
 
   .print-sheet {

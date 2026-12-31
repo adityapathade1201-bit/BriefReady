@@ -9,11 +9,13 @@ import {
 import {
   acquireConcurrencySlot,
   checkDistributedQuota,
+  extractTrustedClientKey,
 } from "@/lib/security/rate-guard";
 import { ClarificationVerifyRequestSchema } from "@/schemas/clarification";
 import type { AnalyzeErrorCode, AnalyzeErrorResponse } from "@/types/extraction";
 
 export const maxDuration = 30;
+const MAX_REQUEST_BODY_BYTES = 32 * 1024;
 
 function errorResponse(
   requestId: string,
@@ -34,9 +36,29 @@ function errorResponse(
 
 export async function POST(request: Request) {
   const requestId = `clr-${randomUUID()}`;
-  const clientIp =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "local-client";
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return errorResponse(
+      requestId,
+      "INVALID_JSON",
+      "Content-Type must be application/json.",
+      false,
+      415
+    );
+  }
+
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > MAX_REQUEST_BODY_BYTES) {
+    return errorResponse(
+      requestId,
+      "INPUT_TOO_LONG",
+      "Request payload exceeds maximum allowed size.",
+      false,
+      413
+    );
+  }
+
+  const clientIp = extractTrustedClientKey(request);
 
   const quota = await checkDistributedQuota(clientIp, 1);
   if (!quota.allowed) {

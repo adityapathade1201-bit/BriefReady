@@ -48,30 +48,55 @@ const CATEGORY_GROUPS: ReadonlyArray<{
   key: string;
   label: string;
   matches: readonly RequirementCategory[];
+  coreRequiredWhenScoped: boolean;
 }> = [
-  { key: "deliverables", label: "Deliverables", matches: ["Deliverable"] },
+  {
+    key: "deliverables",
+    label: "Deliverables",
+    matches: ["Deliverable"],
+    coreRequiredWhenScoped: true,
+  },
   {
     key: "functional",
     label: "Functional Requirements",
     matches: ["Feature"],
+    coreRequiredWhenScoped: true,
   },
-  { key: "design", label: "Design Expectations", matches: ["Design"] },
-  { key: "budget", label: "Budget", matches: ["Budget"] },
-  { key: "timeline", label: "Timeline", matches: ["Deadline"] },
+  {
+    key: "design",
+    label: "Design Expectations",
+    matches: ["Design"],
+    coreRequiredWhenScoped: false,
+  },
+  {
+    key: "budget",
+    label: "Budget",
+    matches: ["Budget"],
+    coreRequiredWhenScoped: true,
+  },
+  {
+    key: "timeline",
+    label: "Timeline",
+    matches: ["Deadline"],
+    coreRequiredWhenScoped: true,
+  },
   {
     key: "constraints",
     label: "Technical Constraints",
     matches: ["Constraint"],
+    coreRequiredWhenScoped: false,
   },
   {
     key: "acceptance",
     label: "Acceptance Criteria",
     matches: ["Acceptance criteria"],
+    coreRequiredWhenScoped: true,
   },
   {
     key: "dependencies",
     label: "Responsibilities & Dependencies",
     matches: ["Responsibility", "Other"],
+    coreRequiredWhenScoped: false,
   },
 ];
 
@@ -126,7 +151,10 @@ export function computeExplainableReadiness(
 
       let status: CategoryReadinessStatus;
       if (inGroup.length === 0) {
-        status = "Not Applicable";
+        status =
+          uniqueReqs.length > 0 && group.coreRequiredWhenScoped
+            ? "Missing"
+            : "Not Applicable";
       } else if (
         hasConflict ||
         groupUnclear > 0 ||

@@ -411,7 +411,7 @@ export function RequirementReviewList({
                         {isExclusion && (
                           <span className="inline-flex items-center gap-1 rounded-full border border-slate-400 bg-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-900">
                             <Ban className="h-3 w-3" aria-hidden="true" />
-                            Exclusion
+                            Excluded
                           </span>
                         )}
                         <span className="rounded-full border border-slate-300 bg-white px-2 py-0.5 text-xs font-medium text-slate-700">

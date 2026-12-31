@@ -52,37 +52,110 @@ function determineQuestionPriority(
   return "Refinement";
 }
 
+const PRIORITY_RANK: Record<QuestionPriority, number> = {
+  Blocking: 0,
+  Important: 1,
+  Refinement: 2,
+};
+
+function inferDecisionKeyFromText(text: string): string | null {
+  const lower = text.toLowerCase();
+  if (/\b(deadline|launch date|target date|delivery date|due date|timeframe|timeline|asap|when do you need)\b/.test(lower)) {
+    return "decision:Deadline";
+  }
+  if (/\b(budget|cost|price|pricing|spend)\b/.test(lower)) {
+    return "decision:Budget";
+  }
+  if (/\b(design|visual|style|modern|branding|aesthetic)\b/.test(lower)) {
+    return "decision:Design";
+  }
+  if (/\b(hosting|domain|deployment)\b/.test(lower)) {
+    return "decision:Constraint:hosting";
+  }
+  if (/\b(booking|reservation)\b/.test(lower)) {
+    return "decision:Feature:booking";
+  }
+  return null;
+}
+
+function decisionKeyForRequirement(req: ExtractedRequirement): string {
+  if (
+    req.category === "Deadline" ||
+    req.category === "Budget" ||
+    req.category === "Design"
+  ) {
+    return `decision:${req.category}`;
+  }
+  return inferDecisionKeyFromText(`${req.title} ${req.description}`) ?? `req:${req.id}`;
+}
+
 function buildPrioritizedQuestions(
   classification: ClassificationOutput,
   rawQuestions: readonly RawClarificationQuestion[]
 ): ClarificationQuestion[] {
-  const questions: ClarificationQuestion[] = [];
-  const seenNormalized = new Set<string>();
+  const questionsByKey = new Map<string, ClarificationQuestion>();
+  const seenExactText = new Set<string>();
 
-  const addQuestion = (
+  // Categories that are already completely Confirmed with 0 Unclear/Missing
+  const fullyConfirmedDecisionKeys = new Set<string>();
+  for (const cat of ["Deadline", "Budget", "Design"] as const) {
+    const hasConfirmed = classification.confirmed.some((r) => r.category === cat);
+    const hasUnresolved =
+      classification.unclear.some((r) => r.category === cat) ||
+      classification.missing.some((r) => r.category === cat);
+    if (hasConfirmed && !hasUnresolved) {
+      fullyConfirmedDecisionKeys.add(`decision:${cat}`);
+    }
+  }
+
+  const upsertQuestion = (
+    decisionKey: string,
     id: string,
     priority: QuestionPriority,
     questionText: string,
     rationale: string,
     relatedRequirementIds: string[]
   ) => {
-    const key = questionText.trim().toLowerCase().replace(/[?.!]+$/, "");
-    if (!key || seenNormalized.has(key)) {
+    const normalizedText = questionText
+      .trim()
+      .toLowerCase()
+      .replace(/[?.!]+$/, "");
+    if (!normalizedText) return;
+
+    const existing = questionsByKey.get(decisionKey);
+    if (existing) {
+      // Merge related requirement IDs and keep highest priority
+      const mergedIds = Array.from(
+        new Set([...existing.relatedRequirementIds, ...relatedRequirementIds])
+      );
+      const keepNewPriority =
+        PRIORITY_RANK[priority] < PRIORITY_RANK[existing.priority];
+      questionsByKey.set(decisionKey, {
+        ...existing,
+        priority: keepNewPriority ? priority : existing.priority,
+        relatedRequirementIds: mergedIds,
+      });
       return;
     }
-    seenNormalized.add(key);
-    questions.push({
+
+    if (seenExactText.has(normalizedText)) {
+      return;
+    }
+    seenExactText.add(normalizedText);
+
+    questionsByKey.set(decisionKey, {
       id,
       priority,
       question: questionText.trim(),
       rationale: rationale.trim(),
-      relatedRequirementIds,
+      relatedRequirementIds: Array.from(new Set(relatedRequirementIds)),
     });
   };
 
   // 1. Conflict questions (always Blocking)
   for (const conflict of classification.conflicts) {
-    addQuestion(
+    upsertQuestion(
+      `conflict:${conflict.category}`,
       `q-${conflict.id}`,
       "Blocking",
       `Please confirm which ${conflict.category.toLowerCase()} applies: ${conflict.quotations.map((q) => `"${q}"`).join(" vs. ")}?`,
@@ -104,13 +177,26 @@ function buildPrioritizedQuestions(
       c.requirementIds.includes(req.id)
     );
     const priority = determineQuestionPriority(req.category, isConflict);
-    addQuestion(`q-${req.id}`, priority, suggested, req.description, [req.id]);
+    upsertQuestion(
+      decisionKeyForRequirement(req),
+      `q-${req.id}`,
+      priority,
+      suggested,
+      req.description,
+      [req.id]
+    );
   }
 
-  // 3. Include any non-duplicate AI-suggested clarification questions linked to unresolved items
+  // 3. Include non-duplicate AI-suggested clarification questions for still-unresolved topics
   if (unresolved.length > 0) {
     rawQuestions.forEach((rawQ, idx) => {
-      addQuestion(
+      const inferredKey =
+        inferDecisionKeyFromText(rawQ.question) ?? `raw:${idx + 1}`;
+      if (fullyConfirmedDecisionKeys.has(inferredKey)) {
+        return;
+      }
+      upsertQuestion(
+        inferredKey,
         `q-raw-${idx + 1}`,
         rawQ.priority,
         rawQ.question,
@@ -120,14 +206,8 @@ function buildPrioritizedQuestions(
     });
   }
 
-  const priorityRank: Record<QuestionPriority, number> = {
-    Blocking: 0,
-    Important: 1,
-    Refinement: 2,
-  };
-
-  return questions
-    .sort((a, b) => priorityRank[a.priority] - priorityRank[b.priority])
+  return Array.from(questionsByKey.values())
+    .sort((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority])
     .slice(0, MAX_QUESTIONS);
 }
 

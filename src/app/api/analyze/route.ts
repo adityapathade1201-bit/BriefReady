@@ -6,11 +6,13 @@ import { AiProviderError } from "@/lib/ai/provider";
 import {
   acquireConcurrencySlot,
   checkDistributedQuota,
+  extractTrustedClientKey,
 } from "@/lib/security/rate-guard";
 import { validateAnalyzeInput } from "@/lib/validation/analyze-request";
 import type { AnalyzeErrorCode, AnalyzeErrorResponse } from "@/types/extraction";
 
 export const maxDuration = 30;
+const MAX_REQUEST_BODY_BYTES = 64 * 1024;
 
 function errorResponse(
   requestId: string,
@@ -56,9 +58,29 @@ function mapProviderErrorStatus(code: AiProviderError["code"]): {
 
 export async function POST(request: Request) {
   const requestId = `ana-${randomUUID()}`;
-  const clientIp =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "local-client";
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return errorResponse(
+      requestId,
+      "INVALID_JSON",
+      "Content-Type must be application/json.",
+      false,
+      415
+    );
+  }
+
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > MAX_REQUEST_BODY_BYTES) {
+    return errorResponse(
+      requestId,
+      "INPUT_TOO_LONG",
+      "Request payload exceeds maximum allowed size.",
+      false,
+      413
+    );
+  }
+
+  const clientIp = extractTrustedClientKey(request);
 
   // /api/analyze executes up to 2 bounded Gemini calls (extraction + semantic verification)
   const quota = await checkDistributedQuota(clientIp, 2);

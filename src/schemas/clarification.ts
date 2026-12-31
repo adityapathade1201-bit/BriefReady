@@ -16,14 +16,16 @@ export const ClarificationVerifyRequestSchema = z.object({
   unresolvedCategory: RequirementCategorySchema,
   answerText: z.string(),
   originalRequestText: z.string().min(1),
-  existingConfirmedContext: z.array(
-    z.object({
-      id: z.string().trim().min(1),
-      title: z.string().trim().min(1),
-      category: RequirementCategorySchema,
-      description: z.string().trim().min(1),
-    })
-  ),
+  existingConfirmedContext: z
+    .array(
+      z.object({
+        id: z.string().trim().min(1),
+        title: z.string().trim().min(1),
+        category: RequirementCategorySchema,
+        description: z.string().trim().min(1),
+      })
+    )
+    .max(100),
 });
 
 export const RawClarificationVerificationSchema = z

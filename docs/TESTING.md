@@ -6,7 +6,7 @@
 npm run test
 ```
 
-Test suites (`tests/unit/`, 12 files, 50 tests):
+Test suites (`tests/unit/`, 13 files, 55 tests):
 - `brief-schemas.test.ts` (8 tests)
 - `health-route.test.ts` (2 tests)
 - `pages.test.tsx` (2 tests)
@@ -19,6 +19,7 @@ Test suites (`tests/unit/`, 12 files, 50 tests):
 - `editor-and-export.test.ts` (4 tests)
 - `clarify-route.test.ts` (5 tests)
 - `phase6-features.test.ts` (4 tests)
+- `phase8-security-reliability.test.ts` (5 tests)
 
 ## End-to-End Tests (Playwright)
 

@@ -34,6 +34,8 @@ Configure these in **Vercel Project Settings -> Environment Variables** (Product
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
 | `MAX_INPUT_CHARACTERS` | `10000` |
 | `AI_REQUEST_TIMEOUT_MS` | `30000` |
+| `UPSTASH_REDIS_REST_URL` | Optional Upstash Redis REST URL for distributed rate limiting |
+| `UPSTASH_REDIS_REST_TOKEN` | Optional Upstash Redis REST token (secret) |
 
 ## Verification After Deploy
 

@@ -272,9 +272,9 @@ export function RequestInputPanel({
             aria-hidden="true"
           />
           <span>
-            Requests are sent server-side to Google Gemini for structured
-            extraction and verification, and are not persisted by BriefReady by
-            default.
+            Avoid entering secrets or sensitive personal data. Requests are sent
+            server-side to Google Gemini for live analysis and are not persisted
+            by BriefReady.
           </span>
         </p>
       </div>

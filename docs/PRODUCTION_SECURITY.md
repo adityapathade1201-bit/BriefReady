@@ -17,6 +17,7 @@
 
 ## Quota & Rate-Limiting Protections (Phase 6)
 
-- **Distributed Option (`src/lib/security/rate-guard.ts`):** When `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are configured, `checkDistributedQuota` executes atomic `INCRBY` + `EXPIRE` counters per SHA-256-hashed client IP (`RATE_LIMIT_CLIENT_PER_MIN`, default `12`) and globally (`RATE_LIMIT_GLOBAL_PER_MIN`, default `60`), accounting for provider-call cost (`2` for `/api/analyze`, `1` for `/api/clarify`).
+- **Distributed Option (`src/lib/security/rate-guard.ts`):** When `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are configured, `checkDistributedQuota` executes atomic `INCRBY` + `EXPIRE` counters per SHA-256-hashed trusted client IP (`RATE_LIMIT_CLIENT_PER_MIN`, default `12`), globally per minute (`RATE_LIMIT_GLOBAL_PER_MIN`, default `60`), and globally per day (`RATE_LIMIT_GLOBAL_PER_DAY`, default `500`), accounting for provider-call cost (`2` for `/api/analyze`, `1` for `/api/clarify`).
+- **HTTP & Header Hardening:** `next.config.ts` sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `X-DNS-Prefetch-Control: off`. Both AI routes enforce `Content-Type: application/json` (`415`) and pre-parse `Content-Length` (`413`).
 - **Concurrency Guard:** `acquireConcurrencySlot()` caps simultaneous in-flight AI calls (`MAX_CONCURRENT_AI_REQUESTS`, default `5`).
 - **Graceful Fallback & Limitation:** When Upstash Redis env vars are absent or unreachable, the limiter falls back to instance-local memory. Without external Redis credentials configured on Vercel, rate limiting is instance-local and is **not** durable across concurrent serverless instances. Never claim the public API is abuse-proof.

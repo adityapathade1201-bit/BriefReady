@@ -1,23 +1,31 @@
 import { createHash } from "node:crypto";
 
 const DEFAULT_WINDOW_MS = 60_000;
+const DEFAULT_DAY_MS = 86_400_000;
 const DEFAULT_CLIENT_LIMIT_PER_MIN = 12;
 const DEFAULT_GLOBAL_LIMIT_PER_MIN = 60;
+const DEFAULT_GLOBAL_LIMIT_PER_DAY = 500;
 const DEFAULT_MAX_CONCURRENT = 5;
 const MAX_TRACKED_KEYS = 500;
+const REDIS_TIMEOUT_MS = 3000;
 
 interface RateEntry {
   timestamps: number[];
 }
 
 const clientLog = new Map<string, RateEntry>();
-let globalTimestamps: number[] = [];
+let globalMinTimestamps: number[] = [];
+let globalDayTimestamps: number[] = [];
 let activeConcurrentRequests = 0;
 
 export interface QuotaCheckResult {
   allowed: boolean;
   retryAfterSeconds: number;
-  reason?: "CLIENT_LIMIT" | "GLOBAL_QUOTA" | "CONCURRENCY_LIMIT";
+  reason?:
+    | "CLIENT_LIMIT"
+    | "GLOBAL_QUOTA"
+    | "GLOBAL_DAILY_QUOTA"
+    | "CONCURRENCY_LIMIT";
   mode: "upstash-redis" | "in-memory";
 }
 
@@ -28,6 +36,16 @@ function hashClientKey(rawClientKey: string): string {
     .slice(0, 16);
 }
 
+/**
+ * Extracts a client identifier from trusted platform headers without exposing raw IPs.
+ */
+export function extractTrustedClientKey(request: Request): string {
+  const vercelIp = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return vercelIp || realIp || forwarded || "local-client";
+}
+
 function getQuotaConfig() {
   return {
     clientPerMin:
@@ -36,6 +54,9 @@ function getQuotaConfig() {
     globalPerMin:
       Number(process.env.RATE_LIMIT_GLOBAL_PER_MIN) ||
       DEFAULT_GLOBAL_LIMIT_PER_MIN,
+    globalPerDay:
+      Number(process.env.RATE_LIMIT_GLOBAL_PER_DAY) ||
+      DEFAULT_GLOBAL_LIMIT_PER_DAY,
     maxConcurrent:
       Number(process.env.MAX_CONCURRENT_AI_REQUESTS) || DEFAULT_MAX_CONCURRENT,
     redisUrl: process.env.UPSTASH_REDIS_REST_URL?.trim(),
@@ -43,36 +64,30 @@ function getQuotaConfig() {
   };
 }
 
-async function incrementRedisCounter(
+async function runRedisPipeline(
   redisUrl: string,
   redisToken: string,
-  key: string,
-  cost: number,
-  ttlSeconds: number
-): Promise<number> {
+  commands: string[][]
+): Promise<Array<{ result?: number }>> {
   const res = await fetch(`${redisUrl}/pipeline`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${redisToken}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify([
-      ["INCRBY", key, String(cost)],
-      ["EXPIRE", key, String(ttlSeconds), "NX"],
-    ]),
+    body: JSON.stringify(commands),
+    signal: AbortSignal.timeout(REDIS_TIMEOUT_MS),
   });
 
   if (!res.ok) {
     throw new Error(`Redis REST error: ${res.status}`);
   }
 
-  const data = (await res.json()) as Array<{ result?: number }>;
-  const count = Number(data?.[0]?.result ?? 0);
-  return count;
+  return (await res.json()) as Array<{ result?: number }>;
 }
 
 /**
- * Checks per-client and global provider-unit quota.
+ * Checks per-client, global per-minute, global daily, and concurrency quotas.
  * Uses Upstash Redis REST atomic counters when configured, and falls back
  * gracefully to instance-local memory limits when Redis is absent or unreachable.
  */
@@ -96,27 +111,34 @@ export async function checkDistributedQuota(
   if (cfg.redisUrl && cfg.redisToken) {
     try {
       const minuteBucket = Math.floor(nowMs / DEFAULT_WINDOW_MS);
+      const dayBucket = Math.floor(nowMs / DEFAULT_DAY_MS);
       const clientRedisKey = `br:rl:c:${hashedKey}:${minuteBucket}`;
-      const globalRedisKey = `br:rl:g:${minuteBucket}`;
+      const globalMinKey = `br:rl:gm:${minuteBucket}`;
+      const globalDayKey = `br:rl:gd:${dayBucket}`;
 
-      const [clientCount, globalCount] = await Promise.all([
-        incrementRedisCounter(
-          cfg.redisUrl,
-          cfg.redisToken,
-          clientRedisKey,
-          providerUnits,
-          65
-        ),
-        incrementRedisCounter(
-          cfg.redisUrl,
-          cfg.redisToken,
-          globalRedisKey,
-          providerUnits,
-          65
-        ),
+      const results = await runRedisPipeline(cfg.redisUrl, cfg.redisToken, [
+        ["INCRBY", clientRedisKey, String(providerUnits)],
+        ["EXPIRE", clientRedisKey, "65", "NX"],
+        ["INCRBY", globalMinKey, String(providerUnits)],
+        ["EXPIRE", globalMinKey, "65", "NX"],
+        ["INCRBY", globalDayKey, String(providerUnits)],
+        ["EXPIRE", globalDayKey, "86460", "NX"],
       ]);
 
-      if (globalCount > cfg.globalPerMin) {
+      const clientCount = Number(results?.[0]?.result ?? 0);
+      const globalMinCount = Number(results?.[2]?.result ?? 0);
+      const globalDayCount = Number(results?.[4]?.result ?? 0);
+
+      if (globalDayCount > cfg.globalPerDay) {
+        return {
+          allowed: false,
+          retryAfterSeconds: 3600,
+          reason: "GLOBAL_DAILY_QUOTA",
+          mode: "upstash-redis",
+        };
+      }
+
+      if (globalMinCount > cfg.globalPerMin) {
         return {
           allowed: false,
           retryAfterSeconds: 60,
@@ -150,7 +172,8 @@ export async function checkDistributedQuota(
     cfg.clientPerMin,
     DEFAULT_WINDOW_MS,
     providerUnits,
-    cfg.globalPerMin
+    cfg.globalPerMin,
+    cfg.globalPerDay
   );
 
   return {
@@ -178,21 +201,32 @@ export function checkRateLimit(
   maxRequests = DEFAULT_CLIENT_LIMIT_PER_MIN,
   windowMs = DEFAULT_WINDOW_MS,
   providerUnits = 1,
-  globalMax = DEFAULT_GLOBAL_LIMIT_PER_MIN
+  globalMax = DEFAULT_GLOBAL_LIMIT_PER_MIN,
+  globalDayMax = DEFAULT_GLOBAL_LIMIT_PER_DAY
 ): {
   allowed: boolean;
   retryAfterSeconds: number;
-  reason?: "CLIENT_LIMIT" | "GLOBAL_QUOTA";
+  reason?: "CLIENT_LIMIT" | "GLOBAL_QUOTA" | "GLOBAL_DAILY_QUOTA";
 } {
   if (clientLog.size > MAX_TRACKED_KEYS) {
     clientLog.clear();
   }
 
-  const cutoff = nowMs - windowMs;
-  globalTimestamps = globalTimestamps.filter((ts) => ts > cutoff);
+  const minCutoff = nowMs - windowMs;
+  const dayCutoff = nowMs - DEFAULT_DAY_MS;
+  globalMinTimestamps = globalMinTimestamps.filter((ts) => ts > minCutoff);
+  globalDayTimestamps = globalDayTimestamps.filter((ts) => ts > dayCutoff);
 
-  if (globalTimestamps.length + providerUnits > globalMax) {
-    const oldestGlobal = globalTimestamps[0] ?? nowMs;
+  if (globalDayTimestamps.length + providerUnits > globalDayMax) {
+    return {
+      allowed: false,
+      retryAfterSeconds: 3600,
+      reason: "GLOBAL_DAILY_QUOTA",
+    };
+  }
+
+  if (globalMinTimestamps.length + providerUnits > globalMax) {
+    const oldestGlobal = globalMinTimestamps[0] ?? nowMs;
     return {
       allowed: false,
       retryAfterSeconds: Math.max(
@@ -204,7 +238,7 @@ export function checkRateLimit(
   }
 
   const entry = clientLog.get(clientKey) ?? { timestamps: [] };
-  const recent = entry.timestamps.filter((ts) => ts > cutoff);
+  const recent = entry.timestamps.filter((ts) => ts > minCutoff);
 
   if (recent.length + providerUnits > maxRequests) {
     const oldest = recent[0] ?? nowMs;
@@ -218,7 +252,8 @@ export function checkRateLimit(
 
   for (let i = 0; i < providerUnits; i++) {
     recent.push(nowMs);
-    globalTimestamps.push(nowMs);
+    globalMinTimestamps.push(nowMs);
+    globalDayTimestamps.push(nowMs);
   }
   clientLog.set(clientKey, { timestamps: recent });
   return { allowed: true, retryAfterSeconds: 0 };
@@ -226,6 +261,7 @@ export function checkRateLimit(
 
 export function resetRateLimitForTests(): void {
   clientLog.clear();
-  globalTimestamps = [];
+  globalMinTimestamps = [];
+  globalDayTimestamps = [];
   activeConcurrentRequests = 0;
 }
