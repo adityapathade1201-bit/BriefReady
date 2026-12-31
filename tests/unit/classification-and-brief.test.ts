@@ -261,4 +261,65 @@ describe("Classification, conflict detection, deduplication, and brief assembly"
     expect(assembled.readiness.detectedConflictsCount).toBe(1);
     expect(assembled.questions[0].priority).toBe("Blocking");
   });
+
+  it("separates explicitly committed deliverables from ambiguous modifiers ('Build a simple landing page.')", () => {
+    const raw = "Build a simple landing page.";
+    const req = makeRequest(raw);
+
+    const candidates = verifyCandidateQuotations(req, [
+      {
+        tempId: "c-deliv",
+        title: "Landing page deliverable",
+        summary: "Deliver a landing page.",
+        category: "Deliverable",
+        modality: "Explicit",
+        sourceQuotations: ["landing page"],
+        rationale: "Core deliverable explicitly requested.",
+      },
+      {
+        tempId: "c-mod",
+        title: "Scope of 'simple'",
+        summary: "Meaning and scope of 'simple' is undefined.",
+        category: "Design",
+        modality: "Ambiguous",
+        sourceQuotations: ["simple"],
+        rationale: "Subjective modifier requiring clarification.",
+      },
+    ]);
+
+    const decisions = new Map<string, SemanticVerificationDecision>([
+      [
+        "c-deliv",
+        {
+          candidateId: "c-deliv",
+          evidenceQuotation: "landing page",
+          verificationResult: "Supported",
+          modality: "Explicit",
+          hasContradiction: false,
+          justification: "Core landing page deliverable is explicitly stated.",
+        },
+      ],
+      [
+        "c-mod",
+        {
+          candidateId: "c-mod",
+          evidenceQuotation: "simple",
+          verificationResult: "Ambiguous",
+          modality: "Ambiguous",
+          hasContradiction: false,
+          justification: "Simple is subjective and lacks concrete scope.",
+          suggestedClarification: "What sections and features should be included?",
+        },
+      ],
+    ]);
+
+    const classification = classifyRequirements(req, candidates, [], decisions);
+
+    expect(classification.confirmed.map((r) => r.title)).toEqual([
+      "Landing page deliverable",
+    ]);
+    expect(classification.unclear.map((r) => r.title)).toEqual([
+      "Scope of 'simple'",
+    ]);
+  });
 });

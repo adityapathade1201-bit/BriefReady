@@ -1,6 +1,239 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("BriefReady Phase 0 Foundation", () => {
+const MOCK_RAW =
+  "Build a restaurant website with online booking. It must work on mobile, look modern, and be ready ASAP. No online payments for now. We might add a loyalty app later if the budget allows.";
+
+const MOCK_ANALYZE_RESPONSE = {
+  ok: true,
+  requestId: "ana-e2e-1",
+  verificationStatus: "Verified",
+  originalRequest: {
+    id: "req-e2e-1",
+    sourceId: "client-request-1",
+    rawText: MOCK_RAW,
+    submittedAt: "2026-12-31T07:00:00.000Z",
+    characterCount: MOCK_RAW.length,
+  },
+  brief: {
+    title: "Verified Project Brief (Draft for Human Review)",
+    summary:
+      "Build a restaurant website with online booking. (2 confirmed requirement(s), 2 unclear, 1 missing, 1 exclusion(s).)",
+    originalRequest: {
+      id: "req-e2e-1",
+      sourceId: "client-request-1",
+      rawText: MOCK_RAW,
+      submittedAt: "2026-12-31T07:00:00.000Z",
+      characterCount: MOCK_RAW.length,
+    },
+    requirements: [
+      {
+        id: "c-1",
+        title: "Restaurant website",
+        description: "Deliver a restaurant website.",
+        status: "Confirmed",
+        category: "Deliverable",
+        evidence: [
+          {
+            quotation: "restaurant website",
+            sourceId: "client-request-1",
+            startOffset: MOCK_RAW.indexOf("restaurant website"),
+            endOffset:
+              MOCK_RAW.indexOf("restaurant website") +
+              "restaurant website".length,
+          },
+        ],
+        verificationResult: "Supported",
+        origin: "ai-verified",
+        humanEdited: false,
+      },
+      {
+        id: "c-2",
+        title: "Modern appearance",
+        description: "Meaning of 'modern' is subjective.",
+        status: "Unclear",
+        category: "Design",
+        evidence: [
+          {
+            quotation: "look modern",
+            sourceId: "client-request-1",
+            startOffset: MOCK_RAW.indexOf("look modern"),
+            endOffset: MOCK_RAW.indexOf("look modern") + "look modern".length,
+          },
+        ],
+        verificationResult: "Ambiguous",
+        origin: "ai-verified",
+        humanEdited: false,
+      },
+      {
+        id: "m-1",
+        title: "Project budget",
+        description: "To be confirmed — No budget specified.",
+        status: "Missing",
+        category: "Budget",
+        evidence: [],
+        verificationResult: "Not applicable",
+        origin: "ai-verified",
+        humanEdited: false,
+      },
+    ],
+    confirmedDeliverables: [
+      {
+        id: "d-1",
+        requirementId: "c-1",
+        title: "Restaurant website",
+        category: "Deliverable",
+        completed: false,
+      },
+    ],
+    exclusions: [
+      {
+        id: "ex-1",
+        title: "No online payments",
+        description: "Online payments are excluded for now.",
+        status: "Confirmed",
+        category: "Exclusion",
+        evidence: [
+          {
+            quotation: "No online payments for now.",
+            sourceId: "client-request-1",
+            startOffset: MOCK_RAW.indexOf("No online payments for now."),
+            endOffset:
+              MOCK_RAW.indexOf("No online payments for now.") +
+              "No online payments for now.".length,
+          },
+        ],
+        verificationResult: "Supported",
+        origin: "ai-verified",
+        humanEdited: false,
+      },
+    ],
+    clarificationQuestions: [
+      {
+        id: "q-1",
+        priority: "Blocking",
+        question: "What is the allocated budget for this project?",
+        rationale: "Budget is missing.",
+        relatedRequirementIds: ["m-1"],
+      },
+      {
+        id: "q-2",
+        priority: "Refinement",
+        question: "Please share visual references for 'modern'.",
+        rationale: "Subjective design modifier.",
+        relatedRequirementIds: ["c-2"],
+      },
+    ],
+    metadata: {
+      generatedAt: "2026-12-31T07:00:01.000Z",
+      model: "gemini-3.5-flash-lite",
+      hasHumanEdits: false,
+    },
+  },
+  classifications: {
+    confirmed: [
+      {
+        id: "c-1",
+        title: "Restaurant website",
+        description: "Deliver a restaurant website.",
+        status: "Confirmed",
+        category: "Deliverable",
+        evidence: [
+          {
+            quotation: "restaurant website",
+            sourceId: "client-request-1",
+            startOffset: MOCK_RAW.indexOf("restaurant website"),
+            endOffset:
+              MOCK_RAW.indexOf("restaurant website") +
+              "restaurant website".length,
+          },
+        ],
+        verificationResult: "Supported",
+        origin: "ai-verified",
+        humanEdited: false,
+      },
+    ],
+    unclear: [
+      {
+        id: "c-2",
+        title: "Modern appearance",
+        description: "Meaning of 'modern' is subjective.",
+        status: "Unclear",
+        category: "Design",
+        evidence: [
+          {
+            quotation: "look modern",
+            sourceId: "client-request-1",
+            startOffset: MOCK_RAW.indexOf("look modern"),
+            endOffset: MOCK_RAW.indexOf("look modern") + "look modern".length,
+          },
+        ],
+        verificationResult: "Ambiguous",
+        origin: "ai-verified",
+        humanEdited: false,
+      },
+    ],
+    missing: [
+      {
+        id: "m-1",
+        title: "Project budget",
+        description: "To be confirmed — No budget specified.",
+        status: "Missing",
+        category: "Budget",
+        evidence: [],
+        verificationResult: "Not applicable",
+        origin: "ai-verified",
+        humanEdited: false,
+      },
+    ],
+    exclusions: [
+      {
+        id: "ex-1",
+        title: "No online payments",
+        description: "Online payments are excluded for now.",
+        status: "Confirmed",
+        category: "Exclusion",
+        evidence: [
+          {
+            quotation: "No online payments for now.",
+            sourceId: "client-request-1",
+            startOffset: MOCK_RAW.indexOf("No online payments for now."),
+            endOffset:
+              MOCK_RAW.indexOf("No online payments for now.") +
+              "No online payments for now.".length,
+          },
+        ],
+        verificationResult: "Supported",
+        origin: "ai-verified",
+        humanEdited: false,
+      },
+    ],
+    unsupported: [],
+  },
+  conflicts: [],
+  readiness: {
+    readinessState: "Needs clarification",
+    confirmedCount: 1,
+    unclearCount: 1,
+    missingCount: 1,
+    unsupportedCount: 0,
+    unresolvedBlockersCount: 1,
+    detectedConflictsCount: 0,
+    exclusionsCount: 1,
+  },
+  metadata: {
+    requestId: "ana-e2e-1",
+    provider: "gemini",
+    model: "gemini-3.5-flash-lite",
+    extractionDurationMs: 900,
+    verificationDurationMs: 600,
+    totalDurationMs: 1500,
+    extractionAttempts: 1,
+    verificationAttempts: 1,
+    verifiedAt: "2026-12-31T07:00:01.000Z",
+  },
+};
+
+test.describe("BriefReady Phase 3 E2E Suite", () => {
   test("landing page renders and navigates to workspace", async ({ page }) => {
     await page.goto("/");
 
@@ -34,21 +267,68 @@ test.describe("BriefReady Phase 0 Foundation", () => {
     expect(JSON.stringify(json)).not.toContain("GEMINI_API_KEY");
   });
 
-  test("pages are responsive on mobile viewport without horizontal overflow", async ({
+  test("interactive workspace flow: load example, analyze, filter, and inspect highlighted evidence", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-
-    await page.goto("/");
-    const homeOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
-    );
-    expect(homeOverflow).toBe(false);
+    await page.route("**/api/analyze", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(MOCK_ANALYZE_RESPONSE),
+      });
+    });
 
     await page.goto("/workspace");
-    const workspaceOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
-    );
-    expect(workspaceOverflow).toBe(false);
+
+    await page.getByRole("button", { name: /Load Example/i }).click();
+    await page
+      .getByRole("button", { name: /Analyze & Verify Request/i })
+      .click();
+
+    await expect(
+      page.getByRole("heading", { name: /Requirement Review/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Project Brief Preview/i })
+    ).toBeVisible();
+
+    // Evidence highlight for first confirmed item
+    await expect(page.locator("mark")).toHaveText("restaurant website");
+
+    // Filter to Unclear and inspect evidence
+    await page.getByRole("button", { name: /Unclear \(1\)/i }).click();
+    await page.getByRole("button", { name: /Inspect Evidence/i }).click();
+    await expect(page.locator("mark")).toHaveText("look modern");
+  });
+
+  test("responsive across mobile (375px), tablet (768px), laptop (1024px), and desktop (1440px)", async ({
+    page,
+  }) => {
+    const viewports = [
+      { width: 375, height: 812 },
+      { width: 768, height: 1024 },
+      { width: 1024, height: 768 },
+      { width: 1440, height: 900 },
+    ];
+
+    for (const vp of viewports) {
+      await page.setViewportSize(vp);
+
+      await page.goto("/");
+      const homeOverflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth
+      );
+      expect(homeOverflow).toBe(false);
+
+      await page.goto("/workspace");
+      const wsOverflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth
+      );
+      expect(wsOverflow).toBe(false);
+    }
   });
 });

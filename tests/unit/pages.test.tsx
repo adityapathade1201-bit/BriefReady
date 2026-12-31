@@ -26,9 +26,7 @@ describe("Landing page and Workspace rendering", () => {
     render(<WorkspaceShell maxInputCharacters={10000} />);
 
     expect(
-      screen.getByLabelText(
-        /Paste the client's raw email, message, or discovery notes/i
-      )
+      screen.getByLabelText(/Client project request text/i)
     ).toBeInTheDocument();
     expect(screen.getByText("0 / 10,000 characters")).toBeInTheDocument();
     expect(screen.getByText("No Verified Brief Yet")).toBeInTheDocument();
