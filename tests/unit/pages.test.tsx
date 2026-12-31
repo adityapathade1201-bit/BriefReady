@@ -4,25 +4,25 @@ import HomePage from "@/app/page";
 import { WorkspaceShell } from "@/components/workspace/WorkspaceShell";
 
 describe("Landing page and Workspace rendering", () => {
-  it("renders the landing page with status labels and workspace link", () => {
+  it("renders the landing page with hero headline, workflow, and workspace CTA", () => {
     render(<HomePage />);
 
     expect(
       screen.getByRole("heading", {
-        name: /Turn vague client requests into verified, editable project briefs/i,
+        name: /Turn vague requests into clear, actionable project briefs\./i,
       })
     ).toBeInTheDocument();
 
     expect(
-      screen.getByRole("link", { name: /Open Workspace/i })
+      screen.getByRole("link", { name: /Create a brief/i })
     ).toHaveAttribute("href", "/workspace");
 
-    expect(screen.getByText("Confirmed")).toBeInTheDocument();
-    expect(screen.getByText("Unclear")).toBeInTheDocument();
-    expect(screen.getByText("Missing")).toBeInTheDocument();
+    expect(screen.getAllByText("Confirmed").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Unclear").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Missing").length).toBeGreaterThan(0);
   });
 
-  it("renders the workspace input area, Analyze Request button, and empty state", () => {
+  it("renders the workspace input area, Analyze button, and empty state", () => {
     render(<WorkspaceShell maxInputCharacters={10000} />);
 
     expect(

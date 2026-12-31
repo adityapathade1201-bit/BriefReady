@@ -239,11 +239,11 @@ test.describe("BriefReady Phase 3 E2E Suite", () => {
 
     await expect(
       page.getByRole("heading", {
-        name: /Turn vague client requests into verified, editable project briefs/i,
+        name: /Turn vague requests into clear, actionable project briefs\./i,
       })
     ).toBeVisible();
 
-    await page.getByRole("link", { name: /Open Workspace/i }).click();
+    await page.getByRole("link", { name: /Create a brief/i }).click();
     await expect(page).toHaveURL(/\/workspace$/);
 
     await expect(
@@ -288,9 +288,6 @@ test.describe("BriefReady Phase 3 E2E Suite", () => {
     await expect(
       page.getByRole("heading", { name: /Requirement Review/i })
     ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: /Editable Project Brief/i })
-    ).toBeVisible();
 
     // Evidence highlight for first confirmed item
     await expect(page.locator("mark")).toHaveText("restaurant website");
@@ -299,6 +296,11 @@ test.describe("BriefReady Phase 3 E2E Suite", () => {
     await page.getByRole("button", { name: /Unclear \(1\)/i }).click();
     await page.getByRole("button", { name: /Inspect Evidence/i }).click();
     await expect(page.locator("mark")).toHaveText("look modern");
+
+    await page.getByRole("tab", { name: /Editable Brief/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /Editable Project Brief/i })
+    ).toBeVisible();
   });
 
   test("Phase 4 editor & clarification loop works on desktop and mobile", async ({
@@ -362,7 +364,7 @@ test.describe("BriefReady Phase 3 E2E Suite", () => {
       .click();
 
     await expect(
-      page.getByRole("heading", { name: /Editable Project Brief/i })
+      page.getByRole("tab", { name: /Editable Brief/i })
     ).toBeVisible();
 
     // Clarify first question
@@ -399,33 +401,45 @@ test.describe("BriefReady Phase 3 E2E Suite", () => {
     await expect(
       page.getByText(/Precomputed Demo Snapshot/i)
     ).toBeVisible();
+
+    await page.getByRole("tab", { name: /Readiness Breakdown/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /Explainable Project Readiness/i })
+    ).toBeVisible();
+
+    await page.getByRole("tab", { name: /Before & After/i }).click();
     await expect(
       page.getByText(/Before & After Brief Comparison/i)
     ).toBeVisible();
-    await expect(
-      page.getByText(/Session Version History/i)
-    ).toBeVisible();
 
+    await page.getByRole("tab", { name: /Version History/i }).click();
     await page.getByRole("button", { name: /Save Revision/i }).click();
     await expect(
       page.getByText(/Session Version History \(2\)/i)
     ).toBeVisible();
 
-    await page.getByRole("button", { name: /Print \/ Save as PDF/i }).click();
+    await page.getByRole("button", { name: /Export \/ Print/i }).click();
     await expect(
       page.getByRole("dialog", { name: /Printable Project Brief Preview/i })
     ).toBeVisible();
-    await page.getByRole("button", { name: /Close print preview/i }).click();
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("dialog", { name: /Printable Project Brief Preview/i })
+    ).not.toBeVisible();
   });
 
-  test("responsive across mobile (375px), tablet (768px), laptop (1024px), and desktop (1440px)", async ({
+  test("responsive across 320px, 375px, 430px, 768px, 1024px, 1280px, 1440px, and 1920px", async ({
     page,
   }) => {
     const viewports = [
+      { width: 320, height: 640 },
       { width: 375, height: 812 },
+      { width: 430, height: 932 },
       { width: 768, height: 1024 },
       { width: 1024, height: 768 },
+      { width: 1280, height: 800 },
       { width: 1440, height: 900 },
+      { width: 1920, height: 1080 },
     ];
 
     for (const vp of viewports) {

@@ -1,7 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { FileText, Info, RefreshCw, ShieldAlert } from "lucide-react";
+import {
+  AlertTriangle,
+  FileText,
+  History,
+  Info,
+  Loader2,
+  Printer,
+  RefreshCw,
+  ShieldAlert,
+  ShieldCheck,
+} from "lucide-react";
 import { BriefPreviewPanel } from "@/components/brief/BriefPreviewPanel";
 import { ClarificationQuestionsPanel } from "@/components/brief/ClarificationQuestionsPanel";
 import { PrintableBriefModal } from "@/components/brief/PrintableBriefModal";
@@ -27,30 +37,74 @@ import {
   updateBriefOverviewInState,
   type WorkingBriefState,
 } from "@/lib/brief/editor-state";
-import type { DemoScenario } from "@/lib/demo/scenarios";
+import { DEMO_SCENARIOS, type DemoScenario } from "@/lib/demo/scenarios";
 import type { ExtractedRequirement } from "@/types/brief";
 import type { ClarificationVerifyResponse } from "@/types/clarification";
 import type { VerifiedAnalyzeResponse } from "@/types/verification";
+
+type WorkspaceTab =
+  | "review"
+  | "brief"
+  | "readiness"
+  | "compare"
+  | "history";
 
 interface WorkspaceShellProps {
   maxInputCharacters: number;
 }
 
+function getInitialScenarioFromUrl(): {
+  scenario: DemoScenario | null;
+  isDemoMode: boolean;
+} {
+  if (typeof window === "undefined") {
+    return { scenario: null, isDemoMode: false };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const scenarioId = params.get("scenario");
+  const mode = params.get("mode");
+  if (!scenarioId) {
+    return { scenario: null, isDemoMode: false };
+  }
+  const matched = DEMO_SCENARIOS.find((s) => s.id === scenarioId) ?? null;
+  return { scenario: matched, isDemoMode: mode === "demo" };
+}
+
 export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
-  const [requestText, setRequestText] = useState("");
+  const [requestText, setRequestText] = useState(
+    () => getInitialScenarioFromUrl().scenario?.rawText ?? ""
+  );
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [errorState, setErrorState] = useState<{
     message: string;
     retryable: boolean;
   } | null>(null);
   const [workingState, setWorkingState] = useState<WorkingBriefState | null>(
-    null
+    () => {
+      const { scenario, isDemoMode } = getInitialScenarioFromUrl();
+      if (scenario && isDemoMode) {
+        return initWorkingBriefState(scenario.offlineSnapshot);
+      }
+      return null;
+    }
   );
   const [selectedRequirementId, setSelectedRequirementId] = useState<
     string | null
-  >(null);
+  >(() => {
+    const { scenario, isDemoMode } = getInitialScenarioFromUrl();
+    if (scenario && isDemoMode) {
+      const first =
+        scenario.offlineSnapshot.brief.requirements[0] ??
+        scenario.offlineSnapshot.brief.exclusions[0] ??
+        null;
+      return first?.id ?? null;
+    }
+    return null;
+  });
   const [wasModifiedSinceAnalysis, setWasModifiedSinceAnalysis] =
     useState(false);
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>("review");
+  const [showInputEditor, setShowInputEditor] = useState(false);
   const [showPrintModal, setShowPrintModal] = useState(false);
 
   function handleChangeText(nextValue: string) {
@@ -61,6 +115,7 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
       setWorkingState(null);
       setSelectedRequirementId(null);
       setWasModifiedSinceAnalysis(true);
+      setActiveTab("review");
     } else if (nextValue.trim().length === 0) {
       setWasModifiedSinceAnalysis(false);
     }
@@ -73,12 +128,15 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
     setSelectedRequirementId(null);
     setWasModifiedSinceAnalysis(false);
     setShowPrintModal(false);
+    setShowInputEditor(false);
+    setActiveTab("review");
   }
 
   function handleLoadOfflineDemo(scenario: DemoScenario) {
     setRequestText(scenario.rawText);
     setErrorState(null);
     setWasModifiedSinceAnalysis(false);
+    setShowInputEditor(false);
     const nextState = initWorkingBriefState(scenario.offlineSnapshot);
     setWorkingState(nextState);
     const firstSelectable =
@@ -86,12 +144,11 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
       nextState.workingBrief.exclusions[0] ??
       null;
     setSelectedRequirementId(firstSelectable?.id ?? null);
+    setActiveTab("review");
   }
 
   async function runAnalysis() {
-    if (isAnalyzing) {
-      return;
-    }
+    if (isAnalyzing) return;
 
     if (requestText.trim().length === 0) {
       setErrorState({
@@ -133,6 +190,8 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
       const nextState = initWorkingBriefState(payload);
       setWorkingState(nextState);
       setWasModifiedSinceAnalysis(false);
+      setShowInputEditor(false);
+      setActiveTab("review");
 
       const firstSelectable =
         nextState.workingBrief.requirements[0] ??
@@ -162,11 +221,7 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
         ...prev,
         clarificationAnswers: {
           ...prev.clarificationAnswers,
-          [questionId]: {
-            ...existing,
-            answerText,
-            error: null,
-          },
+          [questionId]: { ...existing, answerText, error: null },
         },
       };
     });
@@ -306,186 +361,345 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
   const isOfflineDemo =
     workingState?.originalAnalysis.metadata.provider === "offline-demo";
 
+  const tabs: ReadonlyArray<{ id: WorkspaceTab; label: string }> = [
+    { id: "review", label: "Review & Evidence" },
+    { id: "brief", label: "Editable Brief" },
+    { id: "readiness", label: "Readiness Breakdown" },
+    { id: "compare", label: "Before & After" },
+    {
+      id: "history",
+      label: `Version History (${workingState?.versions.length ?? 0})`,
+    },
+  ];
+
   return (
     <>
       <div
-        className={`mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8 ${
+        className={`mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 ${
           showPrintModal ? "no-print" : ""
         }`}
       >
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-xs text-slate-600 shadow-xs">
-          <span className="flex items-center gap-2">
-            <Info className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            <span>
-              <strong>Session-only workspace:</strong> client requests and
-              working edits stay in memory for this session and are not saved to
-              browser storage or a database.
-            </span>
-          </span>
-        </div>
+        {/* Empty / Pre-Analysis Workspace Experience */}
+        {!workingState ? (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2E6E0] bg-white px-4 py-2.5 text-xs text-slate-600">
+              <span className="flex items-center gap-2">
+                <Info
+                  className="h-4 w-4 shrink-0 text-[#0D897B]"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong>Session-only workspace:</strong> client requests stay
+                  in memory for this session and are not saved to browser
+                  storage or a database.
+                </span>
+              </span>
+            </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-6 lg:col-span-5">
-            <RequestInputPanel
-              requestText={requestText}
-              maxInputCharacters={maxInputCharacters}
-              isAnalyzing={isAnalyzing}
-              hasResult={workingState !== null}
-              errorState={errorState}
-              onChangeText={handleChangeText}
-              onAnalyze={() => void runAnalysis()}
-              onClearAll={handleClearAll}
-              onLoadOfflineDemo={handleLoadOfflineDemo}
-            />
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-7">
+                <RequestInputPanel
+                  requestText={requestText}
+                  maxInputCharacters={maxInputCharacters}
+                  isAnalyzing={isAnalyzing}
+                  hasResult={false}
+                  errorState={errorState}
+                  onChangeText={handleChangeText}
+                  onAnalyze={() => void runAnalysis()}
+                  onClearAll={handleClearAll}
+                  onLoadOfflineDemo={handleLoadOfflineDemo}
+                />
+              </div>
 
-            {workingState && (
-              <SourceEvidenceInspector
-                originalRequest={workingState.originalRequest}
-                clarificationSources={
-                  workingState.workingBrief.clarificationSources
-                }
-                selectedRequirement={selectedRequirement}
-              />
-            )}
-          </div>
-
-          <div className="space-y-6 lg:col-span-7">
-            {!workingState ? (
-              <section
-                role="status"
-                aria-live="polite"
-                className="flex min-h-[340px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center shadow-xs"
-              >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#0b192c]/5 text-[#0b192c]">
-                  <FileText className="h-6 w-6" aria-hidden="true" />
-                </div>
-
-                {isAnalyzing ? (
-                  <>
-                    <h2 className="text-base font-semibold text-[#0b192c]">
-                      Extracting &amp; Verifying Requirements...
-                    </h2>
-                    <p className="mt-2 max-w-md text-sm text-slate-600">
-                      Running structured extraction, verbatim offset checks, and
-                      semantic verification against your client request.
-                    </p>
-                  </>
-                ) : wasModifiedSinceAnalysis ? (
-                  <>
-                    <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-medium text-teal-900">
-                      <Info className="h-3.5 w-3.5" aria-hidden="true" />
-                      Request modified
-                    </div>
-                    <h2 className="text-base font-semibold text-[#0b192c]">
-                      Previous Results Cleared for Accuracy
-                    </h2>
-                    <p className="mt-2 max-w-md text-sm text-slate-600">
-                      Your request text changed after the last analysis. Click{" "}
-                      <span className="font-semibold text-[#0b192c]">
-                        Analyze &amp; Verify Request
-                      </span>{" "}
-                      to generate updated results for the edited text.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <h2 className="text-base font-semibold text-[#0b192c]">
-                      No Verified Brief Yet
-                    </h2>
-                    <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600">
-                      Paste a client project request on the left (or select a
-                      demo scenario) and click{" "}
-                      <span className="font-semibold text-[#0b192c]">
-                        Analyze &amp; Verify Request
-                      </span>{" "}
-                      to inspect, edit, clarify, and export your project brief.
-                    </p>
-                  </>
-                )}
-              </section>
-            ) : (
-              <div className="space-y-6" aria-live="polite">
-                {isOfflineDemo && (
-                  <div
-                    role="status"
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-950"
-                  >
-                    <span>
-                      <strong>
-                        Precomputed Demo Snapshot (Offline — Not Live Gemini
-                        Output):
-                      </strong>{" "}
-                      Click <strong>Analyze &amp; Verify Request</strong> to run
-                      live AI extraction and verification.
-                    </span>
-                  </div>
-                )}
-
-                {workingState.originalAnalysis.verificationStatus ===
-                  "VerificationIncomplete" && (
-                  <div
-                    role="alert"
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <ShieldAlert
-                        className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
+              <div className="space-y-4 lg:col-span-5">
+                <section
+                  role="status"
+                  aria-live="polite"
+                  className="rounded-xl border border-[#E2E6E0] bg-white p-5"
+                >
+                  {isAnalyzing ? (
+                    <div className="flex items-start gap-3">
+                      <Loader2
+                        className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-[#0D897B]"
                         aria-hidden="true"
                       />
                       <div>
-                        <p className="font-semibold">
-                          Semantic Verification Incomplete
-                        </p>
-                        <p className="text-xs text-amber-900">
-                          Preliminary extraction succeeded, but semantic
-                          verification could not finish. No requirements were
-                          promoted to Confirmed.
+                        <h2 className="text-base font-semibold text-[#0B192C]">
+                          Extracting &amp; Verifying Requirements...
+                        </h2>
+                        <p className="mt-1 text-sm text-slate-600">
+                          Running structured extraction, verbatim character-offset
+                          checks, and semantic verification against your client
+                          request.
                         </p>
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => void runAnalysis()}
-                      disabled={isAnalyzing}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-amber-400 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
-                    >
-                      <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                      Retry Verification
-                    </button>
+                  ) : wasModifiedSinceAnalysis ? (
+                    <div>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-[#EEF8F6] px-2.5 py-0.5 text-xs font-medium text-[#0A6E62]">
+                        Request modified
+                      </span>
+                      <h2 className="mt-2 text-base font-semibold text-[#0B192C]">
+                        Previous Results Cleared for Accuracy
+                      </h2>
+                      <p className="mt-1 text-sm text-slate-600">
+                        Your request text changed. Click{" "}
+                        <strong>Analyze &amp; Verify Request</strong> to
+                        generate updated results.
+                      </p>
+                    </div>
+                  ) : (
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <FileText
+                          className="h-5 w-5 text-[#0D897B]"
+                          aria-hidden="true"
+                        />
+                        <h2 className="text-base font-semibold text-[#0B192C]">
+                          No Verified Brief Yet
+                        </h2>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                        After you run analysis, BriefReady opens the
+                        three-column evidence workspace where you can:
+                      </p>
+                      <ul className="mt-3 space-y-1.5 text-xs text-slate-700">
+                        <li>
+                          &bull; Review <strong>Confirmed</strong>,{" "}
+                          <strong>Unclear</strong>, and <strong>Missing</strong>{" "}
+                          items
+                        </li>
+                        <li>
+                          &bull; Highlight exact verbatim quotations in the
+                          original request
+                        </li>
+                        <li>
+                          &bull; Verify client clarification answers and export
+                          Markdown, JSON, or PDF
+                        </li>
+                      </ul>
+                    </div>
+                  )}
+                </section>
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* Active Verified Workspace */
+          <div className="space-y-4">
+            {/* Compact Workspace Overview & Action Bar */}
+            <section
+              aria-label="Project overview"
+              className="rounded-xl border border-[#E2E6E0] bg-white px-4 py-3.5 shadow-2xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <span>Workspace</span>
+                    <span>/</span>
+                    <span className="font-medium text-[#0D897B]">
+                      {workingState.originalAnalysis.verificationStatus ===
+                      "Verified"
+                        ? "Semantically Verified"
+                        : "Verification Incomplete"}
+                    </span>
+                    <span>&bull;</span>
+                    <span>{workingState.originalAnalysis.metadata.model}</span>
                   </div>
-                )}
+                  <h1 className="truncate text-lg font-bold text-[#0B192C]">
+                    {workingState.workingBrief.title}
+                  </h1>
+                </div>
 
-                <ExplainableReadinessDashboard
-                  assessment={workingState.explainableReadiness}
-                  model={workingState.originalAnalysis.metadata.model}
-                  totalDurationMs={
-                    workingState.originalAnalysis.metadata.totalDurationMs
-                  }
-                />
-
-                <ConflictInspector
-                  conflicts={workingState.conflicts}
-                  questions={workingState.workingBrief.clarificationQuestions}
-                />
-
-                {totalRequirements === 0 &&
-                workingState.originalAnalysis.verificationStatus ===
-                  "Verified" ? (
-                  <div
-                    role="status"
-                    className="rounded-xl border border-slate-200 bg-white p-6 text-center shadow-xs"
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("readiness")}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F7F8F6] px-2.5 py-1.5 text-xs font-semibold text-[#0B192C] hover:bg-slate-100"
                   >
-                    <h2 className="text-base font-semibold text-[#0b192c]">
-                      No Meaningful Project Requirements Found
-                    </h2>
-                    <p className="mt-1.5 text-sm text-slate-600">
-                      The submitted text did not contain verifiable project
-                      deliverables or requirements. Add concrete scope details
-                      and analyze again.
+                    <ShieldCheck
+                      className="h-3.5 w-3.5 text-[#0D897B]"
+                      aria-hidden="true"
+                    />
+                    Readiness:{" "}
+                    {workingState.explainableReadiness.readinessScore}%
+                  </button>
+
+                  <span className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-900 border border-emerald-200">
+                    Confirmed: {workingState.explainableReadiness.confirmedCount}
+                  </span>
+                  <span className="rounded-md bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-900 border border-amber-200">
+                    Unclear: {workingState.explainableReadiness.unclearCount}
+                  </span>
+                  <span className="rounded-md bg-red-50 px-2 py-1 text-xs font-semibold text-red-900 border border-red-200">
+                    Missing: {workingState.explainableReadiness.missingCount}
+                  </span>
+
+                  {workingState.conflicts.length > 0 && (
+                    <span className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-100 px-2 py-1 text-xs font-semibold text-amber-950">
+                      <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                      {workingState.conflicts.length} Conflict(s)
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("history")}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-[#0B192C] hover:bg-slate-50"
+                  >
+                    <History className="h-3.5 w-3.5" aria-hidden="true" />
+                    History
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPrintModal(true)}
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#0D897B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0A6E62]"
+                  >
+                    <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                    Export / Print
+                  </button>
+                </div>
+              </div>
+
+              {/* Workspace Navigation Tabs */}
+              <div
+                role="tablist"
+                aria-label="Workspace views"
+                className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3"
+              >
+                {tabs.map((tab) => {
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      role="tab"
+                      type="button"
+                      aria-selected={isActive}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                        isActive
+                          ? "bg-[#0B192C] text-white"
+                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Offline Demo or VerificationIncomplete Banners */}
+            {isOfflineDemo && (
+              <div
+                role="status"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs text-amber-950"
+              >
+                <span>
+                  <strong>
+                    Precomputed Demo Snapshot (Offline — Not Live Gemini
+                    Output):
+                  </strong>{" "}
+                  Click <strong>New / Edit Request</strong> to run live AI
+                  extraction and verification.
+                </span>
+              </div>
+            )}
+
+            {workingState.originalAnalysis.verificationStatus ===
+              "VerificationIncomplete" && (
+              <div
+                role="alert"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+              >
+                <div className="flex items-start gap-2.5">
+                  <ShieldAlert
+                    className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-semibold">
+                      Semantic Verification Incomplete
+                    </p>
+                    <p className="text-xs text-amber-900">
+                      Preliminary extraction succeeded, but semantic
+                      verification could not finish. No requirements were
+                      promoted to Confirmed.
                     </p>
                   </div>
-                ) : (
-                  <>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void runAnalysis()}
+                  disabled={isAnalyzing}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber-400 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                  Retry Verification
+                </button>
+              </div>
+            )}
+
+            {/* Tab Views */}
+            {activeTab === "review" && (
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+                {/* Left Column (25% -> 3/12): Client Request & Sources */}
+                <div className="space-y-4 lg:col-span-3">
+                  <div className="flex items-center justify-between rounded-lg border border-[#E2E6E0] bg-white px-3.5 py-2.5 text-xs">
+                    <span className="font-semibold text-[#0B192C]">
+                      Client Request &amp; Sources
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowInputEditor((p) => !p)}
+                      className="font-semibold text-[#0D897B] hover:underline"
+                    >
+                      {showInputEditor ? "Hide Editor" : "New / Edit Request"}
+                    </button>
+                  </div>
+
+                  {showInputEditor && (
+                    <RequestInputPanel
+                      requestText={requestText}
+                      maxInputCharacters={maxInputCharacters}
+                      isAnalyzing={isAnalyzing}
+                      hasResult={true}
+                      errorState={errorState}
+                      onChangeText={handleChangeText}
+                      onAnalyze={() => void runAnalysis()}
+                      onClearAll={handleClearAll}
+                      onLoadOfflineDemo={handleLoadOfflineDemo}
+                    />
+                  )}
+
+                  <SourceEvidenceInspector
+                    originalRequest={workingState.originalRequest}
+                    clarificationSources={
+                      workingState.workingBrief.clarificationSources
+                    }
+                    selectedRequirement={selectedRequirement}
+                  />
+                </div>
+
+                {/* Center Column (42% -> 5/12): Requirement Review */}
+                <div className="space-y-4 lg:col-span-5">
+                  {totalRequirements === 0 &&
+                  workingState.originalAnalysis.verificationStatus ===
+                    "Verified" ? (
+                    <div
+                      role="status"
+                      className="rounded-xl border border-[#E2E6E0] bg-white p-6 text-center"
+                    >
+                      <h2 className="text-base font-semibold text-[#0B192C]">
+                        No Meaningful Project Requirements Found
+                      </h2>
+                      <p className="mt-1.5 text-sm text-slate-600">
+                        The submitted text did not contain verifiable project
+                        deliverables or requirements.
+                      </p>
+                    </div>
+                  ) : (
                     <RequirementReviewList
                       requirements={workingState.workingBrief.requirements}
                       exclusions={workingState.workingBrief.exclusions}
@@ -519,75 +733,92 @@ export function WorkspaceShell({ maxInputCharacters }: WorkspaceShellProps) {
                         )
                       }
                     />
+                  )}
+                </div>
 
-                    <BriefComparisonView state={workingState} />
+                {/* Right Column (33% -> 4/12): Conflicts & Clarification */}
+                <div className="space-y-4 lg:col-span-4">
+                  <ConflictInspector
+                    conflicts={workingState.conflicts}
+                    questions={workingState.workingBrief.clarificationQuestions}
+                  />
 
-                    <BriefPreviewPanel
-                      state={workingState}
-                      onUpdateOverview={(updates) =>
-                        setWorkingState((prev) =>
-                          prev
-                            ? updateBriefOverviewInState(prev, updates)
-                            : prev
-                        )
-                      }
-                      onToggleDeliverable={(deliverableId) =>
-                        setWorkingState((prev) =>
-                          prev
-                            ? toggleDeliverableCompletionInState(
-                                prev,
-                                deliverableId
-                              )
-                            : prev
-                        )
-                      }
-                      onResetToOriginal={() =>
-                        setWorkingState((prev) =>
-                          prev ? resetWorkingBriefInState(prev) : prev
-                        )
-                      }
-                      onOpenPrintPreview={() => setShowPrintModal(true)}
-                    />
-
-                    <ClarificationQuestionsPanel
-                      state={workingState}
-                      onChangeAnswer={handleChangeClarificationAnswer}
-                      onVerifyAnswer={(qId) =>
-                        void handleVerifyClarification(qId)
-                      }
-                      onAcceptProposal={(qId) =>
-                        setWorkingState((prev) =>
-                          prev ? acceptClarificationInState(prev, qId) : prev
-                        )
-                      }
-                      onDeclineProposal={(qId) =>
-                        setWorkingState((prev) =>
-                          prev ? declineClarificationInState(prev, qId) : prev
-                        )
-                      }
-                    />
-
-                    <VersionHistoryPanel
-                      versions={workingState.versions}
-                      onSaveRevision={() =>
-                        setWorkingState((prev) =>
-                          prev ? saveExplicitRevisionInState(prev) : prev
-                        )
-                      }
-                      onRestoreVersion={(versionNumber) =>
-                        setWorkingState((prev) =>
-                          prev
-                            ? restoreVersionInState(prev, versionNumber)
-                            : prev
-                        )
-                      }
-                    />
-                  </>
-                )}
+                  <ClarificationQuestionsPanel
+                    state={workingState}
+                    onChangeAnswer={handleChangeClarificationAnswer}
+                    onVerifyAnswer={(qId) =>
+                      void handleVerifyClarification(qId)
+                    }
+                    onAcceptProposal={(qId) =>
+                      setWorkingState((prev) =>
+                        prev ? acceptClarificationInState(prev, qId) : prev
+                      )
+                    }
+                    onDeclineProposal={(qId) =>
+                      setWorkingState((prev) =>
+                        prev ? declineClarificationInState(prev, qId) : prev
+                      )
+                    }
+                  />
+                </div>
               </div>
             )}
+
+            {activeTab === "brief" && (
+              <BriefPreviewPanel
+                state={workingState}
+                onUpdateOverview={(updates) =>
+                  setWorkingState((prev) =>
+                    prev ? updateBriefOverviewInState(prev, updates) : prev
+                  )
+                }
+                onToggleDeliverable={(deliverableId) =>
+                  setWorkingState((prev) =>
+                    prev
+                      ? toggleDeliverableCompletionInState(prev, deliverableId)
+                      : prev
+                  )
+                }
+                onResetToOriginal={() =>
+                  setWorkingState((prev) =>
+                    prev ? resetWorkingBriefInState(prev) : prev
+                  )
+                }
+                onOpenPrintPreview={() => setShowPrintModal(true)}
+              />
+            )}
+
+            {activeTab === "readiness" && (
+              <ExplainableReadinessDashboard
+                assessment={workingState.explainableReadiness}
+                model={workingState.originalAnalysis.metadata.model}
+                totalDurationMs={
+                  workingState.originalAnalysis.metadata.totalDurationMs
+                }
+              />
+            )}
+
+            {activeTab === "compare" && (
+              <BriefComparisonView state={workingState} />
+            )}
+
+            {activeTab === "history" && (
+              <VersionHistoryPanel
+                versions={workingState.versions}
+                onSaveRevision={() =>
+                  setWorkingState((prev) =>
+                    prev ? saveExplicitRevisionInState(prev) : prev
+                  )
+                }
+                onRestoreVersion={(versionNumber) =>
+                  setWorkingState((prev) =>
+                    prev ? restoreVersionInState(prev, versionNumber) : prev
+                  )
+                }
+              />
+            )}
           </div>
-        </div>
+        )}
       </div>
 
       {showPrintModal && workingState && (

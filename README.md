@@ -109,6 +109,8 @@ npm run build      # Production Next.js build
 ## Additional Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Design System](docs/DESIGN_SYSTEM.md)
+- [UX Workflow](docs/UX_WORKFLOW.md)
 - [Brief Editor Architecture](docs/BRIEF_EDITOR_ARCHITECTURE.md)
 - [Client Clarification Workflow](docs/CLIENT_CLARIFICATION_WORKFLOW.md)
 - [Evidence Verification Engine](docs/EVIDENCE_VERIFICATION_ENGINE.md)

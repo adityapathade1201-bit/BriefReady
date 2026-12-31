@@ -31,5 +31,5 @@ Covers (`tests/e2e/foundation.spec.ts`, 6 tests):
 - `GET /api/health` secret-free 200 check.
 - Interactive workspace flow (Load Example, Analyze, filter, inspect highlighted evidence).
 - Phase 4 editor & clarification loop on desktop and mobile (`375px`).
-- Phase 6 offline demo, readiness dashboard, comparison, version history, and printable brief.
-- Responsive zero-overflow checks at `375px`, `768px`, `1024px`, and `1440px`.
+- Phase 6 offline demo, readiness dashboard, comparison, version history, and printable brief (with `Escape`-to-close).
+- Responsive zero-overflow checks at `320px`, `375px`, `430px`, `768px`, `1024px`, `1280px`, `1440px`, and `1920px`.

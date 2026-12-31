@@ -299,8 +299,13 @@ describe("WorkspaceShell interactive flows", () => {
       screen.getByText(/No supporting source quotation exists in the original client request/i)
     ).toBeInTheDocument();
 
-    // Editing text clears stale results
-    fireEvent.change(textarea, { target: { value: `${SAMPLE_RAW} Extra.` } });
+    // Open Request Input Editor and edit text -> clears stale results
+    fireEvent.click(
+      screen.getByRole("button", { name: /New \/ Edit Request/i })
+    );
+    fireEvent.change(screen.getByLabelText(/Client project request text/i), {
+      target: { value: `${SAMPLE_RAW} Extra.` },
+    });
     expect(
       screen.getByText(/Previous Results Cleared for Accuracy/i)
     ).toBeInTheDocument();
@@ -431,7 +436,9 @@ describe("WorkspaceShell interactive flows", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Editable Project Brief/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole("tab", { name: /Editable Brief/i })
+      ).toBeInTheDocument();
     });
 
     const editButtons = screen.getAllByRole("button", { name: /^Edit$/i });
@@ -466,6 +473,9 @@ describe("WorkspaceShell interactive flows", () => {
       screen.getAllByText(/Approved budget: INR 25,000/i).length
     ).toBeGreaterThan(0);
 
+    // Switch to Editable Brief tab for copy & print actions
+    fireEvent.click(screen.getByRole("tab", { name: /Editable Brief/i }));
+
     Object.defineProperty(navigator, "clipboard", {
       value: undefined,
       configurable: true,
@@ -477,16 +487,17 @@ describe("WorkspaceShell interactive flows", () => {
       ).toBeInTheDocument();
     });
 
-    // Open Print / Save as PDF preview
+    // Open Print / Save as PDF preview and test Escape-to-close
     fireEvent.click(
       screen.getByRole("button", { name: /Print \/ Save as PDF/i })
     );
     expect(
       screen.getByRole("dialog", { name: /Printable Project Brief Preview/i })
     ).toBeInTheDocument();
-    fireEvent.click(
-      screen.getByRole("button", { name: /Close print preview/i })
-    );
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(
+      screen.queryByRole("dialog", { name: /Printable Project Brief Preview/i })
+    ).not.toBeInTheDocument();
   });
 
   it("loads an offline demo snapshot without calling fetch", () => {
@@ -501,6 +512,8 @@ describe("WorkspaceShell interactive flows", () => {
     expect(
       screen.getByText(/Precomputed Demo Snapshot \(Offline — Not Live Gemini Output\)/i)
     ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: /Before & After/i }));
     expect(
       screen.getByText(/Before & After Brief Comparison/i)
     ).toBeInTheDocument();

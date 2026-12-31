@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Printer, X } from "lucide-react";
 import type { WorkingBriefState } from "@/lib/brief/editor-state";
 
@@ -13,6 +14,18 @@ export function PrintableBriefModal({
   onClose,
 }: PrintableBriefModalProps) {
   const { workingBrief: brief, notes, explainableReadiness, conflicts } = state;
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeButtonRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
   const confirmed = brief.requirements.filter((r) => r.status === "Confirmed");
   const unclear = brief.requirements.filter((r) => r.status === "Unclear");
@@ -46,6 +59,7 @@ export function PrintableBriefModal({
               Print / Save as PDF
             </button>
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label="Close print preview"

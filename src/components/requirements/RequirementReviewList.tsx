@@ -7,6 +7,7 @@ import {
   Pencil,
   Plus,
   RotateCcw,
+  Search,
   Trash2,
   UserCheck,
 } from "lucide-react";
@@ -52,6 +53,7 @@ export function RequirementReviewList({
   onRemoveManualRequirement,
 }: RequirementReviewListProps) {
   const [activeFilter, setActiveFilter] = useState<RequirementFilter>("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState("");
   const [editDescription, setEditDescription] = useState("");
@@ -77,7 +79,8 @@ export function RequirementReviewList({
     Exclusions: exclusions.length,
   };
 
-  const filteredItems: readonly ExtractedRequirement[] = (() => {
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const baseFilteredItems: readonly ExtractedRequirement[] = (() => {
     switch (activeFilter) {
       case "Confirmed":
         return confirmed;
@@ -92,6 +95,15 @@ export function RequirementReviewList({
         return allItems;
     }
   })();
+
+  const filteredItems = normalizedSearch
+    ? baseFilteredItems.filter(
+        (r) =>
+          r.title.toLowerCase().includes(normalizedSearch) ||
+          r.description.toLowerCase().includes(normalizedSearch) ||
+          r.category.toLowerCase().includes(normalizedSearch)
+      )
+    : baseFilteredItems;
 
   function startEditing(req: ExtractedRequirement) {
     setEditingId(req.id);
@@ -256,11 +268,27 @@ export function RequirementReviewList({
         </div>
       )}
 
-      <div
-        role="group"
-        aria-label="Filter requirements by status"
-        className="mb-4 flex flex-wrap gap-1.5"
-      >
+      <div className="mb-3 flex flex-col gap-2.5">
+        <div className="relative">
+          <Search
+            className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            aria-label="Search requirements"
+            placeholder="Search requirements by keyword or category..."
+            className="w-full rounded-lg border border-slate-200 bg-[#F7F8F6] py-1.5 pl-8 pr-3 text-xs text-[#0B192C] placeholder:text-slate-400 focus:border-[#0D897B] focus:bg-white"
+          />
+        </div>
+
+        <div
+          role="group"
+          aria-label="Filter requirements by status"
+          className="flex flex-wrap gap-1.5"
+        >
         {filterOrder.map((filter) => {
           const isSelected = activeFilter === filter;
           return (
@@ -279,6 +307,7 @@ export function RequirementReviewList({
             </button>
           );
         })}
+        </div>
       </div>
 
       {filteredItems.length === 0 ? (

@@ -39,37 +39,82 @@ export function ExplainableReadinessDashboard({
     assessment.readinessStatus === "Verification incomplete";
   const isReady = assessment.readinessStatus === "Ready for human review";
 
+  const radius = 34;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset =
+    circumference - (assessment.readinessScore / 100) * circumference;
+
   return (
     <section
       aria-labelledby="readiness-dashboard-heading"
-      className="rounded-xl border border-slate-200 bg-[#0b192c] p-5 text-white shadow-xs"
+      className="rounded-xl border border-[#E2E6E0] bg-[#0B192C] p-5 text-white shadow-xs"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 id="readiness-dashboard-heading" className="sr-only">
-            Explainable Project Readiness Dashboard
-          </h2>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-semibold ${
-              isIncomplete
-                ? "border-amber-400/40 bg-amber-500/20 text-amber-200"
-                : isReady
-                  ? "border-emerald-400/40 bg-emerald-500/20 text-emerald-200"
-                  : "border-teal-400/40 bg-teal-500/20 text-teal-200"
-            }`}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          {/* Accessible Circular Score Indicator */}
+          <div
+            className="relative flex h-20 w-20 shrink-0 items-center justify-center"
+            role="img"
+            aria-label={`Structural completeness score: ${assessment.readinessScore}%`}
           >
-            {isIncomplete ? (
-              <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : isReady ? (
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-            {assessment.readinessStatus}
-          </span>
-          <span className="text-xs font-semibold text-teal-300">
-            Structural Completeness: {assessment.readinessScore}%
-          </span>
+            <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80">
+              <circle
+                cx="40"
+                cy="40"
+                r={radius}
+                fill="none"
+                stroke="rgba(255,255,255,0.12)"
+                strokeWidth="7"
+              />
+              <circle
+                cx="40"
+                cy="40"
+                r={radius}
+                fill="none"
+                stroke={isReady ? "#34d399" : "#2dd4bf"}
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={strokeDashoffset}
+              />
+            </svg>
+            <span className="absolute text-base font-bold text-white">
+              {assessment.readinessScore}%
+            </span>
+          </div>
+
+          <div>
+            <h2
+              id="readiness-dashboard-heading"
+              className="text-sm font-semibold text-white"
+            >
+              Explainable Project Readiness
+            </h2>
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                  isIncomplete
+                    ? "border-amber-400/40 bg-amber-500/20 text-amber-200"
+                    : isReady
+                      ? "border-emerald-400/40 bg-emerald-500/20 text-emerald-200"
+                      : "border-teal-400/40 bg-teal-500/20 text-teal-200"
+                }`}
+              >
+                {isIncomplete ? (
+                  <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : isReady ? (
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                {assessment.readinessStatus}
+              </span>
+            </div>
+            <p className="mt-1 text-xs text-slate-300">
+              Structural completeness across{" "}
+              {assessment.applicableCategoriesCount} applicable categories
+            </p>
+          </div>
         </div>
 
         <span className="text-xs text-slate-300">
@@ -152,7 +197,10 @@ export function ExplainableReadinessDashboard({
 
       {/* Calculation Explanation */}
       <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-300">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-300" aria-hidden="true" />
+        <Info
+          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-300"
+          aria-hidden="true"
+        />
         <span>{assessment.calculationExplanation}</span>
       </p>
     </section>
