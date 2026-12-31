@@ -26,7 +26,8 @@ BriefReady separates **extraction** from **evidence verification**:
 - **Conflict Detection:** Flags contradictory statements (e.g., conflicting deadlines or budgets) without guessing which is correct.
 - **Editable Working Brief:** Inline requirement editing (downgrading edited `Confirmed` items to `Unclear`), manual requirement addition (pending evidence), `Restore Original`, and `Reset to AI Analysis`.
 - **Client Clarification Loop:** Per-question answer verification against existing confirmed scope.
-- **Copy & Export:** Copy brief, deliverables, or questions (with clipboard fallback), plus UTF-8 `.md` and `.json` downloads.
+- **Copy & Export:** Copy brief, deliverables, or questions (with clipboard fallback), plus UTF-8 `.md` and `.json` downloads and A4 **Print / Save as PDF** preview.
+- **Explainable Readiness & Brief Evolution:** Deterministic 8-category readiness dashboard, Before & After comparison view, session version history (`<= 15` immutable snapshots), and 3 interactive demo scenarios with offline snapshots.
 
 ## Technology Stack
 

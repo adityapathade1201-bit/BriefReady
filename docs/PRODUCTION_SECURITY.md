@@ -15,7 +15,8 @@
 - **Prompt Injection Isolation:** Untrusted client text is wrapped in `<client_request>` / `<client_answer>` delimiters.
 - **Privacy:** Client requests and clarification answers are not persisted to disk, browser storage, or a database, and are not logged by default.
 
-## Known Production Limitations (Phase 6 Roadmap)
+## Quota & Rate-Limiting Protections (Phase 6)
 
-- **Instance-Local Rate Limiting:** `src/lib/security/rate-guard.ts` stores sliding-window timestamps in process memory (`20` requests/min per IP key). On serverless platforms like Vercel, each cold-start/instance has separate memory, so this does **not** provide distributed rate limiting across concurrent instances.
-- **Phase 6 Improvements:** Add distributed rate limiting (e.g., Upstash Redis or Vercel WAF rate-limit rules) and provider-level spending/quota alerts.
+- **Distributed Option (`src/lib/security/rate-guard.ts`):** When `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are configured, `checkDistributedQuota` executes atomic `INCRBY` + `EXPIRE` counters per SHA-256-hashed client IP (`RATE_LIMIT_CLIENT_PER_MIN`, default `12`) and globally (`RATE_LIMIT_GLOBAL_PER_MIN`, default `60`), accounting for provider-call cost (`2` for `/api/analyze`, `1` for `/api/clarify`).
+- **Concurrency Guard:** `acquireConcurrencySlot()` caps simultaneous in-flight AI calls (`MAX_CONCURRENT_AI_REQUESTS`, default `5`).
+- **Graceful Fallback & Limitation:** When Upstash Redis env vars are absent or unreachable, the limiter falls back to instance-local memory. Without external Redis credentials configured on Vercel, rate limiting is instance-local and is **not** durable across concurrent serverless instances. Never claim the public API is abuse-proof.

@@ -3,7 +3,10 @@ import { NextResponse } from "next/server";
 import { getPublicAppConfig } from "@/config/env";
 import { analyzeAndVerifyRequest } from "@/lib/ai/analyze-and-verify";
 import { AiProviderError } from "@/lib/ai/provider";
-import { checkRateLimit } from "@/lib/security/rate-guard";
+import {
+  acquireConcurrencySlot,
+  checkDistributedQuota,
+} from "@/lib/security/rate-guard";
 import { validateAnalyzeInput } from "@/lib/validation/analyze-request";
 import type { AnalyzeErrorCode, AnalyzeErrorResponse } from "@/types/extraction";
 
@@ -57,15 +60,18 @@ export async function POST(request: Request) {
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     "local-client";
 
-  const rate = checkRateLimit(clientIp);
-  if (!rate.allowed) {
-    return errorResponse(
+  // /api/analyze executes up to 2 bounded Gemini calls (extraction + semantic verification)
+  const quota = await checkDistributedQuota(clientIp, 2);
+  if (!quota.allowed) {
+    const res = errorResponse(
       requestId,
       "RATE_LIMITED",
-      `Too many analysis requests. Please retry in ${rate.retryAfterSeconds} seconds.`,
+      `Analysis quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
       true,
       429
     );
+    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
+    return res;
   }
 
   let parsedBody: unknown;
@@ -96,6 +102,7 @@ export async function POST(request: Request) {
     );
   }
 
+  const releaseSlot = acquireConcurrencySlot();
   try {
     const result = await analyzeAndVerifyRequest({
       requestId,
@@ -124,5 +131,7 @@ export async function POST(request: Request) {
       true,
       500
     );
+  } finally {
+    releaseSlot();
   }
 }

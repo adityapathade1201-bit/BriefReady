@@ -476,5 +476,33 @@ describe("WorkspaceShell interactive flows", () => {
         screen.getByLabelText(/Manual copy fallback text/i)
       ).toBeInTheDocument();
     });
+
+    // Open Print / Save as PDF preview
+    fireEvent.click(
+      screen.getByRole("button", { name: /Print \/ Save as PDF/i })
+    );
+    expect(
+      screen.getByRole("dialog", { name: /Printable Project Brief Preview/i })
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: /Close print preview/i })
+    );
+  });
+
+  it("loads an offline demo snapshot without calling fetch", () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    render(<WorkspaceShell maxInputCharacters={10000} />);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /View Offline Demo/i })
+    );
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(
+      screen.getByText(/Precomputed Demo Snapshot \(Offline — Not Live Gemini Output\)/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Before & After Brief Comparison/i)
+    ).toBeInTheDocument();
   });
 });

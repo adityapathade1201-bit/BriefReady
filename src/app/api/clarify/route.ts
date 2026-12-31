@@ -6,7 +6,10 @@ import {
   MAX_CLARIFICATION_ANSWER_CHARACTERS,
   verifyClarificationAnswer,
 } from "@/lib/ai/verify-clarification";
-import { checkRateLimit } from "@/lib/security/rate-guard";
+import {
+  acquireConcurrencySlot,
+  checkDistributedQuota,
+} from "@/lib/security/rate-guard";
 import { ClarificationVerifyRequestSchema } from "@/schemas/clarification";
 import type { AnalyzeErrorCode, AnalyzeErrorResponse } from "@/types/extraction";
 
@@ -35,15 +38,17 @@ export async function POST(request: Request) {
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     "local-client";
 
-  const rate = checkRateLimit(clientIp);
-  if (!rate.allowed) {
-    return errorResponse(
+  const quota = await checkDistributedQuota(clientIp, 1);
+  if (!quota.allowed) {
+    const res = errorResponse(
       requestId,
       "RATE_LIMITED",
-      `Too many requests. Please retry in ${rate.retryAfterSeconds} seconds.`,
+      `Clarification quota limit reached. Please retry in ${quota.retryAfterSeconds} seconds.`,
       true,
       429
     );
+    res.headers.set("Retry-After", String(quota.retryAfterSeconds));
+    return res;
   }
 
   let body: unknown;
@@ -91,6 +96,7 @@ export async function POST(request: Request) {
   }
 
   const config = getPublicAppConfig();
+  const releaseSlot = acquireConcurrencySlot();
 
   try {
     const result = await verifyClarificationAnswer({
@@ -126,5 +132,7 @@ export async function POST(request: Request) {
       true,
       500
     );
+  } finally {
+    releaseSlot();
   }
 }

@@ -389,6 +389,35 @@ test.describe("BriefReady Phase 3 E2E Suite", () => {
     expect(mobileOverflow).toBe(false);
   });
 
+  test("Phase 6 offline demo, readiness dashboard, comparison, version history, and printable brief", async ({
+    page,
+  }) => {
+    await page.goto("/workspace");
+
+    await page.getByRole("button", { name: /View Offline Demo/i }).click();
+
+    await expect(
+      page.getByText(/Precomputed Demo Snapshot/i)
+    ).toBeVisible();
+    await expect(
+      page.getByText(/Before & After Brief Comparison/i)
+    ).toBeVisible();
+    await expect(
+      page.getByText(/Session Version History/i)
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: /Save Revision/i }).click();
+    await expect(
+      page.getByText(/Session Version History \(2\)/i)
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: /Print \/ Save as PDF/i }).click();
+    await expect(
+      page.getByRole("dialog", { name: /Printable Project Brief Preview/i })
+    ).toBeVisible();
+    await page.getByRole("button", { name: /Close print preview/i }).click();
+  });
+
   test("responsive across mobile (375px), tablet (768px), laptop (1024px), and desktop (1440px)", async ({
     page,
   }) => {

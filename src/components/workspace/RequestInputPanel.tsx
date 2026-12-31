@@ -4,14 +4,13 @@ import { useState } from "react";
 import {
   AlertCircle,
   Loader2,
+  PlayCircle,
   RefreshCw,
   Shield,
   Sparkles,
   Trash2,
 } from "lucide-react";
-
-const FICTIONAL_EXAMPLE_REQUEST =
-  "Build a restaurant website with online booking. It must work on mobile, look modern, and be ready ASAP. No online payments for now. We might add a loyalty app later if the budget allows.";
+import { DEMO_SCENARIOS, type DemoScenario } from "@/lib/demo/scenarios";
 
 interface RequestInputPanelProps {
   requestText: string;
@@ -22,6 +21,7 @@ interface RequestInputPanelProps {
   onChangeText: (value: string) => void;
   onAnalyze: () => void;
   onClearAll: () => void;
+  onLoadOfflineDemo?: (scenario: DemoScenario) => void;
 }
 
 export function RequestInputPanel({
@@ -33,8 +33,15 @@ export function RequestInputPanel({
   onChangeText,
   onAnalyze,
   onClearAll,
+  onLoadOfflineDemo,
 }: RequestInputPanelProps) {
   const [confirmingClear, setConfirmingClear] = useState(false);
+  const [selectedScenarioId, setSelectedScenarioId] = useState<string>(
+    DEMO_SCENARIOS[0].id
+  );
+
+  const selectedScenario =
+    DEMO_SCENARIOS.find((s) => s.id === selectedScenarioId) ?? DEMO_SCENARIOS[0];
 
   const characterCount = requestText.length;
   const isEmpty = requestText.trim().length === 0;
@@ -44,7 +51,13 @@ export function RequestInputPanel({
   function handleLoadExample() {
     if (isAnalyzing) return;
     setConfirmingClear(false);
-    onChangeText(FICTIONAL_EXAMPLE_REQUEST);
+    onChangeText(selectedScenario.rawText);
+  }
+
+  function handleViewOfflineDemo() {
+    if (isAnalyzing || !onLoadOfflineDemo) return;
+    setConfirmingClear(false);
+    onLoadOfflineDemo(selectedScenario);
   }
 
   function handleRequestClear() {
@@ -127,6 +140,44 @@ export function RequestInputPanel({
           </div>
         </div>
       )}
+
+      <div className="mb-3 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label
+            htmlFor="demo-scenario-select"
+            className="font-semibold text-[#0b192c]"
+          >
+            Demo Scenarios:
+          </label>
+          <select
+            id="demo-scenario-select"
+            value={selectedScenarioId}
+            disabled={isAnalyzing}
+            onChange={(e) => setSelectedScenarioId(e.target.value)}
+            className="w-full min-w-0 max-w-full flex-1 rounded border border-slate-300 bg-white px-2 py-1 text-xs text-[#0b192c]"
+          >
+            {DEMO_SCENARIOS.map((sc) => (
+              <option key={sc.id} value={sc.id}>
+                {sc.label}
+              </option>
+            ))}
+          </select>
+          {onLoadOfflineDemo && (
+            <button
+              type="button"
+              onClick={handleViewOfflineDemo}
+              disabled={isAnalyzing}
+              className="inline-flex items-center gap-1 rounded border border-teal-600 bg-white px-2 py-1 font-semibold text-teal-800 hover:bg-teal-50 disabled:opacity-50"
+            >
+              <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              View Offline Demo
+            </button>
+          )}
+        </div>
+        <p className="mt-1 text-[11px] text-slate-600">
+          {selectedScenario.subtitle}. Loading text does not call Gemini.
+        </p>
+      </div>
 
       <label htmlFor="client-request-input" className="sr-only">
         Client project request text

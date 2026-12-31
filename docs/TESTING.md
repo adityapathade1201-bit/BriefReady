@@ -6,11 +6,11 @@
 npm run test
 ```
 
-Test suites (`tests/unit/`, 11 files, 45 tests):
+Test suites (`tests/unit/`, 12 files, 50 tests):
 - `brief-schemas.test.ts` (8 tests)
 - `health-route.test.ts` (2 tests)
 - `pages.test.tsx` (2 tests)
-- `workspace-interactions.test.tsx` (4 tests)
+- `workspace-interactions.test.tsx` (5 tests)
 - `source-checks.test.ts` (4 tests)
 - `extraction-pipeline.test.ts` (5 tests)
 - `semantic-verification.test.ts` (3 tests)
@@ -18,6 +18,7 @@ Test suites (`tests/unit/`, 11 files, 45 tests):
 - `analyze-route.test.ts` (5 tests)
 - `editor-and-export.test.ts` (4 tests)
 - `clarify-route.test.ts` (5 tests)
+- `phase6-features.test.ts` (4 tests)
 
 ## End-to-End Tests (Playwright)
 
@@ -25,9 +26,10 @@ Test suites (`tests/unit/`, 11 files, 45 tests):
 npm run test:e2e
 ```
 
-Covers (`tests/e2e/foundation.spec.ts`, 5 tests):
+Covers (`tests/e2e/foundation.spec.ts`, 6 tests):
 - Landing page -> `/workspace` navigation.
 - `GET /api/health` secret-free 200 check.
 - Interactive workspace flow (Load Example, Analyze, filter, inspect highlighted evidence).
 - Phase 4 editor & clarification loop on desktop and mobile (`375px`).
+- Phase 6 offline demo, readiness dashboard, comparison, version history, and printable brief.
 - Responsive zero-overflow checks at `375px`, `768px`, `1024px`, and `1440px`.

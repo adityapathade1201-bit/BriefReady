@@ -8,6 +8,7 @@ import {
   Download,
   FileText,
   Pencil,
+  Printer,
   RotateCcw,
 } from "lucide-react";
 import type { WorkingBriefState } from "@/lib/brief/editor-state";
@@ -27,6 +28,7 @@ interface BriefPreviewPanelProps {
   }) => void;
   onToggleDeliverable: (deliverableId: string) => void;
   onResetToOriginal: () => void;
+  onOpenPrintPreview?: () => void;
 }
 
 export function BriefPreviewPanel({
@@ -34,6 +36,7 @@ export function BriefPreviewPanel({
   onUpdateOverview,
   onToggleDeliverable,
   onResetToOriginal,
+  onOpenPrintPreview,
 }: BriefPreviewPanelProps) {
   const { workingBrief: brief, notes } = state;
 
@@ -263,6 +266,16 @@ export function BriefPreviewPanel({
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           Download .json
         </button>
+        {onOpenPrintPreview && (
+          <button
+            type="button"
+            onClick={onOpenPrintPreview}
+            className="inline-flex items-center gap-1.5 rounded-md border border-teal-600 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-900 hover:bg-teal-100"
+          >
+            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+            Print / Save as PDF
+          </button>
+        )}
         {copyStatus && (
           <span
             role="status"
