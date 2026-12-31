@@ -359,40 +359,66 @@ function main() {
     results: BriefReadyResult[];
   };
 
+  const baselineItems = baselineRaw.results.map((r) => ({
+    caseId: r.caseId,
+    status: r.status,
+    latencyMs: r.latencyMs,
+    providerCalls: r.providerCalls,
+    confirmedTexts: (r.output?.confirmed ?? []).map((c) => c.title),
+    quotations: [
+      ...(r.output?.confirmed ?? []).map((c) => c.quotation),
+      ...(r.output?.unclear ?? []).map((u) => u.quotation),
+    ],
+    clarificationQuestions: r.output?.clarificationQuestions ?? [],
+    conflictsDetected: (r.output?.conflicts ?? []).length,
+  }));
+
+  const briefreadyItems = briefreadyRaw.results.map((r) => ({
+    caseId: r.caseId,
+    status: r.status,
+    latencyMs: r.latencyMs,
+    providerCalls: r.providerCalls,
+    confirmedTexts: (r.output?.confirmed ?? []).map((c) => `${c.title} ${c.description}`),
+    quotations: [
+      ...(r.output?.confirmed ?? []).flatMap((c) => c.evidence.map((e) => e.quotation)),
+      ...(r.output?.unclear ?? []).flatMap((u) => u.evidence.map((e) => e.quotation)),
+    ],
+    clarificationQuestions: (r.output?.clarificationQuestions ?? []).map((q) => q.question),
+    conflictsDetected: (r.output?.conflicts ?? []).length,
+  }));
+
   const baselineMetrics = computeAggregateMetrics(
     "single-prompt-baseline",
     dataset.cases,
-    baselineRaw.results.map((r) => ({
-      caseId: r.caseId,
-      status: r.status,
-      latencyMs: r.latencyMs,
-      providerCalls: r.providerCalls,
-      confirmedTexts: (r.output?.confirmed ?? []).map((c) => c.title),
-      quotations: [
-        ...(r.output?.confirmed ?? []).map((c) => c.quotation),
-        ...(r.output?.unclear ?? []).map((u) => u.quotation),
-      ],
-      clarificationQuestions: r.output?.clarificationQuestions ?? [],
-      conflictsDetected: (r.output?.conflicts ?? []).length,
-    }))
+    baselineItems
   );
 
   const briefreadyMetrics = computeAggregateMetrics(
     "briefready-pipeline",
     dataset.cases,
-    briefreadyRaw.results.map((r) => ({
-      caseId: r.caseId,
-      status: r.status,
-      latencyMs: r.latencyMs,
-      providerCalls: r.providerCalls,
-      confirmedTexts: (r.output?.confirmed ?? []).map((c) => `${c.title} ${c.description}`),
-      quotations: [
-        ...(r.output?.confirmed ?? []).flatMap((c) => c.evidence.map((e) => e.quotation)),
-        ...(r.output?.unclear ?? []).flatMap((u) => u.evidence.map((e) => e.quotation)),
-      ],
-      clarificationQuestions: (r.output?.clarificationQuestions ?? []).map((q) => q.question),
-      conflictsDetected: (r.output?.conflicts ?? []).length,
-    }))
+    briefreadyItems
+  );
+
+  // Paired intersection on cases completed successfully by BOTH systems
+  const baselineOkIds = new Set(
+    baselineItems.filter((i) => i.status === "ok").map((i) => i.caseId)
+  );
+  const commonOkIds = new Set(
+    briefreadyItems
+      .filter((i) => i.status === "ok" && baselineOkIds.has(i.caseId))
+      .map((i) => i.caseId)
+  );
+
+  const pairedBaseline = computeAggregateMetrics(
+    "single-prompt-baseline-paired",
+    dataset.cases,
+    baselineItems.filter((i) => commonOkIds.has(i.caseId))
+  );
+
+  const pairedBriefready = computeAggregateMetrics(
+    "briefready-pipeline-paired",
+    dataset.cases,
+    briefreadyItems.filter((i) => commonOkIds.has(i.caseId))
   );
 
   const metricsOut = {
@@ -402,6 +428,12 @@ function main() {
     generatedAt: new Date().toISOString(),
     baseline: baselineMetrics,
     briefready: briefreadyMetrics,
+    pairedCommonCasesCount: commonOkIds.size,
+    pairedCommonCaseIds: Array.from(commonOkIds),
+    paired: {
+      baseline: pairedBaseline,
+      briefready: pairedBriefready,
+    },
   };
 
   fs.writeFileSync(

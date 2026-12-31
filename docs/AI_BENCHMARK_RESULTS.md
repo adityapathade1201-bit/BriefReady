@@ -32,6 +32,30 @@
 > - In the Single-Prompt Baseline, both contradictory-requirement cases (`held-04` and `held-10`) failed Zod validation because the model returned structured objects inside `conflicts[0]` instead of strings.
 > - In the BriefReady Pipeline, `held-11` failed with a transient Gemini API rate-limit error (`429` / quota reached) during paced sequential execution (`--delay-ms=3000`) and is reported honestly as 1 failed / 19 completed.
 
+## 2. Paired Comparison on Common Completed Cases (17 / 20)
+
+Intersection of cases completed successfully by **both** systems (`held-01`, `held-02`, `held-03`, `held-05`, `held-06`, `held-07`, `held-08`, `held-09`, `held-12`, `held-13`, `held-14`, `held-15`, `held-16`, `held-17`, `held-18`, `held-19`, `held-20`):
+
+| Metric (Paired 17 Cases) | Single-Prompt Baseline | BriefReady Pipeline |
+|---|---:|---:|
+| Completed Cases | 17 / 17 | 17 / 17 |
+| Confirmed Precision | 89.1% (57 / 64) | **95.0%** (57 / 60) |
+| Confirmed Recall | 91.9% (57 / 62) | 91.9% (57 / 62) |
+| Unsupported Confirmations | 7 | **3** |
+| Exact Quotation Validity | 100.0% (81 / 81) | 100.0% (81 / 81) |
+| Exclusion Leakage | 1 | **0** |
+| Duplicate Question Rate | 0.0% (0 / 69) | 0.0% (0 / 103) |
+| Mean Latency (ms) | 3,039 ms | 4,912 ms |
+| Median Latency (ms) | 2,298 ms | 4,791 ms |
+| p95 Latency (ms) | 5,784 ms | 8,187 ms |
+| Total Provider Calls | 17 | 34 |
+
+### Review of the 3 Unsupported BriefReady Confirmations
+
+1. **`held-08` — `IT Security Review Constraint`** (`"IT hasn't reviewed security yet"`): Verbatim quote from the request, but ground truth categorized the IT security / Gmail OAuth assumption under `Unclear` rather than a committed `Confirmed` constraint.
+2. **`held-13` — `Software options exploration`** (`"exploring software options for our academy next year"`): `held-13` is a `no-actionable-info` case (`expectedConfirmed = []`); BriefReady promoted exploratory intent to `Confirmed`.
+3. **`held-13` — `Intro call scheduling`** (`"Let's schedule an intro call."`): Conversational call-scheduling sentence promoted to `Confirmed` despite no actionable project scope.
+
 ## 2. Three Genuine Case Studies (From Held-Out Run)
 
 ### Case Study 1: Conditional, Optional & Multi-Currency Scope (`held-02`)

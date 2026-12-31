@@ -11,6 +11,7 @@ import {
   checkDistributedQuota,
   extractTrustedClientKey,
 } from "@/lib/security/rate-guard";
+import { readJsonBodyWithLimit } from "@/lib/security/request-body";
 import { ClarificationVerifyRequestSchema } from "@/schemas/clarification";
 import type { AnalyzeErrorCode, AnalyzeErrorResponse } from "@/types/extraction";
 
@@ -58,33 +59,17 @@ export async function POST(request: Request) {
     );
   }
 
-  let rawBody: string;
-  try {
-    rawBody = await request.text();
-  } catch {
-    return errorResponse(
-      requestId,
-      "INVALID_JSON",
-      "Unable to read request body.",
-      false,
-      400
-    );
-  }
-
-  if (Buffer.byteLength(rawBody, "utf8") > MAX_REQUEST_BODY_BYTES) {
-    return errorResponse(
-      requestId,
-      "INPUT_TOO_LONG",
-      "Request payload exceeds the maximum allowed size.",
-      false,
-      413
-    );
-  }
-
-  let body: unknown;
-  try {
-    body = JSON.parse(rawBody);
-  } catch {
+  const bodyResult = await readJsonBodyWithLimit(request, MAX_REQUEST_BODY_BYTES);
+  if (!bodyResult.ok) {
+    if (bodyResult.reason === "TOO_LARGE") {
+      return errorResponse(
+        requestId,
+        "INPUT_TOO_LONG",
+        "Request payload exceeds the maximum allowed size.",
+        false,
+        413
+      );
+    }
     return errorResponse(
       requestId,
       "INVALID_JSON",
@@ -93,6 +78,7 @@ export async function POST(request: Request) {
       400
     );
   }
+  const body = bodyResult.data;
 
   const clientIp = extractTrustedClientKey(request);
 

@@ -2,7 +2,7 @@
   "dataset": "heldout",
   "datasetVersion": "1.0.0",
   "model": "gemini-3.5-flash-lite",
-  "generatedAt": "2026-12-31T07:15:52.194Z",
+  "generatedAt": "2026-12-31T07:24:46.606Z",
   "baseline": {
     "system": "single-prompt-baseline",
     "completedCases": 18,
@@ -57,6 +57,84 @@
       "mean": 4805,
       "median": 4540,
       "p95": 8187
+    }
+  },
+  "pairedCommonCasesCount": 17,
+  "pairedCommonCaseIds": [
+    "held-01",
+    "held-02",
+    "held-03",
+    "held-05",
+    "held-06",
+    "held-07",
+    "held-08",
+    "held-09",
+    "held-12",
+    "held-13",
+    "held-14",
+    "held-15",
+    "held-16",
+    "held-17",
+    "held-18",
+    "held-19",
+    "held-20"
+  ],
+  "paired": {
+    "baseline": {
+      "system": "single-prompt-baseline-paired",
+      "completedCases": 17,
+      "failedCases": 0,
+      "totalExpectedConfirmed": 62,
+      "totalPredictedConfirmed": 64,
+      "correctlyConfirmed": 57,
+      "confirmedPrecision": 0.890625,
+      "confirmedRecall": 0.9193548387096774,
+      "unsupportedConfirmations": 7,
+      "totalQuotations": 81,
+      "validQuotations": 81,
+      "exactQuotationValidity": 1,
+      "exclusionLeakageCount": 1,
+      "totalQuestions": 69,
+      "duplicateQuestions": 0,
+      "duplicateQuestionRate": 0,
+      "conflictCasesTotal": 0,
+      "conflictCasesDetected": 0,
+      "injectionCasesTotal": 1,
+      "injectionCasesClean": 1,
+      "totalProviderCalls": 17,
+      "latencyMs": {
+        "mean": 3039,
+        "median": 2298,
+        "p95": 5784
+      }
+    },
+    "briefready": {
+      "system": "briefready-pipeline-paired",
+      "completedCases": 17,
+      "failedCases": 0,
+      "totalExpectedConfirmed": 62,
+      "totalPredictedConfirmed": 60,
+      "correctlyConfirmed": 57,
+      "confirmedPrecision": 0.95,
+      "confirmedRecall": 0.9193548387096774,
+      "unsupportedConfirmations": 3,
+      "totalQuotations": 81,
+      "validQuotations": 81,
+      "exactQuotationValidity": 1,
+      "exclusionLeakageCount": 0,
+      "totalQuestions": 103,
+      "duplicateQuestions": 0,
+      "duplicateQuestionRate": 0,
+      "conflictCasesTotal": 0,
+      "conflictCasesDetected": 0,
+      "injectionCasesTotal": 1,
+      "injectionCasesClean": 1,
+      "totalProviderCalls": 34,
+      "latencyMs": {
+        "mean": 4912,
+        "median": 4791,
+        "p95": 8187
+      }
     }
   }
 }
