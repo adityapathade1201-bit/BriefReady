@@ -1,0 +1,76 @@
+case_id,anonymous_system_id,claim_id,claim_text,ground_truth_id,judgment,reason,evidence_status,review_status
+p10c-01,System_Beta,p10c-01-System_Beta-c5,"Approved budget USD 4,800",gt-01-5,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Alpha,p10c-01-System_Alpha-c4,"Automated email reminders",gt-01-4,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Beta,p10c-01-System_Beta-c4,"Automated email reminders",gt-01-4,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Beta,p10c-01-System_Beta-c6,"Final launch deadline November 12, 2027",gt-01-6,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Alpha,p10c-01-System_Alpha-c6,"November 12, 2027 deadline",gt-01-6,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Alpha,p10c-01-System_Alpha-c3,"Online appointment booking",gt-01-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Beta,p10c-01-System_Beta-c3,"Online appointment booking",gt-01-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Alpha,p10c-01-System_Alpha-c2,"Pet vaccination history tracking",gt-01-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Beta,p10c-01-System_Beta-c2,"Pet vaccination history tracking",gt-01-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Alpha,p10c-01-System_Alpha-c5,"USD 4,800 budget",gt-01-5,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Alpha,p10c-01-System_Alpha-c1,"Veterinary clinic web portal",gt-01-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-01,System_Beta,p10c-01-System_Beta-c1,"Veterinary clinic web portal deliverable",gt-01-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-02,System_Alpha,p10c-02-System_Alpha-c3,"Inquiry Form",gt-02-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-02,System_Beta,p10c-02-System_Beta-c3,"Inquiry form feature",gt-02-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-02,System_Alpha,p10c-02-System_Alpha-c2,"Project Showcase",gt-02-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-02,System_Beta,p10c-02-System_Beta-c2,"Project showcase feature",gt-02-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-02,System_Beta,p10c-02-System_Beta-c1,"Website deliverable",gt-02-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-02,System_Alpha,p10c-02-System_Alpha-c1,"Website Development",gt-02-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-03,System_Beta,p10c-03-System_Beta-c1,"Book-lending catalog",gt-03-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-03,System_Alpha,p10c-03-System_Alpha-c4,"Due-date tracking",gt-03-4,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-03,System_Beta,p10c-03-System_Beta-c4,"Due-date tracking",gt-03-4,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-03,System_Alpha,p10c-03-System_Alpha-c3,"ISBN lookup",gt-03-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-03,System_Beta,p10c-03-System_Beta-c3,"ISBN lookup",gt-03-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-03,System_Alpha,p10c-03-System_Alpha-c2,"Member search",gt-03-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-03,System_Beta,p10c-03-System_Beta-c2,"Member search",gt-03-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-03,System_Alpha,p10c-03-System_Alpha-c1,"Neighborhood library book-lending catalog",gt-03-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-04,System_Alpha,p10c-04-System_Alpha-c1,"B2B wholesale product catalog",gt-04-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-04,System_Beta,p10c-04-System_Beta-c1,"B2B wholesale product catalog",gt-04-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-04,System_Alpha,p10c-04-System_Alpha-c3,"Quote request forms",gt-04-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-04,System_Beta,p10c-04-System_Beta-c3,"Quote request forms",gt-04-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-04,System_Alpha,p10c-04-System_Alpha-c2,"Tiered bulk pricing tables",gt-04-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-04,System_Beta,p10c-04-System_Beta-c2,"Tiered bulk pricing tables",gt-04-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-05,System_Alpha,p10c-05-System_Alpha-c2,"Episode audio players",gt-05-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-05,System_Beta,p10c-05-System_Beta-c2,"Episode audio players",gt-05-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-05,System_Alpha,p10c-05-System_Alpha-c1,"Podcast network website",gt-05-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-05,System_Beta,p10c-05-System_Beta-c1,"Podcast network website",gt-05-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-05,System_Alpha,p10c-05-System_Alpha-c3,"Show notes",gt-05-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-05,System_Beta,p10c-05-System_Beta-c3,"Show notes",gt-05-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Beta,p10c-06-System_Beta-c2,"Application lookup",gt-06-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Alpha,p10c-06-System_Alpha-c2,"Application lookup feature",gt-06-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Beta,p10c-06-System_Beta-c1,"City permit status portal",gt-06-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Alpha,p10c-06-System_Alpha-c1,"City permit status portal development",gt-06-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Alpha,p10c-06-System_Alpha-c5,"Final public launch deadline",gt-06-5,TP,"AI-assisted semantic review: matches Final public launch deadline (Jan 25, 2028) via quotation.",VERBATIM_QUOTE,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Beta,p10c-06-System_Beta-c5,"Final public launch deadline",gt-06-5,TP,"AI-assisted semantic review: matches Final public launch deadline (Jan 25, 2028) via quotation.",VERBATIM_QUOTE+VALID_OFFSET,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Beta,p10c-06-System_Beta-c3,"Inspector status updates",gt-06-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Alpha,p10c-06-System_Alpha-c3,"Inspector status updates feature",gt-06-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Alpha,p10c-06-System_Alpha-c4,"Phase 1 prototype deadline",gt-06-4,TP,"AI-assisted semantic review: matches Phase 1 prototype deadline (Jan 10, 2028) via quotation.",VERBATIM_QUOTE,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Beta,p10c-06-System_Beta-c4,"Phase 1 prototype deadline",gt-06-4,TP,"AI-assisted semantic review: matches Phase 1 prototype deadline (Jan 10, 2028) via quotation.",VERBATIM_QUOTE+VALID_OFFSET,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Alpha,p10c-06-System_Alpha-c6,"Project budget",gt-06-6,TP,"AI-assisted semantic review: matches Budget USD 7,500 via quotation.",VERBATIM_QUOTE,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-06,System_Beta,p10c-06-System_Beta-c6,"Project budget",gt-06-6,TP,"AI-assisted semantic review: matches Budget USD 7,500 via quotation.",VERBATIM_QUOTE+VALID_OFFSET,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-07,System_Beta,p10c-07-System_Beta-c1,"Student attendance portal",gt-07-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-07,System_Beta,p10c-07-System_Beta-c2,"Test marks portal",gt-07-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-08,System_Beta,p10c-08-System_Beta-c1,"Coffee subscription storefront deliverable",gt-08-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-08,System_Beta,p10c-08-System_Beta-c4,"Development budget allocation",gt-08-4,TP,"AI-assisted semantic review: matches Development budget USD 5,000 via quotation.",VERBATIM_QUOTE+VALID_OFFSET,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-08,System_Beta,p10c-08-System_Beta-c5,"Launch marketing budget allocation",gt-08-5,TP,"AI-assisted semantic review: matches Launch marketing budget USD 2,000 via quotation.",VERBATIM_QUOTE+VALID_OFFSET,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-08,System_Beta,p10c-08-System_Beta-c3,"Recurring order management feature",gt-08-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-08,System_Beta,p10c-08-System_Beta-c2,"Roast selection feature",gt-08-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-10,System_Beta,p10c-10-System_Beta-c3,"Log call outcomes",gt-10-3,TP,"AI-assisted semantic review: matches call outcome logging feature.",VERBATIM_QUOTE+VALID_OFFSET,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-10,System_Alpha,p10c-10-System_Alpha-c3,"Log Call Outcomes",gt-10-3,TP,"AI-assisted semantic review: matches call outcome logging feature.",VERBATIM_QUOTE,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-10,System_Beta,p10c-10-System_Beta-c1,"Sales CRM application",gt-10-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-10,System_Alpha,p10c-10-System_Alpha-c1,"Sales CRM Application",gt-10-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-10,System_Beta,p10c-10-System_Beta-c2,"Schedule intro calls",gt-10-2,TP,"AI-assisted semantic review: matches prospect intro-call scheduling feature.",VERBATIM_QUOTE+VALID_OFFSET,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-10,System_Alpha,p10c-10-System_Alpha-c2,"Schedule Intro Calls",gt-10-2,TP,"AI-assisted semantic review: matches prospect intro-call scheduling feature.",VERBATIM_QUOTE,AI_ASSISTED_SEMANTIC_REVIEW_PENDING_OWNER_CONFIRMATION
+p10c-10,System_Beta,p10c-10-System_Beta-c4,"Sync calendar availability",gt-10-4,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-10,System_Alpha,p10c-10-System_Alpha-c4,"Sync Calendar Availability",gt-10-4,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-11,System_Alpha,p10c-11-System_Alpha-c3,"Checklist status",gt-11-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-11,System_Beta,p10c-11-System_Beta-c3,"Checklist status",gt-11-3,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-11,System_Alpha,p10c-11-System_Alpha-c1,"Client tax document portal",gt-11-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-11,System_Beta,p10c-11-System_Beta-c1,"Client tax document portal",gt-11-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-11,System_Alpha,p10c-11-System_Alpha-c2,"Encrypted uploads",gt-11-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-11,System_Beta,p10c-11-System_Beta-c2,"Encrypted uploads",gt-11-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-12,System_Alpha,p10c-12-System_Alpha-c2,"Email shift reminders",gt-12-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-12,System_Beta,p10c-12-System_Beta-c2,"Email shift reminders",gt-12-2,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-12,System_Alpha,p10c-12-System_Alpha-c1,"Volunteer shift signup portal",gt-12-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION
+p10c-12,System_Beta,p10c-12-System_Beta-c1,"Volunteer shift signup portal",gt-12-1,TP,"1-to-1 atomic match with ground truth.",VERBATIM_QUOTE+VALID_OFFSET,AUTOMATED_MATCH_PENDING_OWNER_CONFIRMATION

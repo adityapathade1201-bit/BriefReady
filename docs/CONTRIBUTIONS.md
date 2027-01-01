@@ -1,14 +1,14 @@
 # Team Contributions — Apex_Legends
 
-**Event:** MeetAndHack Hackathon 2026-2027  
+**Event:** MeetAndHack Hackathon 2026–2027  
 **Project:** BriefReady
 
-## Team Responsibilities
+## Registered Team Members
 
-- **Aditya Pathade** — Team Leader, AI architecture, backend, evidence verification, integration.
-- **Jaya Wankhede** — Product research, UI/UX, responsive frontend, user testing.
-- **Omkar Deshmukh** — Full-stack functionality, editable brief, testing, deployment, documentation.
+- **Aditya Pathade** — Team Leader and primary implementation contributor, using AI coding assistance throughout architecture, backend/frontend implementation, evidence verification, testing, evaluation, and deployment.
+- **Jaya Wankhede** — Registered team member (specific contributions will be recorded only when confirmed by the project owner).
+- **Omkar Deshmukh** — Registered team member (specific contributions will be recorded only when confirmed by the project owner).
 
 ## AI-Assisted Development Disclosure
 
-AI coding assistance was used during Phase 0 to accelerate project scaffolding, TypeScript/Zod schema authoring, UI component implementation, and test/documentation drafting. All generated code, schemas, and configurations are reviewed, tested, and verified locally by the team.
+AI coding assistance was used throughout development to accelerate scaffolding, TypeScript/Zod schemas, UI implementation, testing, evaluation scripting, and documentation. All code, configurations, and verification outputs were reviewed and executed locally and against production by the primary contributor.

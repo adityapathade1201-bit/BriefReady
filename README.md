@@ -19,7 +19,7 @@ BriefReady separates **extraction** from **evidence verification**:
 3. **Deterministic Source & Semantic Verification:** Every extracted claim is checked verbatim on the server for exact `[startOffset..endOffset]` character offsets, then semantically verified against exclusions, conditional language, and contradictions.
 4. **Interactive Review & Clarification Loop:** Teams inspect highlighted source evidence, edit requirements with explicit `Human-Edited` provenance, resolve missing decisions via targeted client clarification verification (`POST /api/clarify`), and export clean Markdown or JSON briefs.
 
-## Main Features (Phases 0–4)
+## Main Features (`v1.0.1`)
 
 - **Three-Way Classification:** `Confirmed` (green), `Unclear` (amber), and `Missing` (red) with visible text labels.
 - **Interactive Source Evidence Inspector:** XSS-safe `<mark>` highlighting across both the immutable original request and client clarification answers.
@@ -41,19 +41,22 @@ BriefReady separates **extraction** from **evidence verification**:
 ## Local Installation & Setup
 
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
+git clone https://github.com/adityapathade1201-bit/BriefReady.git
 cd BriefReady
 npm ci
 cp .env.example .env.local
 ```
 
-Add your server-only Gemini API key in `.env.local`:
+Add your server-only Gemini API key in `.env.local` (and Upstash Redis REST credentials if testing distributed rate limiting locally; otherwise local development uses the in-memory fallback):
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-3.5-flash-lite
 MAX_INPUT_CHARACTERS=10000
 AI_REQUEST_TIMEOUT_MS=30000
+# Optional locally, mandatory in Vercel Production:
+# UPSTASH_REDIS_REST_URL=
+# UPSTASH_REDIS_REST_TOKEN=
 ```
 
 Start the development server:
@@ -78,28 +81,28 @@ Open:
 ```bash
 npm run lint       # ESLint
 npm run typecheck  # TypeScript (tsc --noEmit)
-npm run test       # Vitest unit & mocked integration tests (45 tests)
-npm run test:e2e   # Playwright E2E tests (5 tests)
+npm run test       # Vitest unit & mocked integration tests (77 tests)
+npm run test:e2e   # Playwright E2E tests (6 tests)
 npm run build      # Production Next.js build
 ```
 
 ## Current Limitations
 
-- **Session-Only Workspace:** Client requests and edits stay in memory for the active session (no database, authentication, or `localStorage` persistence).
-- **Instance-Local Rate Limiting:** `src/lib/security/rate-guard.ts` uses an in-memory sliding window per server instance; distributed serverless rate limiting (e.g., Upstash Redis / Vercel Firewall) is planned for Phase 6.
+- **Session-Only Workspace:** Client requests, edits, and version history remain in browser-session memory (`localStorage`/React state) with no server database or user accounts.
+- **Distributed Upstash Redis Protection:** Production enforces atomic Upstash Redis Lua quotas (`EVAL`) and distributed concurrency leases (`br:rl:leases` ZSET), failing closed (`503 DISTRIBUTED_STORE_UNAVAILABLE`) when Redis is unavailable; local development without Redis uses an in-memory fallback.
+- **Free-Tier Gemini Quota Sensitivity:** Under heavy concurrent public traffic on a free-tier Gemini API key, users may encounter retryable `429` rate limits.
 - **Human Review Required:** AI semantic verification reduces unsupported assumptions but is not a formal guarantee; teams remain responsible for confirming final scope.
 
 ## Roadmap
 
-- **Phases 0–4 (Completed):** Foundation, Gemini extraction, deterministic + semantic verification, interactive review workspace, brief editor, client clarification loop, and Markdown/JSON export.
-- **Phase 5 (In Progress):** Public GitHub repository, Vercel production deployment, and live production verification.
-- **Phase 6 (Planned):** Distributed rate limiting, multi-turn conflict reconciliation, and persistence options.
+- **Phases 0–10D (Completed, `v1.0.1`):** Foundation, Gemini extraction, deterministic + semantic verification, interactive review workspace, editable brief, client clarification loop, explainable readiness, version history, A4 PDF/MD/JSON export, atomic Upstash Redis quotas, adversarial repair, scientific evaluation, and live production QA.
+- **Future Roadmap:** Server-backed database persistence and authentication, multi-user team collaboration, and independent external expert benchmark review.
 
 ## Team Contributions (Apex_Legends)
 
-- **Aditya Pathade:** Team Leader, AI architecture, backend, evidence verification, integration.
-- **Jaya Wankhede:** Product research, UI/UX, responsive frontend, user testing.
-- **Omkar Deshmukh:** Full-stack functionality, editable brief, testing, deployment, documentation.
+- **Aditya Pathade:** Team Leader and primary implementation contributor, using AI coding assistance throughout development, verification, and deployment.
+- **Jaya Wankhede:** Registered team member (specific contributions recorded only when confirmed by the project owner).
+- **Omkar Deshmukh:** Registered team member (specific contributions recorded only when confirmed by the project owner).
 
 ## Production URL
 
