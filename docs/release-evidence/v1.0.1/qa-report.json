@@ -1,0 +1,92 @@
+{
+  "baseUrl": "https://briefready-two-roan.vercel.app",
+  "checkedAt": "2027-01-01T05:56:48.745Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "httpChecks": {
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "briefready",
+        "phase": "Phase 0 - Foundation",
+        "timestamp": "2027-01-01T05:56:54.063Z",
+        "config": {
+          "maxInputCharacters": 10000,
+          "aiRequestTimeoutMs": 30000,
+          "aiConfigured": true
+        }
+      }
+    }
+  },
+  "responsiveOverflow": {
+    "320px": {
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hasOverflow": false
+    },
+    "375px": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "hasOverflow": false
+    },
+    "768px": {
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasOverflow": false
+    },
+    "1024px": {
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hasOverflow": false
+    },
+    "1440px": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasOverflow": false
+    },
+    "1920px": {
+      "scrollWidth": 1920,
+      "innerWidth": 1920,
+      "hasOverflow": false
+    }
+  },
+  "scenarios": {
+    "landing": {
+      "title": "BriefReady — Evidence-Based AI Project Brief Builder",
+      "hasCreateBriefCta": true
+    },
+    "keyboardFocusFirstTab": "A",
+    "liveAnalysis": {
+      "hasConfirmed": true,
+      "hasUnclear": true,
+      "hasMissing": true,
+      "hasExclusion": true,
+      "falseMilestoneConflict": false
+    },
+    "clarificationAccepted": true,
+    "conflictDetected": true,
+    "offlineDemo": {
+      "labeledPrecomputed": true,
+      "triggeredAnalyzeApi": false
+    },
+    "errorHandling": {
+      "emptyInputStatus": 400,
+      "oversizedStatus": 413
+    }
+  },
+  "screenshots": [
+    "01-landing-page.png",
+    "02-empty-workspace.png",
+    "03-live-analysis.png",
+    "04-evidence-highlighting.png",
+    "05-requirement-classifications.png",
+    "06-clarification-workflow.png",
+    "08-explainable-readiness.png",
+    "09-before-after-comparison.png",
+    "10-version-history.png",
+    "07-conflict-handling.png",
+    "11-pdf-preview.png",
+    "12-mobile-workspace.png"
+  ]
+}
