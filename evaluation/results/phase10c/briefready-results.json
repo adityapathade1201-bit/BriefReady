@@ -1,0 +1,2309 @@
+{
+  "runner": "briefready-pipeline",
+  "datasetVersion": "phase10c-1.1.0",
+  "model": "gemini-3.5-flash-lite",
+  "generatedAt": "2027-01-01T05:43:23.119Z",
+  "totalCases": 12,
+  "results": [
+    {
+      "caseId": "p10c-01",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 4637,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "c1",
+            "title": "Veterinary clinic web portal deliverable",
+            "description": "Development of a web portal for a veterinary clinic.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "veterinary clinic web portal",
+                "sourceId": "req-10c-p10c-01",
+                "startOffset": 8,
+                "endOffset": 36
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c2",
+            "title": "Pet vaccination history tracking",
+            "description": "Feature to track pet vaccination history within the portal.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "pet vaccination history tracking",
+                "sourceId": "req-10c-p10c-01",
+                "startOffset": 42,
+                "endOffset": 74
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c3",
+            "title": "Online appointment booking",
+            "description": "Feature allowing clients to book appointments online.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "online appointment booking",
+                "sourceId": "req-10c-p10c-01",
+                "startOffset": 76,
+                "endOffset": 102
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c4",
+            "title": "Automated email reminders",
+            "description": "Feature to send automated email reminders.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "automated email reminders",
+                "sourceId": "req-10c-p10c-01",
+                "startOffset": 108,
+                "endOffset": 133
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c5",
+            "title": "Approved budget USD 4,800",
+            "description": "The approved budget for the project is USD 4,800.",
+            "status": "Confirmed",
+            "category": "Budget",
+            "evidence": [
+              {
+                "quotation": "USD 4,800",
+                "sourceId": "req-10c-p10c-01",
+                "startOffset": 154,
+                "endOffset": 163
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c6",
+            "title": "Final launch deadline November 12, 2027",
+            "description": "The project must be finally launched by November 12, 2027.",
+            "status": "Confirmed",
+            "category": "Deadline",
+            "evidence": [
+              {
+                "quotation": "November 12, 2027",
+                "sourceId": "req-10c-p10c-01",
+                "startOffset": 184,
+                "endOffset": 201
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "id": "m1",
+            "title": "User Authentication & Roles",
+            "description": "To be confirmed — The request does not specify user types or role permissions (e.g., clinic staff vs. pet owners).",
+            "status": "Missing",
+            "category": "Feature",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "m2",
+            "title": "Third-Party Integrations",
+            "description": "To be confirmed — No mention of existing practice management software, email service providers, or payment gateways to integrate with.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "c1",
+            "title": "Veterinary clinic web portal deliverable",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "c2",
+            "title": "Pet vaccination history tracking",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "c3",
+            "title": "Online appointment booking",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-4",
+            "requirementId": "c4",
+            "title": "Automated email reminders",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-m2",
+            "priority": "Blocking",
+            "question": "Are there any existing practice management systems, external databases, or specific email delivery services that need to be integrated?",
+            "rationale": "To be confirmed — No mention of existing practice management software, email service providers, or payment gateways to integrate with.",
+            "relatedRequirementIds": [
+              "m2"
+            ]
+          },
+          {
+            "id": "q-raw-1",
+            "priority": "Blocking",
+            "question": "What user roles (e.g., administrators, veterinarians, pet owners) need access to the web portal, and what specific capabilities should each role have?",
+            "rationale": "Defining user roles and permissions is critical to architecting the database and defining the scope of the appointment booking and vaccination tracking features.",
+            "relatedRequirementIds": []
+          },
+          {
+            "id": "q-m1",
+            "priority": "Important",
+            "question": "What user roles need to be supported (e.g., clinic administrators, veterinarians, pet owners), and what are their respective permissions?",
+            "rationale": "To be confirmed — The request does not specify user types or role permissions (e.g., clinic staff vs. pet owners).",
+            "relatedRequirementIds": [
+              "m1"
+            ]
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Important",
+            "question": "Do you have a preferred email service provider for sending the automated email reminders, or any specific templates/rules for when they should be triggered?",
+            "rationale": "Required to understand technical constraints and design expectations for the automated reminder feature.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-02",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 4089,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "cand-1",
+            "title": "Website deliverable",
+            "description": "Build a website for the architecture studio.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "website",
+                "sourceId": "req-10c-p10c-02",
+                "startOffset": 15,
+                "endOffset": 22
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-2",
+            "title": "Project showcase feature",
+            "description": "Include a project showcase on the website.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "project showcase",
+                "sourceId": "req-10c-p10c-02",
+                "startOffset": 58,
+                "endOffset": 74
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-3",
+            "title": "Inquiry form feature",
+            "description": "Include an inquiry form on the website.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "inquiry form",
+                "sourceId": "req-10c-p10c-02",
+                "startOffset": 79,
+                "endOffset": 91
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [
+          {
+            "id": "cand-4",
+            "title": "Design style (super sleek, editorial, and high-trust)",
+            "description": "The website should look super sleek, editorial, and high-trust. (The design descriptors are subjective and vague, making them ambiguous.)",
+            "status": "Unclear",
+            "category": "Design",
+            "evidence": [
+              {
+                "quotation": "super sleek, editorial, and high-trust",
+                "sourceId": "req-10c-p10c-02",
+                "startOffset": 106,
+                "endOffset": 144
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "missing": [
+          {
+            "id": "miss-1",
+            "title": "Budget",
+            "description": "To be confirmed — No project budget or financial constraints were stated.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "miss-2",
+            "title": "Deadline",
+            "description": "To be confirmed — No target launch date or timeline was specified.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "miss-3",
+            "title": "Technical Constraints and Hosting",
+            "description": "To be confirmed — No information regarding preferred CMS, hosting, domain, or technical stack was provided.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "cand-1",
+            "title": "Website deliverable",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "cand-2",
+            "title": "Project showcase feature",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "cand-3",
+            "title": "Inquiry form feature",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-miss-1",
+            "priority": "Blocking",
+            "question": "What is your allocated budget range for this website project?",
+            "rationale": "To be confirmed — No project budget or financial constraints were stated.",
+            "relatedRequirementIds": [
+              "miss-1"
+            ]
+          },
+          {
+            "id": "q-miss-2",
+            "priority": "Blocking",
+            "question": "When do you expect this website to launch?",
+            "rationale": "To be confirmed — No target launch date or timeline was specified.",
+            "relatedRequirementIds": [
+              "miss-2"
+            ]
+          },
+          {
+            "id": "q-miss-3",
+            "priority": "Blocking",
+            "question": "Do you have any preferred content management systems (CMS), hosting providers, or technical stack requirements?",
+            "rationale": "To be confirmed — No information regarding preferred CMS, hosting, domain, or technical stack was provided.",
+            "relatedRequirementIds": [
+              "miss-3"
+            ]
+          },
+          {
+            "id": "q-cand-4",
+            "priority": "Important",
+            "question": "Clarify specific visual benchmarks or wireframes for 'super sleek, editorial, and high-trust'.",
+            "rationale": "The website should look super sleek, editorial, and high-trust. (The design descriptors are subjective and vague, making them ambiguous.)",
+            "relatedRequirementIds": [
+              "cand-4"
+            ]
+          },
+          {
+            "id": "q-raw-3",
+            "priority": "Refinement",
+            "question": "Where should submissions from the inquiry form be sent, and do they need to integrate with any specific CRM or email marketing tool?",
+            "rationale": "Ensures proper technical setup for lead collection.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-03",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 5374,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "cand-1",
+            "title": "Book-lending catalog",
+            "description": "Neighborhood library book-lending catalog deliverable",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "neighborhood library book-lending catalog",
+                "sourceId": "req-10c-p10c-03",
+                "startOffset": 9,
+                "endOffset": 50
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-2",
+            "title": "Member search",
+            "description": "Feature to search for members",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "member search",
+                "sourceId": "req-10c-p10c-03",
+                "startOffset": 56,
+                "endOffset": 69
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-3",
+            "title": "ISBN lookup",
+            "description": "Feature to look up books by ISBN",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "ISBN lookup",
+                "sourceId": "req-10c-p10c-03",
+                "startOffset": 71,
+                "endOffset": 82
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-4",
+            "title": "Due-date tracking",
+            "description": "Feature to track book due dates",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "due-date tracking",
+                "sourceId": "req-10c-p10c-03",
+                "startOffset": 88,
+                "endOffset": 105
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "id": "md-1",
+            "title": "Project Budget",
+            "description": "To be confirmed — No budget or financial constraints were mentioned in the request.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "md-2",
+            "title": "Project Deadline",
+            "description": "To be confirmed — No target launch date or timeline was specified.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "md-3",
+            "title": "Hosting and Ownership",
+            "description": "To be confirmed — No details were provided regarding hosting preferences, infrastructure, or technical stack.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "cand-1",
+            "title": "Book-lending catalog",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "cand-2",
+            "title": "Member search",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "cand-3",
+            "title": "ISBN lookup",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-4",
+            "requirementId": "cand-4",
+            "title": "Due-date tracking",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-md-1",
+            "priority": "Blocking",
+            "question": "What is the allocated budget for this project?",
+            "rationale": "To be confirmed — No budget or financial constraints were mentioned in the request.",
+            "relatedRequirementIds": [
+              "md-1"
+            ]
+          },
+          {
+            "id": "q-md-2",
+            "priority": "Blocking",
+            "question": "What is your target deadline or launch date for the catalog?",
+            "rationale": "To be confirmed — No target launch date or timeline was specified.",
+            "relatedRequirementIds": [
+              "md-2"
+            ]
+          },
+          {
+            "id": "q-md-3",
+            "priority": "Blocking",
+            "question": "Do you have any specific hosting preferences or technical stack requirements?",
+            "rationale": "To be confirmed — No details were provided regarding hosting preferences, infrastructure, or technical stack.",
+            "relatedRequirementIds": [
+              "md-3"
+            ]
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Important",
+            "question": "Are there any specific user authentication or role management requirements for members and librarians?",
+            "rationale": "While member search is mentioned, user roles and permissions are unspecified.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-04",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 4006,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "cand-1",
+            "title": "B2B wholesale product catalog",
+            "description": "Build a B2B wholesale product catalog.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "B2B wholesale product catalog",
+                "sourceId": "req-10c-p10c-04",
+                "startOffset": 8,
+                "endOffset": 37
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-2",
+            "title": "Tiered bulk pricing tables",
+            "description": "Include tiered bulk pricing tables in the catalog.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "tiered bulk pricing tables",
+                "sourceId": "req-10c-p10c-04",
+                "startOffset": 43,
+                "endOffset": 69
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-3",
+            "title": "Quote request forms",
+            "description": "Provide quote request forms for users.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "quote request forms",
+                "sourceId": "req-10c-p10c-04",
+                "startOffset": 74,
+                "endOffset": 93
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "id": "miss-1",
+            "title": "Project Budget",
+            "description": "To be confirmed — No budget information or constraints were specified.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "miss-2",
+            "title": "Project Timeline",
+            "description": "To be confirmed — No deadline or launch date was specified.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "miss-3",
+            "title": "Catalog Management & Backend",
+            "description": "To be confirmed — No details provided on how the product catalog and pricing will be managed or updated.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [
+          {
+            "id": "cand-4",
+            "title": "No online credit-card checkout",
+            "description": "Do not build online credit-card checkout.",
+            "status": "Confirmed",
+            "category": "Exclusion",
+            "evidence": [
+              {
+                "quotation": "online credit-card checkout",
+                "sourceId": "req-10c-p10c-04",
+                "startOffset": 108,
+                "endOffset": 135
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "conflicts": [],
+        "unsupported": [
+          {
+            "candidateId": "cand-5",
+            "title": "No native iOS app",
+            "reason": "No verbatim source evidence matched both the original request and semantic verifier.",
+            "rejectedQuotations": []
+          }
+        ],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "cand-1",
+            "title": "B2B wholesale product catalog",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "cand-2",
+            "title": "Tiered bulk pricing tables",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "cand-3",
+            "title": "Quote request forms",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-miss-1",
+            "priority": "Blocking",
+            "question": "What is the total allocated budget for this project?",
+            "rationale": "To be confirmed — No budget information or constraints were specified.",
+            "relatedRequirementIds": [
+              "miss-1",
+              "miss-3"
+            ]
+          },
+          {
+            "id": "q-miss-2",
+            "priority": "Blocking",
+            "question": "What is your target launch date or timeline for this project?",
+            "rationale": "To be confirmed — No deadline or launch date was specified.",
+            "relatedRequirementIds": [
+              "miss-2"
+            ]
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Refinement",
+            "question": "Where should the submitted quote request forms be sent, and do they need to integrate with a specific CRM or email system?",
+            "rationale": "The request mentions quote request forms but does not specify their backend workflow or integrations.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-05",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 3869,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "C1",
+            "title": "Podcast network website",
+            "description": "Development of a podcast network website.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "podcast network website",
+                "sourceId": "req-10c-p10c-05",
+                "startOffset": 10,
+                "endOffset": 33
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C2",
+            "title": "Episode audio players",
+            "description": "Integration of audio players for episodes.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "episode audio players",
+                "sourceId": "req-10c-p10c-05",
+                "startOffset": 39,
+                "endOffset": 60
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C3",
+            "title": "Show notes",
+            "description": "Display of show notes on the website.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "show notes",
+                "sourceId": "req-10c-p10c-05",
+                "startOffset": 65,
+                "endOffset": 75
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [
+          {
+            "id": "C4",
+            "title": "Listener memberships",
+            "description": "Potential addition of listener memberships if ad revenue grows. (The requirement is conditional upon ad revenue growth and framed as a future possibility, making it ambiguous scope.)",
+            "status": "Unclear",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "Maybe add listener memberships later if our ad revenue grows.",
+                "sourceId": "req-10c-p10c-05",
+                "startOffset": 77,
+                "endOffset": 138
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C5",
+            "title": "Bilingual switching",
+            "description": "Potential addition of bilingual switching if a Spanish launch occurs. (The feature is conditional upon a potential Spanish launch, making it conditional rather than a guaranteed current deliverable.)",
+            "status": "Unclear",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "Also if we launch in Spanish, add bilingual switching.",
+                "sourceId": "req-10c-p10c-05",
+                "startOffset": 139,
+                "endOffset": 193
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "missing": [
+          {
+            "id": "MD1",
+            "title": "Budget",
+            "description": "To be confirmed — No project budget or financial constraints were provided.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "MD2",
+            "title": "Deadline",
+            "description": "To be confirmed — No launch date or delivery timeline was specified.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "MD3",
+            "title": "Hosting and Ownership",
+            "description": "To be confirmed — Hosting infrastructure and platform ownership details were not mentioned.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "C1",
+            "title": "Podcast network website",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "C2",
+            "title": "Episode audio players",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "C3",
+            "title": "Show notes",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-MD1",
+            "priority": "Blocking",
+            "question": "What is the allocated budget for this podcast network website project?",
+            "rationale": "To be confirmed — No project budget or financial constraints were provided.",
+            "relatedRequirementIds": [
+              "MD1"
+            ]
+          },
+          {
+            "id": "q-MD2",
+            "priority": "Blocking",
+            "question": "By what date do you need the website to be launched?",
+            "rationale": "To be confirmed — No launch date or delivery timeline was specified.",
+            "relatedRequirementIds": [
+              "MD2"
+            ]
+          },
+          {
+            "id": "q-MD3",
+            "priority": "Blocking",
+            "question": "Where should the website be hosted, and who will own the infrastructure accounts?",
+            "rationale": "To be confirmed — Hosting infrastructure and platform ownership details were not mentioned.",
+            "relatedRequirementIds": [
+              "MD3"
+            ]
+          },
+          {
+            "id": "q-C4",
+            "priority": "Important",
+            "question": "Please clarify the exact expectations for: Listener memberships.",
+            "rationale": "Potential addition of listener memberships if ad revenue grows. (The requirement is conditional upon ad revenue growth and framed as a future possibility, making it ambiguous scope.)",
+            "relatedRequirementIds": [
+              "C4"
+            ]
+          },
+          {
+            "id": "q-C5",
+            "priority": "Important",
+            "question": "Please clarify the exact expectations for: Bilingual switching.",
+            "rationale": "Potential addition of bilingual switching if a Spanish launch occurs. (The feature is conditional upon a potential Spanish launch, making it conditional rather than a guaranteed current deliverable.)",
+            "relatedRequirementIds": [
+              "C5"
+            ]
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Refinement",
+            "question": "What metrics or milestones define sufficient 'ad revenue growth' for introducing listener memberships?",
+            "rationale": "Clarifies the exact conditions under which the conditional membership feature would enter scope.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-06",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 4923,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "C1",
+            "title": "City permit status portal",
+            "description": "Build a city permit status portal deliverable.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "Develop a city permit status portal",
+                "sourceId": "req-10c-p10c-06",
+                "startOffset": 0,
+                "endOffset": 35
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C2",
+            "title": "Application lookup",
+            "description": "Include application lookup functionality in the portal.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "application lookup",
+                "sourceId": "req-10c-p10c-06",
+                "startOffset": 41,
+                "endOffset": 59
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C3",
+            "title": "Inspector status updates",
+            "description": "Include inspector status updates functionality in the portal.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "inspector status updates",
+                "sourceId": "req-10c-p10c-06",
+                "startOffset": 64,
+                "endOffset": 88
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C4",
+            "title": "Phase 1 prototype deadline",
+            "description": "Phase 1 prototype is due on January 10, 2028.",
+            "status": "Confirmed",
+            "category": "Deadline",
+            "evidence": [
+              {
+                "quotation": "Phase 1 prototype is due January 10, 2028",
+                "sourceId": "req-10c-p10c-06",
+                "startOffset": 90,
+                "endOffset": 131
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C5",
+            "title": "Final public launch deadline",
+            "description": "Final public launch is due on January 25, 2028.",
+            "status": "Confirmed",
+            "category": "Deadline",
+            "evidence": [
+              {
+                "quotation": "final public launch is January 25, 2028",
+                "sourceId": "req-10c-p10c-06",
+                "startOffset": 136,
+                "endOffset": 175
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C6",
+            "title": "Project budget",
+            "description": "Total budget is set to USD 7,500.",
+            "status": "Confirmed",
+            "category": "Budget",
+            "evidence": [
+              {
+                "quotation": "Budget is USD 7,500.",
+                "sourceId": "req-10c-p10c-06",
+                "startOffset": 177,
+                "endOffset": 197
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "id": "M1",
+            "title": "Technical Stack and Hosting",
+            "description": "To be confirmed — The client request does not specify hosting providers, backend frameworks, database requirements, or technical constraints.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "M2",
+            "title": "Design and UI/UX Preferences",
+            "description": "To be confirmed — No branding guidelines, visual styles, or UI/UX requirements were provided.",
+            "status": "Missing",
+            "category": "Design",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "M3",
+            "title": "Acceptance Criteria",
+            "description": "To be confirmed — Detailed functional requirements or acceptance criteria for application lookup and inspector status updates are missing.",
+            "status": "Missing",
+            "category": "Acceptance criteria",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "C1",
+            "title": "City permit status portal",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "C2",
+            "title": "Application lookup",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "C3",
+            "title": "Inspector status updates",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-M1",
+            "priority": "Blocking",
+            "question": "What hosting environment and technical stack should be used for the portal?",
+            "rationale": "To be confirmed — The client request does not specify hosting providers, backend frameworks, database requirements, or technical constraints.",
+            "relatedRequirementIds": [
+              "M1"
+            ]
+          },
+          {
+            "id": "q-raw-1",
+            "priority": "Blocking",
+            "question": "What database or existing city backend systems must the application lookup and inspector status updates integrate with?",
+            "rationale": "Integration sources are critical for scoping data ingestion and retrieval logic for the permit portal.",
+            "relatedRequirementIds": []
+          },
+          {
+            "id": "q-M3",
+            "priority": "Important",
+            "question": "What are the specific acceptance criteria for the application lookup and inspector status updates features?",
+            "rationale": "To be confirmed — Detailed functional requirements or acceptance criteria for application lookup and inspector status updates are missing.",
+            "relatedRequirementIds": [
+              "M3"
+            ]
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Important",
+            "question": "What user authentication or permission levels are required for citizens versus inspectors using the portal?",
+            "rationale": "Understanding roles and permissions is necessary to define the security boundaries and user flows for updates versus public lookup.",
+            "relatedRequirementIds": []
+          },
+          {
+            "id": "q-M2",
+            "priority": "Refinement",
+            "question": "Are there existing branding guidelines or specific UI/UX design preferences to follow for the portal?",
+            "rationale": "To be confirmed — No branding guidelines, visual styles, or UI/UX requirements were provided.",
+            "relatedRequirementIds": [
+              "M2"
+            ]
+          },
+          {
+            "id": "q-raw-3",
+            "priority": "Refinement",
+            "question": "What specific features or deliverables are expected to be included in the Phase 1 prototype versus the final public launch?",
+            "rationale": "Clarifying scope boundaries between the prototype and launch deadlines helps manage development milestones.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-07",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 3769,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "c1",
+            "title": "Student attendance portal",
+            "description": "Portal for managing student attendance.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "student attendance",
+                "sourceId": "req-10c-p10c-07",
+                "startOffset": 33,
+                "endOffset": 51
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c2",
+            "title": "Test marks portal",
+            "description": "Portal for managing student test marks.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "test marks portal",
+                "sourceId": "req-10c-p10c-07",
+                "startOffset": 56,
+                "endOffset": 73
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [
+          {
+            "id": "c3",
+            "title": "Project budget conflict",
+            "description": "Discrepancy between project manager and accounts team regarding approved budget amounts. (Conflict between INR 25,000 (project manager) and INR 40,000 (accounts team) regarding the approved budget.)",
+            "status": "Unclear",
+            "category": "Budget",
+            "evidence": [
+              {
+                "quotation": "The project manager says the approved budget is INR 25,000, but the accounts team says the approved budget is INR 40,000. Both teams disagree and the final amount has not been resolved.",
+                "sourceId": "req-10c-p10c-07",
+                "startOffset": 86,
+                "endOffset": 271
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "missing": [
+          {
+            "id": "md2",
+            "title": "Project Deadline",
+            "description": "To be confirmed — No timeline or deadline has been provided in the request.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [
+          {
+            "id": "conflict-c3",
+            "category": "Budget",
+            "description": "Conflict between INR 25,000 (project manager) and INR 40,000 (accounts team) regarding the approved budget.",
+            "quotations": [
+              "The project manager says the approved budget is INR 25,000, but the accounts team says the approved budget is INR 40,000. Both teams disagree and the final amount has not been resolved."
+            ],
+            "requirementIds": [
+              "c3"
+            ]
+          }
+        ],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "c1",
+            "title": "Student attendance portal",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "c2",
+            "title": "Test marks portal",
+            "category": "Deliverable",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-conflict-c3",
+            "priority": "Blocking",
+            "question": "Please confirm which budget applies: \"The project manager says the approved budget is INR 25,000, but the accounts team says the approved budget is INR 40,000. Both teams disagree and the final amount has not been resolved.\"?",
+            "rationale": "Conflict between INR 25,000 (project manager) and INR 40,000 (accounts team) regarding the approved budget.",
+            "relatedRequirementIds": [
+              "c3"
+            ]
+          },
+          {
+            "id": "q-c3",
+            "priority": "Blocking",
+            "question": "Please confirm the final approved budget for the project.",
+            "rationale": "Discrepancy between project manager and accounts team regarding approved budget amounts. (Conflict between INR 25,000 (project manager) and INR 40,000 (accounts team) regarding the approved budget.)",
+            "relatedRequirementIds": [
+              "c3"
+            ]
+          },
+          {
+            "id": "q-md2",
+            "priority": "Blocking",
+            "question": "What is the target completion date or deadline for the portal?",
+            "rationale": "To be confirmed — No timeline or deadline has been provided in the request.",
+            "relatedRequirementIds": [
+              "md2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-08",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 4260,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "c1",
+            "title": "Coffee subscription storefront deliverable",
+            "description": "Core deliverable to build a coffee subscription storefront.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "Build a coffee subscription storefront",
+                "sourceId": "req-10c-p10c-08",
+                "startOffset": 0,
+                "endOffset": 38
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c2",
+            "title": "Roast selection feature",
+            "description": "Functionality allowing users to select coffee roasts.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "roast selection",
+                "sourceId": "req-10c-p10c-08",
+                "startOffset": 44,
+                "endOffset": 59
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c3",
+            "title": "Recurring order management feature",
+            "description": "Functionality to handle recurring orders for coffee subscriptions.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "recurring order management",
+                "sourceId": "req-10c-p10c-08",
+                "startOffset": 64,
+                "endOffset": 90
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c4",
+            "title": "Development budget allocation",
+            "description": "Development budget specified as USD 5,000.",
+            "status": "Confirmed",
+            "category": "Budget",
+            "evidence": [
+              {
+                "quotation": "Development budget is USD 5,000",
+                "sourceId": "req-10c-p10c-08",
+                "startOffset": 92,
+                "endOffset": 123
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "c5",
+            "title": "Launch marketing budget allocation",
+            "description": "Launch marketing budget specified as USD 2,000.",
+            "status": "Confirmed",
+            "category": "Budget",
+            "evidence": [
+              {
+                "quotation": "launch marketing budget is USD 2,000",
+                "sourceId": "req-10c-p10c-08",
+                "startOffset": 128,
+                "endOffset": 164
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "id": "m1",
+            "title": "Project Deadline",
+            "description": "To be confirmed — No timeline or target launch date has been provided.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "m2",
+            "title": "Payment Gateway and Processor",
+            "description": "To be confirmed — Recurring subscriptions require payment processing, but no specific gateway or provider was mentioned.",
+            "status": "Missing",
+            "category": "Feature",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "m3",
+            "title": "Platform and Technology Stack",
+            "description": "To be confirmed — No preference or requirement was stated for e-commerce platforms (e.g., Shopify, WooCommerce) or custom tech stacks.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "c1",
+            "title": "Coffee subscription storefront deliverable",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "c2",
+            "title": "Roast selection feature",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "c3",
+            "title": "Recurring order management feature",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-m1",
+            "priority": "Blocking",
+            "question": "What is the target launch date or deadline for the storefront?",
+            "rationale": "To be confirmed — No timeline or target launch date has been provided.",
+            "relatedRequirementIds": [
+              "m1"
+            ]
+          },
+          {
+            "id": "q-m3",
+            "priority": "Blocking",
+            "question": "Do you prefer a specific e-commerce platform or custom tech stack for the storefront?",
+            "rationale": "To be confirmed — No preference or requirement was stated for e-commerce platforms (e.g., Shopify, WooCommerce) or custom tech stacks.",
+            "relatedRequirementIds": [
+              "m3"
+            ]
+          },
+          {
+            "id": "q-raw-1",
+            "priority": "Blocking",
+            "question": "Which payment gateway should be integrated to handle recurring subscription billing?",
+            "rationale": "Recurring order management requires selecting a payment processor that supports subscriptions.",
+            "relatedRequirementIds": []
+          },
+          {
+            "id": "q-m2",
+            "priority": "Important",
+            "question": "Which payment gateway (e.g., Stripe, PayPal) should be integrated for recurring subscription billing?",
+            "rationale": "To be confirmed — Recurring subscriptions require payment processing, but no specific gateway or provider was mentioned.",
+            "relatedRequirementIds": [
+              "m2"
+            ]
+          },
+          {
+            "id": "q-raw-3",
+            "priority": "Refinement",
+            "question": "Do you have a preferred e-commerce platform (such as Shopify or WooCommerce) or are you looking for a custom-built solution?",
+            "rationale": "Platform choice directly affects the architecture, implementation speed, and ongoing maintenance.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-09",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 3793,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [],
+        "unclear": [
+          {
+            "id": "cand_1",
+            "title": "Fleet tracking web app exploration",
+            "description": "The client is considering building a fleet tracking web app. (The request states they are 'considering' the app rather than firmly committing to building it as a project scope deliverable.)",
+            "status": "Unclear",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "considering a fleet tracking web app",
+                "sourceId": "req-10c-p10c-09",
+                "startOffset": 16,
+                "endOffset": 52
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand_2",
+            "title": "Project timeframe",
+            "description": "Anticipated timeframe of sometime next quarter. (The timeframe 'sometime next quarter' is vague and tied to exploratory chatter rather than a firm delivery date.)",
+            "status": "Unclear",
+            "category": "Deadline",
+            "evidence": [
+              {
+                "quotation": "sometime next quarter",
+                "sourceId": "req-10c-p10c-09",
+                "startOffset": 53,
+                "endOffset": 74
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand_3",
+            "title": "Intro call scheduling",
+            "description": "Client suggested scheduling an intro call to discuss possibilities. (This represents client-agency administrative and discovery scheduling rather than a software deliverable feature.)",
+            "status": "Unclear",
+            "category": "Responsibility",
+            "evidence": [
+              {
+                "quotation": "Let's schedule an intro call to discuss possibilities.",
+                "sourceId": "req-10c-p10c-09",
+                "startOffset": 76,
+                "endOffset": 130
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "missing": [
+          {
+            "id": "md_1",
+            "title": "Project Commitment",
+            "description": "To be confirmed — The client is only considering the project and has not formally committed to building it.",
+            "status": "Missing",
+            "category": "Deliverable",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "md_2",
+            "title": "Budget",
+            "description": "To be confirmed — No budget range or allocation has been provided.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "md_3",
+            "title": "Functional Requirements",
+            "description": "To be confirmed — Specific features and tracking capabilities for the web app have not been detailed.",
+            "status": "Missing",
+            "category": "Feature",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [],
+        "clarificationQuestions": [
+          {
+            "id": "q-cand_1",
+            "priority": "Blocking",
+            "question": "Are you ready to commit to building the fleet tracking web app, or are you still in the exploratory phase?",
+            "rationale": "The client is considering building a fleet tracking web app. (The request states they are 'considering' the app rather than firmly committing to building it as a project scope deliverable.)",
+            "relatedRequirementIds": [
+              "cand_1"
+            ]
+          },
+          {
+            "id": "q-cand_2",
+            "priority": "Blocking",
+            "question": "Do you have a specific target launch date for next quarter?",
+            "rationale": "Anticipated timeframe of sometime next quarter. (The timeframe 'sometime next quarter' is vague and tied to exploratory chatter rather than a firm delivery date.)",
+            "relatedRequirementIds": [
+              "cand_2"
+            ]
+          },
+          {
+            "id": "q-md_1",
+            "priority": "Blocking",
+            "question": "Are you ready to commit to starting the fleet tracking web app project next quarter, or is this still in the exploratory phase?",
+            "rationale": "To be confirmed — The client is only considering the project and has not formally committed to building it.",
+            "relatedRequirementIds": [
+              "md_1"
+            ]
+          },
+          {
+            "id": "q-md_2",
+            "priority": "Blocking",
+            "question": "What is the expected budget range for this project?",
+            "rationale": "To be confirmed — No budget range or allocation has been provided.",
+            "relatedRequirementIds": [
+              "md_2"
+            ]
+          },
+          {
+            "id": "q-raw-1",
+            "priority": "Blocking",
+            "question": "Are you looking to officially kick off development, or would you like to keep the upcoming call purely exploratory?",
+            "rationale": "The request uses exploratory language ('considering', 'discuss possibilities') making it unclear if there is a firm project to scope.",
+            "relatedRequirementIds": []
+          },
+          {
+            "id": "q-cand_3",
+            "priority": "Important",
+            "question": "Would you like to schedule the intro call for this week?",
+            "rationale": "Client suggested scheduling an intro call to discuss possibilities. (This represents client-agency administrative and discovery scheduling rather than a software deliverable feature.)",
+            "relatedRequirementIds": [
+              "cand_3"
+            ]
+          },
+          {
+            "id": "q-md_3",
+            "priority": "Important",
+            "question": "What core features and tracking capabilities must be included in the web app?",
+            "rationale": "To be confirmed — Specific features and tracking capabilities for the web app have not been detailed.",
+            "relatedRequirementIds": [
+              "md_3"
+            ]
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Important",
+            "question": "What specific tracking features and user roles do you envision for the fleet tracking web app?",
+            "rationale": "No functional requirements or details about the app's capabilities were provided.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-10",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 4328,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "C1",
+            "title": "Sales CRM application",
+            "description": "Core software deliverable is a sales CRM application.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "sales CRM application",
+                "sourceId": "req-10c-p10c-10",
+                "startOffset": 8,
+                "endOffset": 29
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C2",
+            "title": "Schedule intro calls",
+            "description": "Feature allowing sales representatives to schedule intro calls with prospects.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "schedule intro calls with prospects",
+                "sourceId": "req-10c-p10c-10",
+                "startOffset": 62,
+                "endOffset": 97
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C3",
+            "title": "Log call outcomes",
+            "description": "Feature to log call outcomes within the CRM.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "log call outcomes",
+                "sourceId": "req-10c-p10c-10",
+                "startOffset": 99,
+                "endOffset": 116
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "C4",
+            "title": "Sync calendar availability",
+            "description": "Feature to sync calendar availability.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "sync calendar availability",
+                "sourceId": "req-10c-p10c-10",
+                "startOffset": 122,
+                "endOffset": 148
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "id": "MD1",
+            "title": "Budget",
+            "description": "To be confirmed — No project budget or financial constraints were mentioned in the request.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "MD2",
+            "title": "Deadline",
+            "description": "To be confirmed — No target launch date or timeline schedule was provided.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "MD3",
+            "title": "Calendar Integrations",
+            "description": "To be confirmed — Specific calendar providers (e.g., Google Calendar, Outlook) to sync with are not specified.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "C1",
+            "title": "Sales CRM application",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "C2",
+            "title": "Schedule intro calls",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "C3",
+            "title": "Log call outcomes",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-4",
+            "requirementId": "C4",
+            "title": "Sync calendar availability",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-MD1",
+            "priority": "Blocking",
+            "question": "What is the allocated budget for this project?",
+            "rationale": "To be confirmed — No project budget or financial constraints were mentioned in the request.",
+            "relatedRequirementIds": [
+              "MD1"
+            ]
+          },
+          {
+            "id": "q-MD2",
+            "priority": "Blocking",
+            "question": "What is your target timeline or deadline for completion?",
+            "rationale": "To be confirmed — No target launch date or timeline schedule was provided.",
+            "relatedRequirementIds": [
+              "MD2"
+            ]
+          },
+          {
+            "id": "q-MD3",
+            "priority": "Blocking",
+            "question": "Which specific calendar providers or services must the CRM sync availability with?",
+            "rationale": "To be confirmed — Specific calendar providers (e.g., Google Calendar, Outlook) to sync with are not specified.",
+            "relatedRequirementIds": [
+              "MD3"
+            ]
+          },
+          {
+            "id": "q-raw-1",
+            "priority": "Blocking",
+            "question": "Which calendar providers or services need to be integrated for calendar availability synchronization?",
+            "rationale": "Calendar sync is an explicit feature, but the specific external APIs or providers are unknown.",
+            "relatedRequirementIds": []
+          },
+          {
+            "id": "q-raw-3",
+            "priority": "Refinement",
+            "question": "Are there any specific user roles or permission levels required beyond sales representatives?",
+            "rationale": "The prompt mentions sales representatives, but it is unclear if admins or managers need distinct permissions.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-11",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 3981,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "cand-1",
+            "title": "Client tax document portal",
+            "description": "Build a client tax document portal.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "client tax document portal",
+                "sourceId": "req-10c-p10c-11",
+                "startOffset": 9,
+                "endOffset": 35
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-2",
+            "title": "Encrypted uploads",
+            "description": "Provide encrypted uploads functionality within the portal.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "encrypted uploads",
+                "sourceId": "req-10c-p10c-11",
+                "startOffset": 41,
+                "endOffset": 58
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-3",
+            "title": "Checklist status",
+            "description": "Include checklist status tracking in the portal.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "checklist status",
+                "sourceId": "req-10c-p10c-11",
+                "startOffset": 63,
+                "endOffset": 79
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [
+          {
+            "id": "cand-4",
+            "title": "Automatic bank statement pulling without bank API approval",
+            "description": "Assume automatic extraction of bank statements directly from private bank logins without formal API approval. (This relies on an unverified feasibility and compliance assumption rather than a confirmed technical requirement.)",
+            "status": "Unclear",
+            "category": "Constraint",
+            "evidence": [
+              {
+                "quotation": "automatically pull bank statements directly from every client's private bank login without bank API approval, though compliance hasn't reviewed it",
+                "sourceId": "req-10c-p10c-11",
+                "startOffset": 98,
+                "endOffset": 244
+              }
+            ],
+            "verificationResult": "Ambiguous",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "missing": [
+          {
+            "id": "miss-1",
+            "title": "Compliance and Bank API Integration",
+            "description": "To be confirmed — The assumption regarding pulling bank statements without bank API approval lacks compliance review and technical feasibility confirmation.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "miss-2",
+            "title": "Budget and Timeline",
+            "description": "To be confirmed — No budget or target launch deadline has been provided.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "cand-1",
+            "title": "Client tax document portal",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "cand-2",
+            "title": "Encrypted uploads",
+            "category": "Feature",
+            "completed": false
+          },
+          {
+            "id": "deliv-3",
+            "requirementId": "cand-3",
+            "title": "Checklist status",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-cand-4",
+            "priority": "Blocking",
+            "question": "Clarify whether direct bank logins without API approval are legally and technically feasible or if standard compliant APIs should be used instead.",
+            "rationale": "Assume automatic extraction of bank statements directly from private bank logins without formal API approval. (This relies on an unverified feasibility and compliance assumption rather than a confirmed technical requirement.)",
+            "relatedRequirementIds": [
+              "cand-4"
+            ]
+          },
+          {
+            "id": "q-miss-1",
+            "priority": "Blocking",
+            "question": "Has compliance and legal reviewed the automated pulling of bank statements without formal bank APIs?",
+            "rationale": "To be confirmed — The assumption regarding pulling bank statements without bank API approval lacks compliance review and technical feasibility confirmation.",
+            "relatedRequirementIds": [
+              "miss-1"
+            ]
+          },
+          {
+            "id": "q-miss-2",
+            "priority": "Blocking",
+            "question": "What is the expected budget and timeline for this project?",
+            "rationale": "To be confirmed — No budget or target launch deadline has been provided.",
+            "relatedRequirementIds": [
+              "miss-2"
+            ]
+          },
+          {
+            "id": "q-raw-1",
+            "priority": "Blocking",
+            "question": "How should the system pull bank statements without official bank API approval, and what are the security and compliance constraints?",
+            "rationale": "The request relies on an unverified technical assumption that has not undergone compliance review and poses significant legal and security risks.",
+            "relatedRequirementIds": []
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Important",
+            "question": "What are the specific encryption standards or requirements for the document uploads?",
+            "rationale": "While 'encrypted uploads' is mentioned, the specific encryption protocols, key management, and compliance standards (e.g., SOC2, IRS guidelines) are not specified.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "p10c-12",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "errorType": null,
+      "errorMessage": null,
+      "latencyMs": 3027,
+      "providerCalls": 2,
+      "retries": 0,
+      "verificationStatus": "Verified",
+      "output": {
+        "confirmed": [
+          {
+            "id": "cand-1",
+            "title": "Volunteer shift signup portal",
+            "description": "Development of a volunteer shift signup portal deliverable.",
+            "status": "Confirmed",
+            "category": "Deliverable",
+            "evidence": [
+              {
+                "quotation": "volunteer shift signup portal",
+                "sourceId": "req-10c-p10c-12",
+                "startOffset": 8,
+                "endOffset": 37
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "cand-2",
+            "title": "Email shift reminders",
+            "description": "Automated email shift reminders feature.",
+            "status": "Confirmed",
+            "category": "Feature",
+            "evidence": [
+              {
+                "quotation": "email shift reminders",
+                "sourceId": "req-10c-p10c-12",
+                "startOffset": 43,
+                "endOffset": 64
+              }
+            ],
+            "verificationResult": "Supported",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "unclear": [],
+        "missing": [
+          {
+            "id": "miss-1",
+            "title": "Project Budget",
+            "description": "To be confirmed — No budget details or cost constraints were provided in the request.",
+            "status": "Missing",
+            "category": "Budget",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "miss-2",
+            "title": "Project Deadline",
+            "description": "To be confirmed — No target launch date or timeframe was specified.",
+            "status": "Missing",
+            "category": "Deadline",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          },
+          {
+            "id": "miss-3",
+            "title": "Hosting and Ownership",
+            "description": "To be confirmed — No details were provided regarding hosting preferences, infrastructure, or account ownership.",
+            "status": "Missing",
+            "category": "Constraint",
+            "evidence": [],
+            "verificationResult": "Not applicable",
+            "origin": "ai-verified",
+            "humanEdited": false
+          }
+        ],
+        "exclusions": [],
+        "conflicts": [],
+        "unsupported": [],
+        "confirmedDeliverables": [
+          {
+            "id": "deliv-1",
+            "requirementId": "cand-1",
+            "title": "Volunteer shift signup portal",
+            "category": "Deliverable",
+            "completed": false
+          },
+          {
+            "id": "deliv-2",
+            "requirementId": "cand-2",
+            "title": "Email shift reminders",
+            "category": "Feature",
+            "completed": false
+          }
+        ],
+        "clarificationQuestions": [
+          {
+            "id": "q-miss-1",
+            "priority": "Blocking",
+            "question": "What is the allocated budget for this project?",
+            "rationale": "To be confirmed — No budget details or cost constraints were provided in the request.",
+            "relatedRequirementIds": [
+              "miss-1"
+            ]
+          },
+          {
+            "id": "q-miss-2",
+            "priority": "Blocking",
+            "question": "What is the expected timeline or deadline for completion?",
+            "rationale": "To be confirmed — No target launch date or timeframe was specified.",
+            "relatedRequirementIds": [
+              "miss-2"
+            ]
+          },
+          {
+            "id": "q-miss-3",
+            "priority": "Blocking",
+            "question": "Where should the portal be hosted, and who will own the infrastructure accounts?",
+            "rationale": "To be confirmed — No details were provided regarding hosting preferences, infrastructure, or account ownership.",
+            "relatedRequirementIds": [
+              "miss-3"
+            ]
+          },
+          {
+            "id": "q-raw-2",
+            "priority": "Important",
+            "question": "What specific user roles (e.g., volunteers, shift managers, administrators) need to be supported by the portal?",
+            "rationale": "Defining user roles is necessary to establish permissions and UI requirements for the portal.",
+            "relatedRequirementIds": []
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2027-01-01T05:44:46.912Z",
+  "viewports": {
+    "320px": {
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "hasOverflow": false
+    },
+    "375px": {
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "hasOverflow": false
+    },
+    "768px": {
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "hasOverflow": false
+    },
+    "1024px": {
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "hasOverflow": false
+    },
+    "1440px": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hasOverflow": false
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "01-local-landing.png",
+    "02-local-workspace-demo.png",
+    "03-local-print-preview.png",
+    "04-local-mobile-375.png"
+  ]
+}

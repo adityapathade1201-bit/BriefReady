@@ -127,13 +127,14 @@ npm run build      # Production Next.js build
 - [Release Checklist](docs/RELEASE_CHECKLIST.md)
 - [Judge Demo Guide](docs/JUDGE_DEMO_GUIDE.md)
 - [Final Feature Matrix](docs/FINAL_FEATURE_MATRIX.md)
+- [Benchmark Audit](docs/BENCHMARK_AUDIT.md)
+- [Scientific Evaluation Report (Phase 10C)](docs/SCIENTIFIC_EVALUATION_REPORT.md)
+- [Live Redis Verification](docs/LIVE_REDIS_VERIFICATION.md)
+- [Release Blocker Register](docs/RELEASE_BLOCKER_REGISTER.md)
 
-## AI Evaluation Summary (Phase 9 & Phase 10 Audit)
+## AI Evaluation Summary (Phase 9 Preliminary & Phase 10C Challenge Set)
 
-Evaluated on 20 frozen synthetic held-out cases (`gemini-3.5-flash-lite`) comparing BriefReady's two-pass evidence-grounded pipeline against a single-prompt baseline:
-
-- **All Attempted Cases**: BriefReady **19/20** (1 transient rate-limit error) vs. Baseline **18/20** (2 schema validation errors on conflict cases)
-- **Confirmed Precision (All / Paired 17)**: BriefReady **95.5%** (63/66) / **95.0%** (57/60) vs. Baseline **88.2%** (60/68) / **89.1%** (57/64)
-- **Unsupported Confirmations (All / Paired 17)**: BriefReady **3** / **3** vs. Baseline **8** / **7**
-- **Exact Quotation Validity**: BriefReady **100.0%** (91/91) vs. Baseline **98.9%** (86/87)
-- **Exclusion Leakage**: BriefReady **0** vs. Baseline **1**
+- **Phase 9 (Preliminary Automated Heuristic Benchmark, 20 cases)**: BriefReady `19/20` completed vs. Baseline `18/20` (2 schema errors); see [Benchmark Audit](docs/BENCHMARK_AUDIT.md) for identified scoring limitations.
+- **Phase 10C (Frozen 12-Case Synthetic Challenge Set, `gemini-3.5-flash-lite`, Automated Scoring Pending Owner Review)**:
+  - **End-to-End (12 cases)**: BriefReady **12/12** (`Verified`), Recall **81.0%** (`34/42`), F1 **81.9%**, Conflict Detection **1/1**, Offset Integrity **100.0%** (`49/49`) vs. Baseline **10/12** (`2` errors: `p10c-07` schema crash, `p10c-08` `503`), Recall **69.0%** (`29/42`), F1 **76.3%**, Conflict Detection **0/1**.
+  - **Common Completed (10 cases)**: Both systems scored **85.3%** Precision/Recall/F1 (`29/34`) under automated title matching; anonymized claim-review records are in `evaluation/results/phase10c/claim-review.csv`.

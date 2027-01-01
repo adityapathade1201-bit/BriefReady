@@ -1,0 +1,16 @@
+scope,metric,baseline,briefready
+end_to_end,completed_cases,10,12
+end_to_end,failed_cases,2,0
+end_to_end,confirmed_precision,0.8529,0.8293
+end_to_end,confirmed_recall,0.6905,0.8095
+end_to_end,confirmed_f1,0.7632,0.8193
+end_to_end,unsupported_confirmations,5,7
+end_to_end,duplicate_predictions,0,0
+end_to_end,exclusion_leakage,0,0
+end_to_end,exact_quotation_validity,1.0000,1.0000
+end_to_end,source_offset_integrity,N/A,1.0000
+common_completed,confirmed_precision,0.8529,0.8529
+common_completed,confirmed_recall,0.8529,0.8529
+common_completed,confirmed_f1,0.8529,0.8529
+common_completed,mean_latency_ms,2923,4203
+common_completed,total_provider_calls,10,20
