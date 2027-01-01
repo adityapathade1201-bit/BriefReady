@@ -6,7 +6,7 @@
 ## 1. Live Redis Integration Results
 
 ### A. Actual Production `checkDistributedQuota` + `ATOMIC_RESERVE_LUA` Verification
-Executed directly against `@/lib/security/rate-guard` using an isolated future time bucket (`+365 days`) and unique test client key so production counters were never touched, followed by `ZREM` lease release and `DEL` cleanup:
+Executed directly against `@/lib/security/rate-guard` using an isolated future time bucket (`+365 days`) and unique test client key so production quota counters (`br:rl:c:*`, `br:rl:gm:*`, `br:rl:gd:*`) were never mutated. **Scope Note**: `LEASES_REDIS_KEY` (`br:rl:leases`) is hardcoded in `rate-guard.ts`, so this test temporarily added and `ZREM`-ed its own unique `leaseId` entries in the shared `br:rl:leases` ZSET; it was not repeated after Phase 10C.
 
 | Check | Result | Observed Output |
 |---|---|---|

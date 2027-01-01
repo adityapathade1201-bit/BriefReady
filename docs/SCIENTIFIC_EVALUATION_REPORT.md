@@ -25,7 +25,7 @@
 | Exact Quotation Validity | 100.0% (39 / 39) | **100.0%** (49 / 49) |
 | Source-Offset Integrity (`slice === quote`) | N/A | **100.0%** (49 / 49) |
 | Mean / Median Latency | 2,923 ms / 3,374 ms | 4,171 ms / 4,089 ms |
-| Total Provider Calls / Retries | 10 / 0 | 24 / 0 |
+| Attempted Provider Calls (Succ / Fail / Retries) | 12 (10 / 2 / 0) | 24 (24 / 0 / 0) |
 
 ## 2. Common Completed Cases (`10 / 12`, excluding `p10c-07` & `p10c-08`)
 
